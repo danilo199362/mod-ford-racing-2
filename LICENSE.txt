@@ -1,0 +1,46 @@
+FR2 Community Mod License, version 1.0
+
+Scope
+This license covers the original contributions to the software, build
+scripts and documentation supplied under it. Each contributor grants
+permission only for rights that contributor holds. The same terms cover
+the corresponding portions of compiled builds.
+
+Permission
+You may use, study, copy, build, modify and distribute the covered work,
+in source or binary form, with or without changes. Private modifications
+do not have to be published. You may distribute modified builds without
+publishing your source code, subject to the conditions below.
+
+Conditions for distribution
+1. Include this license and retain the original copyright notices,
+   author credits and attribution notices. Credit the applicable project
+   and its contributors in the package or accompanying documentation.
+   The project names for attribution are "FR2 Patch DLL 25.1" and
+   "FR2 Expansion DLL 2.1". Credit both when using code from both.
+2. If you distribute a modified version, clearly and prominently label it
+   "Unofficial modified version" or an equivalent in the audience's
+   language. Show this notice on the download page or distribution listing,
+   if any, and in the package. For a standalone binary, show the notice in
+   the program or in documentation delivered with it. Briefly describe
+   what you changed. Do not present modified files as original releases
+   or imply approval by the original contributors.
+3. Do not claim authorship of the original work. You may credit yourself
+   for your modifications. You may not imply that the game publishers,
+   developers or trademark owners endorse your release.
+
+Other material
+This license does not grant rights to the games, their code, artwork,
+audio, tracks, vehicles, trademarks or other third-party material, including
+any such material present in differential files or embedded resources.
+Third-party components retain their own licenses. In particular, Ultimate
+ASI Loader is covered by the accompanying MIT license where supplied.
+You are responsible for obtaining any additional permissions needed for
+your distribution. This license does not limit rights granted by law.
+
+Warranty and liability
+To the extent allowed by applicable law, the covered work is provided
+"as is", without warranties, including warranties of merchantability,
+fitness for a particular purpose or non-infringement. To the same extent,
+the contributors are not liable for claims or damages arising from use
+or distribution of the covered work.
