@@ -1,0 +1,56 @@
+FORD RACING 2    /    RETE LAN E TAILSCALE    /    25.1
+
+Tutti i piloti devono avere la stessa versione della patch e la stessa
+espansione, oppure giocare tutti senza espansione. Su una rete domestica
+comune basta l'IPv4 locale del PC host. Tailscale serve solo se volete
+collegarvi a distanza tramite una rete privata virtuale.
+
+Preparazione per giocare a distanza
+
+1. Ciascuno installa Tailscale da https://tailscale.com/download/windows
+   e accede con il proprio account personale. Lasciatelo connesso.
+2. L'host limita nelle regole di accesso Tailscale gli ospiti esterni
+   alla porta UDP 27602 del PC di gioco. Controlla che altre regole
+   generali non consentano accessi più ampi. La condivisione predefinita
+   può rendere raggiungibili anche altri servizi del PC.
+3. In https://login.tailscale.com/admin/machines l'host sceglie il PC
+   di gioco, apre il menu con i tre puntini e seleziona Share. Invia
+   privatamente un link monouso a ciascun pilota. Ogni pilota accetta
+   dal proprio account e controlla che il PC condiviso sia visibile.
+   Questa condivisione lascia gli ospiti nelle loro reti personali.
+4. L'host verifica che il firewall del PC consenta al gioco il traffico
+   UDP su quella porta dalla rete prevista. Tenere il firewall attivo.
+   Evitare di inoltrare la porta sul router o esporla al pubblico.
+   Il protocollo LAN presuppone che i partecipanti siano fidati.
+
+Nel gioco
+
+Host     Multigiocatore > Rete LAN > Host. Inserisci il nome, lascia
+         27602, scegli i posti umani (host incluso), i bot e la mappa.
+         Per otto piloti scegli 8 e Senza bot. Seleziona Crea partita
+         e attendi almeno un altro pilota. Puoi proseguire in due
+         anche se la stanza ha ancora sei posti liberi.
+Client   Multigiocatore > Rete LAN > Client. Inserisci il nome e
+         l'IPv4 del PC host mostrato dal tuo Tailscale (100.x.y.z).
+         Inserisci 27602 nel campo Porta UDP e scegli Connetti.
+         Se la gara è già iniziata, attendi la successiva.
+
+Per la prima prova usate due PC su reti diverse, anche uno su hotspot.
+Sul PC host verificate che il contatore salga a due. Completate una gara e provate
+a rientrare durante la seconda. Passate poi a più partecipanti.
+Se il client resta in attesa, controllate stato Tailscale, indirizzo
+del PC condiviso, porta, permessi, versioni e posti liberi. Se cambiate
+porta, aggiornate anche le regole di accesso. Alla fine potete revocare
+la condivisione da Machines > Share.
+
+Messaggio da inviare in privato a ogni pilota
+
+    Accedi a Tailscale e accetta il link che ti mando separatamente.
+    Nel gioco scegli Rete LAN > Client. Il mio PC si chiama [nome].
+    Inserisci il suo IPv4 indicato in Tailscale e la porta UDP 27602.
+    Usiamo la patch 25.1 e [versione espansione oppure gioco base].
+
+Riferimenti
+https://tailscale.com/docs/features/sharing
+https://tailscale.com/docs/reference/inviting-vs-sharing
+https://tailscale.com/docs/reference/faq/firewall-ports

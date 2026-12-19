@@ -1,0 +1,155 @@
+FORD RACING 2 FOR PC
+Community Patch DLL 25.1 (public) and Expansion DLL 2.1
+Installation and user guide
+
+This is an unofficial community project. The patch can be used on its
+own. Install the patch first if you also want the expansion. Neither
+installer replaces fr2.exe on disk. Keep the installers for removal.
+Both installers use English and preserve the in-game language setting.
+
+WHAT YOU GET
+
+The public patch adds LAN rooms for up to eight drivers, optional bots,
+visual smoothing for remote human drivers, reverse tracks and Super Hard
+difficulty. It includes a fallback for the WMA music reader. Custom voice
+clips are excluded from the public edition.
+
+The expansion adds 24 cars, 14 tracks with 26 variants, imported engine
+sounds and three modes (Turbo, Relay and Overtake). It uses the patch's
+LAN code. It also keeps imported car bodies detailed at a distance.
+That can increase rendering cost when many cars are visible.
+
+BEFORE YOU START
+
+* Use 64-bit Windows with .NET Framework 4.8 and a writable game folder.
+  You do not need Python to run the supplied installers.
+* Use the original supported 2004 PC edition of Ford Racing 2 (FR2).
+  The folder must contain fr2.exe, UI\GAMEF.UI and UI\ROPT.UI.
+  The expected SHA-256 of fr2.exe is
+  DE0E88A1BDA9DF8AEBD1EA1D27CE7BAE500645AEA9722E96B385324812E49768
+* The expansion also requires compatible local Ford Racing 3 (FR3)
+  files. Keep FR3 in a separate folder containing DATA and SND.
+  The installer reads those files without changing them.
+* Close FR2. Back up your game folder, especially SAVEDATA and any
+  existing FR2Mod\Config.ini and Expansion.ini. Do not mix unrelated
+  loaders or other mods with these packages.
+* Extract each package into its own folder outside both games.
+  Check the installer against a trusted release hash. In PowerShell,
+  open the extracted package folder and run
+
+    Get-FileHash -Algorithm SHA256 .\Installa-*.exe
+
+  Compare the result with the release publisher's SHA-256. A checksum
+  supplied with an untrusted download alone cannot establish its origin.
+
+UPGRADING FROM PATCH 25 AND EXPANSION 2.0
+
+1. Save Expansion.ini outside the game folder. Close FR2 and remove
+   Expansion 2.0 using its own installer. Keep its backup in place
+   until removal finishes.
+2. Upgrade Patch 25 to 25.1 using the same edition. If you have only
+   Patch 25, you can upgrade it directly. For other older versions,
+   remove the older expansion and then its patch with their installers.
+3. Install Expansion 2.1 as described below. Restore your preferred
+   bindings and options in Expansion.ini. Keep the new backup folder.
+
+STEP 1   INSTALL THE PUBLIC PATCH
+
+1. Run Installa-FR2-DLL-25.1-Pubblica.exe.
+2. Click "Browse..." and select fr2.exe in your Ford Racing 2 folder.
+   Click "Install". Wait for the operation to finish.
+3. Start fr2.exe normally. Check your profile and run a standard race.
+   Close FR2 before installing the expansion or editing configuration.
+   If you only want the patch, you are done.
+
+The installer supplies the DLLs and builds the menus locally. Do not copy
+the DLL folder over an automatic installation. The files on disk include
+dsound.dll, plugins\FR2Mod21.asi, plugins\FR2Lan25.asi and FR2Mod\Config.ini.
+Internal module names can retain earlier version numbers.
+
+STEP 2   INSTALL THE OPTIONAL EXPANSION
+
+1. Run Installa-FR2-Espansione-DLL-2.1.exe.
+2. In the FR2 field, choose the same patched folder as in step 1.
+   In the FR3 field, select the folder containing DATA and SND.
+   Select the parent folder, not either subfolder.
+3. Click "Install". Let the conversion finish. Keep the
+   FR2-Backup-Expansion folder in the game directory. It holds the data
+   needed to restore files adapted by the expansion.
+4. Launch fr2.exe. Check an imported car and track, then try a race.
+   The expansion adds FR2Mod\FR2X82.dll and Expansion.ini. It leaves
+   the patch's plugins and configuration in place.
+
+CONFIGURATION AND LAN
+
+Close the game before editing any INI file. In FR2Mod\Config.ini,
+[Patch] controls the base features. Keep Enabled=1 when the expansion
+is installed. LanSmoothing=1 smooths remote human cars. Use 0 to turn
+it off. ReverseTracks, ReverseAIBraking and SuperHard control the
+corresponding options. WMAFallback=1 enables the alternate music reader.
+
+In Expansion.ini, [Expansion] contains EngineSounds and Telemetry.
+With the public patch, Telemetry defaults to 0. Use Telemetry=1 for
+local troubleshooting and F9 markers. Logs stay on the PC in
+FR2Mod\Telemetry and FR2Mod\Expansion-score.txt. Review logs before
+sharing them. Turbo keys are set in the game's controls menu.
+
+For LAN, use matching patch and expansion versions on every computer.
+Either install the expansion on all peers or use only the patch on all.
+Under Multiplayer, select LAN. The host sets 2 to 8 human slots including
+the host. Up to 8 minus the reserved human slots can be assigned to bots.
+Two connected human drivers are required to start. A driver joining
+during a race waits for the next one. Clients enter the host's LAN IPv4
+address and the selected UDP port (default 27602).
+
+REMOVAL
+
+1. Close the game. If the expansion is installed, open its installer,
+   select the FR2 folder and click "Uninstall". The FR3
+   folder is not required for removal. This restores the patch-only game.
+2. To return to the original game, open the patch installer, select FR2
+   and click "Uninstall". Keep saved games and any preserved settings.
+   Modified expansion files can be saved in FR2-Conservati-*.
+   Do not delete the backup or plugin files by hand.
+
+TROUBLESHOOTING
+
+* If an installer rejects the game, check the selected folder, original
+  executable hash, original menu files and installation order. A custom
+  build with different module hashes may require separate validation.
+* For WMA:347, use Diagnosi-WMA.exe from the patch package. Check that
+  plugins\FR2WMA.asi is installed and WMAFallback=1 is enabled.
+* For startup or LAN issues, set StartupLog=1 or NetworkLog=1 under
+  [Patch]. Check FR2Mod\Startup.log or FR2Mod\LAN.log. Set the options
+  back to 0 when finished. Both logs default to off in the public patch.
+
+REBUILD AND VERIFY (OPTIONAL)
+
+Use Python 3.12 x64 with the py launcher, PowerShell 5.1 or later and
+.NET Framework 4.8. In the folder of each package run
+
+    .\Compila.ps1 -Verifica
+
+The script uses pip to install the pinned build dependencies in a local
+virtual environment. For offline use, supply a prepared interpreter
+
+    .\Compila.ps1 -Python "C:\Path\To\python.exe" -Verifica
+
+The build uses the included sources and input data. No installed game
+is required for compilation. The patch builds three menus from local FR2 templates.
+The expansion generates the content from local FR2 and FR3 files and
+checks 786 intermediate outputs. It runs the packaged scripts with a
+temporary copy of CPython 3.12.8 x64. No separate Python installation or
+online download is required to install either package. See the bundled
+Python license in the expansion's Sorgenti/vendor folder. Both packages
+retain the previous gameplay DLLs. Only the installers have new hashes.
+Outputs are checked against Riferimento.sha256
+before being copied to dist. Use -Sviluppo instead of -Verifica for
+a modified development build in dist-dev.
+
+LICENSE AND CREDITS
+
+See LICENSE.txt for the community code and documentation. Retain the
+credits and license when redistributing. Clearly identify modified
+releases as unofficial and describe the changes. The games and third-party
+material remain subject to their own rights and licenses.

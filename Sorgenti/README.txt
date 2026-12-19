@@ -1,0 +1,160 @@
+Ford Racing 2 - DLL 25.1 pubblica
+Da questa cartella, Windows x64 con Python 3.12 e .NET Framework 4.8
+
+    python -m pip install -r requirements.txt
+    python -B build.py
+
+La build crea nella cartella superiore l'installer e i componenti in DLL.
+Non richiede fr2.exe. I menu finali sono generati sul PC di destinazione.
+Il file Prepara-manuale.py accanto all'installer contiene il sorgente della
+procedura manuale. Usa Python 3.12 e il compilatore C# di .NET Framework 4.8.
+
+mod.c inizializza il plugin e verifica l'impronta del gioco. race contiene
+il modulo di gara. Installer.cs gestisce installazione e rimozione.
+MenuBuilder.cs genera i menu. edits.txt deriva dalla 20.1. race04.map
+elenca i 56 riferimenti della base 2004. build.py evita le modifiche alle
+intestazioni PE e calcola i riferimenti per il blocco di gara. Questi dati
+valgono unicamente per la versione specificata. I sorgenti del gioco
+originale non sono inclusi. Per la verifica SHA-256 usa Compila.ps1 -Verifica.
+
+Dipendenza di terzi inclusa in formato binario in vendor/UAL.zip
+Ultimate ASI Loader v10.1.3 x86 di ThirteenAG, licenza MIT in vendor/LICENSE.
+Sorgenti del loader https://github.com/ThirteenAG/Ultimate-ASI-Loader/tree/v10.1.3
+build.py verifica lo SHA-256 dell'archivio. Usare il loader incluso senza
+scambiarlo con un altro componente audio. La build pubblica esclude il
+codice di riproduzione delle registrazioni personalizzate.
+
+Test da riga di comando su copia isolata
+    Installa-FR2-DLL-25.1-Pubblica.exe --install "D:\Giochi\Ford Racing 2"
+    Installa-FR2-DLL-25.1-Pubblica.exe --remove "D:\Giochi\Ford Racing 2"
+Codice di uscita 0 in caso di successo, 1 per errore.
+
+Patch 25.1
+
+mod.c inizializza FR2Race21.dll e il modulo FR2Lan25.asi. La patch
+mantiene l'unica implementazione del filtro in smooth25.h. visual151.py
+prepara la proiezione comune, core251.py genera il layout di base.
+L'interfaccia versionata in host251.h permette a FR2X82.dll di registrare
+le estensioni tramite RegisterExpansion251. La patch valida la versione,
+gestisce gli eventi, raccoglie le richieste e applica il layout in memoria.
+I moduli ASI di base restano identici durante l'installazione della 2.1.
+Per verificare le due versioni confronta gli SHA-256 prima e dopo.
+
+Patch 24
+
+L'installer accetta anche la DLL di gara della 23 della stessa edizione.
+In race/tune.h le traiettorie inverse SPRING e SPRING2 sono identificate
+dal numero di segmenti e dalle coordinate iniziali. La curva comune usa
+una velocità obiettivo di 144 km/h a 1195 m. Solo SPRING2 ha una seconda
+zona con obiettivo di 165 km/h a 1595 m. I test sintetici a 30, 60 e
+120 Hz sono inclusi nella build. check212.py verifica anche queste zone
+su un CSV locale di gare inverse. Il protocollo LAN resta invariato.
+
+Specchietto LAN 22.8
+
+Nel solo canale posteriore LAN, race/mirror222.h legge le coordinate
+della cornice dalla telecamera locale prima della conversione in pixel.
+La griglia, il campo visivo e la visuale principale restano invariati.
+verify222.py verifica anche la posizione e la scala in pixel con i due
+layout per due giocatori. Può leggere CAMERAS.DAT e CA_VPORT.DAT
+dalla cartella del gioco. Il comando è nella sezione 22.2.
+
+Multigiocatore 22.7
+
+Solo l'host visualizza il conteggio. Sul client la schermata di attesa
+e i titoli dei menu conservano i testi senza il conteggio.
+race/counter226.h usa il titolo localizzato del menu per mostrare
+tx.count e tx.capacity senza sostituire la descrizione della modalità.
+Il dato proviene dalla stanza LAN. Non cambia il protocollo di rete.
+loop100.py controlla le frecce e il contatore dell'host e verifica
+che resti nascosto sul client anche a gara iniziata. verify226.py usa i metodi di testo del gioco
+con un menu simulato per verificare aggiornamento e ripristino del titolo.
+Controllare anche la resa visiva con una partita LAN fra due PC.
+
+    python -B verify226.py "D:\Giochi\Ford Racing 2\fr2.exe"
+
+testMenu224.c verifica le due scelte nelle sei lingue, Host e Client,
+le schermate precedenti e l'IPv4 della rete privata. build.py lo esegue
+prima di creare il pacchetto. Il modulo di gara usa solo UDP LAN.
+Il caricatore condiviso con l'espansione 1.3 controlla ancora la presenza
+di NET19.UI. Event(35) restituisce sempre zero, così viene usata solo
+la schermata LAN10.UI con due pulsanti. Il vecchio comando 6 è inattivo.
+Installer.cs riconosce le opzioni obsolete solo per ripulire i vecchi INI.
+
+Prove sulla frenata nelle gare inverse
+
+race/tune.h usa le distanze lungo la traiettoria inversa in metri XZ.
+test212.c controlla i limiti e il rilascio del freno. Per ripetere
+il controllo su un CSV locale di una gara inversa in singolo, da Sorgenti
+
+    python -m ziglang cc -target x86-windows-gnu -O2 -mstackrealign test212.c -o test212.exe
+    .\test212.exe
+    python -B check212.py "D:\FR2" "D:\registrazione.csv" test212.exe
+
+Ogni campione viene valutato indipendentemente. Il controllo individua
+i tratti interessati, senza prevedere il nuovo percorso dei bot.
+
+Test dei colori in rete dalla cartella Sorgenti
+
+    python -B loop214.py
+
+Il test avvia processi locali x86 con due giocatori, quattro e quattro bot,
+poi otto giocatori. Simula lo stesso modello con indici colore distinti
+e verifica il ripristino del colore concordato prima del disegno.
+
+Audio 21.5
+
+buildwma.py compila FR2WMA.c e diagnosi.c con music.h per x86.
+build.py controlla l'inclusione di FR2WMA.asi nel pacchetto.
+Da PowerShell nella cartella del pacchetto, per verificare il caricamento
+delle tracce locali con il lettore alternativo
+
+    $brani = (Get-ChildItem 'D:\Giochi\Ford Racing 2\SOUNDS\MUSIC\*.wma').FullName
+    .\Diagnosi-WMA.exe --test $brani
+
+Patch 22
+
+race/room100.h distingue posti disponibili, connessioni e partecipanti
+alla gara. race/round15.h ricostruisce la griglia solo tra le gare.
+room22.py collega blocco input, disegno e collisioni al gioco.
+Il vecchio codice 25 rimane per compatibilità con il caricatore.
+Con la 0.99 adattata, events.c registra il catalogo con Event(195) e
+usa la stessa FR2Race21.dll della patch. Gli indirizzi di rete dei client
+restano associati alla sessione dell'host.
+Per verificare entrambe le configurazioni dalla cartella Sorgenti
+
+    python -B loop100.py
+    python -B loop97.py
+    python -B verify22.py "D:\Giochi\Ford Racing 2\fr2.exe"
+
+Il primo test usa processi x86 e UDP locale, con e senza catalogo simulato.
+L'ultimo emula i punti modificati nella versione PC 2004.
+
+Patch 22.5
+
+race/room100.h distingue posti prenotati, piloti ammessi e ospiti
+in attesa. enoughDrivers225() richiede un ospite confermato in griglia
+oltre all'host. La conferma iniziale, la selezione delle auto, le opzioni,
+la pubblicazione della griglia e la rivincita usano questo requisito.
+Il limite dei bot dipende dai posti umani impostati dall'host.
+Una disconnessione dopo l'avvio lascia attiva la gara in corso.
+
+loop100.py copre i menu nelle sei lingue, la partenza bloccata con il
+solo host, i duelli con zero bot, la perdita dell'ultimo ospite e due
+ingressi tardivi con quattro posti umani e quattro bot. Il test esegue
+gli stessi casi con i dati simulati del gioco base e dell'espansione.
+
+Patch 22.2
+
+race/mirror222.h attiva la telecamera posteriore locale e la cornice
+dello specchietto in rete con due posti locali interni. Con un posto il
+gioco gestisce già lo specchietto. A fine gara si ripristinano i controlli
+originali. L'eseguibile su disco resta invariato.
+
+    python -B verify222.py "D:\Giochi\Ford Racing 2\fr2.exe"
+
+testMirror222.c controlla attivazione, protezioni e ripristino in una
+copia in memoria. Il test Python emula i percorsi x86 di HUD e telecamera
+sulla versione 2004 con risorse grafiche simulate. Per controllare la
+resa in pista, provare la visuale interna da host e client, passare
+all'esterna e tornare all'interna. Verificare poi lo schermo diviso.

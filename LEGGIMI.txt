@@ -1,0 +1,159 @@
+FORD RACING 2    /    PATCH DLL 25.1 PUBBLICA
+Revisione con generazione locale. Le DLL di gioco restano invariate.
+Se usi già la stessa versione non occorre reinstallare. Per installare
+usa i dati locali originali e conserva i backup. La compilazione richiede
+gli strumenti descritti in README.md. L'installazione automatica funziona
+offline e non richiede un'installazione separata di Python.
+
+PC 2004  |  Versione di prova per Windows x64 con .NET Framework 4.8
+
+Questa patch base aggiunge le opzioni di rete, le griglie fino a 8 vetture,
+i percorsi inversi e Super difficile. Conserva il sistema audio del 2004.
+Non contiene le registrazioni aggiuntive, il gioco o l'espansione FR3.
+Multigiocatore offre solo Schermo suddiviso e Rete LAN. La LAN usa
+UDP 27602 come porta predefinita. Per collegarsi a distanza leggere
+TAILSCALE.txt. Il servizio è facoltativo e va configurato separatamente.
+
+NOVITÀ DELLA 25.1
+
+La patch gestisce l'avvio, il multiplayer, la visualizzazione delle auto
+e l'attenuazione degli scatti LAN sia da sola sia con l'espansione 2.1.
+Per i piloti umani remoti la patch attenua le correzioni di posizione
+senza modificare la fisica. In FR2Mod/Config.ini, sezione [Patch],
+LanSmoothing=0 disattiva il filtro. Con 1 o con la voce assente è attivo.
+
+AGGIORNAMENTO ALLA 25.1
+
+Chiudi FR2. Se hai un'espansione fino alla 2.0, salva Expansion.ini
+e rimuovila con il suo installer. Installa la 25.1 della stessa edizione
+della patch precedente. Per aggiungere la 2.1, usa poi il suo installer
+e le cartelle di FR2 e FR3. Ripristina le tue preferenze in Expansion.ini.
+Con la sola patch 25 puoi aggiornare direttamente. La vecchia intestazione
+di Config.ini può rimanere invariata. In FR2Mod/Startup.log, se abilitato,
+controlla la versione 25.1 e la voce LAN smoothing=1.
+
+Per disinstallare rimuovi prima l'espansione, poi la patch.
+SPECCHIETTO LAN 22.8
+
+Nella visuale interna di host e client, la telecamera posteriore usa
+le stesse coordinate della cornice. La correzione è locale e mantiene
+le opzioni di visuale, il giocatore singolo e lo schermo suddiviso.
+
+MENU LAN 22.7
+
+Usa le frecce a sinistra e a destra per cambiare il numero di giocatori
+e di bot. Appaiono solo quando ci sono più valori numerici disponibili.
+In Attesa piloti puoi ancora scegliere Aggiorna. Solo l'host vede
+il contatore nei menu LAN. Il primo numero indica
+quanti piloti umani sono connessi sul totale dei posti umani disponibili.
+LAN 2/4 indica due piloti collegati, host compreso, e due posti liberi.
+Il conteggio include chi attende la prossima gara ed esclude i bot.
+
+STANZE DINAMICHE IN LAN
+
+L'host imposta il massimo di giocatori umani (da 2 a 8, host compreso)
+e sceglie quanti bot usare. Ogni bot occupa un posto fisso degli otto.
+Con due umani e sei bot entra un solo ospite. Con quattro umani e zero
+bot si puo' partire in due e accogliere altri due giocatori in seguito.
+I posti vuoti restano liberi. Eliminazione richiede almeno tre vetture.
+
+Il massimo di bot disponibili dipende dal numero di posti umani
+riservati, anche se la stanza e' ancora vuota. Con 2, 3, 4, 5, 6 o 7
+posti umani puoi scegliere rispettivamente fino a 6, 5, 4, 3, 2 o 1 bot.
+Seleziona Senza bot per azzerare il numero. Con 8 posti umani rimangono
+solo Senza bot e Indietro.
+
+Dalla 22.5 puoi creare la stanza anche da solo. Per partire servono
+almeno due piloti umani, incluso l'host, anche se hai scelto dei bot.
+Finché sei solo il menu mostra ATTESA PILOTI. Appena il secondo pilota
+si collega ed è pronto puoi proseguire anche con posti umani liberi.
+
+Con quattro posti umani e quattro bot, due piloti partono con sei auto.
+Gli altri due posti restano disponibili per due piloti umani. I bot
+restano quattro anche quando la stanza si riempie. Per un duello scegli
+due posti umani e Senza bot. Per tenere sei posti liberi durante il
+duello scegli otto posti umani e Senza bot.
+
+Chi entra nei menu segue le scelte dell'host e conferma la propria vettura.
+Alla conferma della partenza si chiude la griglia. Un nuovo arrivo o
+un rientro occupa un posto umano libero e vede GARA GIÀ IN CORSO.
+Dovra' aspettare la gara successiva. Non viene mostrata la pista.
+
+La vettura di chi si scollega scompare dalla pista e dalle collisioni
+al rilevamento della disconnessione. Nessun bot prende il suo posto.
+Una perdita di rete improvvisa puo' richiedere circa cinque secondi.
+Il gioco conserva gli indici dei piloti fino al termine della gara.
+Se cambia il gruppo si torna alla selezione per formare la nuova griglia.
+Nessun posto è riservato per nome. La gara già avviata può concludersi
+anche dopo una disconnessione. Per la prossima partenza servono di
+nuovo almeno due piloti umani.
+
+Usare la 25.1 su tutti i PC, tutti con la stessa espansione adattata oppure
+tutti senza espansione. Le due configurazioni hanno protocolli distinti.
+I test con piu' processi locali non coprono una partita tra PC distanti.
+
+INSTALLAZIONE SU COPIA PULITA
+1. Chiudi FR2. Usa una cartella scrivibile del gioco 2004 originale, completa
+   di SAVEDATA\AUTOSAVE. Se mancano queste cartelle, creale prima di giocare.
+   Rimuovi prima eventuali espansioni e altre patch con i rispettivi installer.
+2. Avvia Installa-FR2-DLL-25.1-Pubblica.exe, seleziona la cartella e premi "Install".
+   L'installer non firmato include gia' tutto. Non copiare anche la cartella DLL.
+3. Avvia fr2.exe come al solito. Modifica FR2Mod\Config.ini a gioco chiuso.
+   Enabled=0 disattiva la mod mantenendo il loader. I due log sono facoltativi
+   e disattivati inizialmente. StartupLog=1 scrive FR2Mod\Startup.log.
+4. Per rimuovere i file aggiunti usa "Uninstall" nello stesso installer.
+   I log, i salvataggi e una copia della configurazione modificata restano.
+
+ALTERNATIVA MANUALE
+La cartella DLL contiene i componenti compilati. Occorrono anche tre menu
+da generare dai dati dell'utente. Non distribuire la cartella generata.
+Con Python 3.12, dalla cartella del pacchetto, esegui per esempio
+
+    py -3.12 Prepara-manuale.py "D:\Giochi\Ford Racing 2" "D:\FR2-pronta"
+
+Usa percorsi reali e una destinazione nuova. Copia il contenuto della cartella
+generata nel gioco, unendo UI con la cartella esistente senza sostituire file.
+Se un file esiste gia', fermati. Puoi usare "Uninstall" anche in questo caso.
+
+COMPATIBILITA'
+Richiede i menu originali GAMEF.UI e ROPT.UI e fr2.exe con SHA-256
+DE0E88A1BDA9DF8AEBD1EA1D27CE7BAE500645AEA9722E96B385324812E49768
+L'eseguibile rimane invariato sul disco. Le modifiche di gara vengono
+applicate in memoria dal plugin plugins\FR2Mod21.asi tramite Ultimate ASI
+Loader x86 (dsound.dll). Non combinare con altri loader o plugin.
+
+DIAGNOSI LAN
+
+NetworkLog=1 abilita la diagnostica locale in FR2Mod/LAN.log.
+Per la procedura di collegamento consulta TAILSCALE.txt.
+
+AUDIO WMA:347
+
+Se il filtro musicale originale non viene creato, FR2WMA.asi prova
+WM ASF Reader. Se il secondo lettore non e' disponibile, il gioco
+salta il brano. Il modulo non installa codec e non modifica il registro.
+WMAFallback=1 in [Patch] e' il valore predefinito anche se la voce manca.
+WMAFallback=0 disattiva solo la correzione. Enabled=0 disabilita la patch.
+StartupLog=1 abilita anche FR2-WMA347.log nella cartella del gioco.
+Diagnosi-WMA.exe verifica localmente i due filtri a 32 bit.
+Se l'errore persiste, controlla che il modulo sia in plugins e verifica
+il messaggio esatto e il contenuto del log.
+
+Frenata dei bot in senso inverso
+
+A Downtown (BAYC) la frenata aggiuntiva inizia prima di due curve.
+A Ghost Town restano attivi anche gli interventi della 21.2.
+
+Ghost Town (DESB), solo in senso inverso
+
+La 21.3 ha introdotto una frenata progressiva fra 548 e 642 m, prima del
+dosso e del salto in curva. Dopo la cresta del tratto finale, la seconda
+frenata inizia a 2399 m anziche' 2417 e termina a 2457 m. L'obiettivo
+scende da 104 a 100 km/h. Sono riferimenti per la frenata, non limiti
+rigidi. In entrambi i punti la correzione agisce solo sui bot sopra la
+velocita' prevista. Restano invariati i salti, i comandi dei giocatori
+e la taratura di tutte le altre zone.
+
+Si usa l'opzione ReverseAIBraking in FR2Mod\Config.ini, attiva di
+default. Il valore 0 disattiva anche le correzioni sui circuiti precedenti.
+
