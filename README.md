@@ -1,6 +1,6 @@
 # FR2 - Patch DLL 25.1 pubblica
 
-[English installation guide for both packages](INSTALL_EN.txt) · [License](LICENSE.txt)
+[English installation guide for both packages](INSTALL_EN.txt) · [Play online with Tailscale (English)](TAILSCALE_EN.md) · [License](LICENSE.txt)
 
 Edizione pubblica senza le clip personalizzate. Per installarla serve Ford Racing 2 PC 2004.
 
