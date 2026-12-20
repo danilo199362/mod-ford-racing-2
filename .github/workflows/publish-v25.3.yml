@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   publish:
-    if: github.repository == 'danilo199362/mod-ford-racing-2' && github.event.created == true
+    if: github.repository == 'danilo199362/mod-ford-racing-2' && github.event.before == 'ecf73d9b3327979fe1c9390d15379ee5b49f302a'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -21,7 +21,7 @@ jobs:
           installer='Installa-FR2-DLL-25.3-Pubblica.exe'
           test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$target"
           for file in "$installer" RELEASE_NOTES.md; do
-            gh api "repos/$GH_REPO/contents/$file?ref=$target" -H 'Accept: application/vnd.github.raw+json' > "$file"
+            curl --fail --silent --show-error --retry 3 "https://raw.githubusercontent.com/$GH_REPO/$target/$file" --output "$file"
           done
           echo "7debbc40ae83570b79c7cc36b840fd69a2a0dfd355f24a7f3b2a8d0307fa5fdc  $installer" | sha256sum -c -
           echo "0051a339d326d117513db678e24e9540c1c143a2d4300802b3e662d487c005a0  RELEASE_NOTES.md" | sha256sum -c -
