@@ -363,6 +363,13 @@ __declspec(dllexport) int __cdecl Event(int action,void *entity){
   memset((void*)(raceBase+0x9780),0,8*sizeof(DWORD));
  }
  if(action==195){catalog97=entity;return 1;}
+ if(action==214){
+  if(!active)return 0;
+  EnterCriticalSection(&lock);
+  DWORD laps=tx.settings.laps;
+  LeaveCriticalSection(&lock);
+  return laps<=99?(int)laps:0;
+ }
  if(action==196){
   if(!active||!entity)return 0;
   EnterCriticalSection(&lock);
@@ -540,7 +547,7 @@ __declspec(dllexport) int __cdecl Event(int action,void *entity){
   Options *local=entity;DWORD *limits=(DWORD*)(local+1);
   EnterCriticalSection(&lock);
   Options opt=tx.role==1?*local:rx.settings;
-  if(tx.role==1&&tx.plan.key==5&&selectedBoost==3)opt.laps=3;
+  // Relay uses the host lap selector, validated like a standard race.
   if(tx.role==1)opt.bots=extras();
   int ok=canAdvance225()&&tx.bots<=8-tx.capacity&&!returnCars100&&opt.laps>=1&&opt.laps<=limits[0]&&validLaps(tx.role==1?tx.plan.mode:rx.plan.mode,opt.laps)&&opt.field>=1&&opt.field<=2&&opt.diff>=1&&opt.diff<=limits[1]&&opt.bots==extras();
   if(tx.role==2||tx.plan.stage>=3)ok=0;

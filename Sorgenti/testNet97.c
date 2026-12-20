@@ -84,12 +84,12 @@ int main(int argc,char **argv){
   if(stage==3){
    table[0]=37;
    if(host){struct { Options settings;DWORD limit[2]; } o={{6,total-2,1,3},{10,3}};
-    if(tx.plan.stage==2)CHECK97(Event(14,&o)&&o.settings.laps==3);
+    if(tx.plan.stage==2)CHECK97(Event(14,&o)&&o.settings.laps==6);
    }
    if(step(37,host?2:4,(DWORD)table)==2){
     publish97(&tx.plan);racing=1;stage++;
-    CHECK97(complete(&tx.plan)&&tx.plan.course97==26&&tx.plan.turbo==3&&tx.settings.laps==3);
-    Paint98 data[8]={0};
+    CHECK97(complete(&tx.plan)&&tx.plan.course97==26&&tx.plan.turbo==3&&tx.settings.laps==6);
+    CHECK97(Event(214,NULL)==6);Paint98 data[8]={0};
     CHECK97(Event(201,data));
     for(unsigned i=0;i<total;i++){
      unsigned j=seat97(i,tx.seat);
@@ -104,9 +104,9 @@ int main(int argc,char **argv){
    for(int i=0;i<total;i++){
     unsigned seat=seat97(i,tx.seat);
     Update97 u={.slot=i};
-    if(owner(seat)){u.state.xyz[0]=100+seat;u.state.leg=seat%2;u.state.active=1;seen[seat]=GetTickCount();}
+    if(owner(seat)){u.state.xyz[0]=100+seat;u.state.leg=seat%5;u.state.active=1;seen[seat]=GetTickCount();}
     int result=Event(197,&u);
-    if(!owner(seat)&&(!result||u.state.xyz[0]!=100+seat||u.state.leg!=seat%2||!u.state.active))ok=0;
+    if(!owner(seat)&&(!result||u.state.xyz[0]!=100+seat||u.state.leg!=seat%5||!u.state.active))ok=0;
    }
    if(ok)passed++;
   }

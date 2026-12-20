@@ -1,5 +1,5 @@
 /* FR2 PC 2004 only. Called once by Ultimate ASI Loader outside DllMain.
-   25.1 owns dispatch, both render paths, memory and the expansion interface. */
+   25.2 owns dispatch, both render paths, memory and the expansion interface. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <wincrypt.h>
@@ -12,7 +12,7 @@ static int enabled(const wchar_t *key){return GetPrivateProfileIntW(L"Patch",key
 static void report(const char *msg){
  if(!enabled(L"StartupLog"))return;
  FILE *f=fopen("FR2Mod\\Startup.log","w");
- if(f){fprintf(f,"FR2 25.1 / PC 2004\n%s\n",msg);fclose(f);}
+ if(f){fprintf(f,"FR2 25.2 / PC 2004\n%s\n",msg);fclose(f);}
 }
 static int original(const wchar_t *path){
  HCRYPTPROV provider=0;HCRYPTHASH hash=0;BYTE sum[32],buf[8192];DWORD n=32;

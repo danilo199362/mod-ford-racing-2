@@ -1,4 +1,4 @@
-Ford Racing 2 - DLL 25.1 pubblica
+Ford Racing 2 - DLL 25.3 pubblica
 Da questa cartella, Windows x64 con Python 3.12 e .NET Framework 4.8
 
     python -m pip install -r requirements.txt
@@ -25,11 +25,19 @@ scambiarlo con un altro componente audio. La build pubblica esclude il
 codice di riproduzione delle registrazioni personalizzate.
 
 Test da riga di comando su copia isolata
-    Installa-FR2-DLL-25.1-Pubblica.exe --install "D:\Giochi\Ford Racing 2"
-    Installa-FR2-DLL-25.1-Pubblica.exe --remove "D:\Giochi\Ford Racing 2"
+    Installa-FR2-DLL-25.3-Pubblica.exe --install "D:\Giochi\Ford Racing 2"
+    Installa-FR2-DLL-25.3-Pubblica.exe --remove "D:\Giochi\Ford Racing 2"
 Codice di uscita 0 in caso di successo, 1 per errore.
 
-Patch 25.1
+Patch 25.3
+
+Il modulo aggiuntivo stock253.c mantiene invariati i moduli della 25.2.
+Verifica la versione PC 2004 e la riga della classe STOCK. Abilita
+BAY e FLORIDA nella maschera dei gruppi pista, da 0x60 a 0x6A. Il gruppo
+predefinito TRACK e i requisiti di sblocco restano invariati. Il test
+compilato con TEST253 verifica tutti e sei i gruppi e rifiuta una riga
+non riconosciuta. Il modulo segue Enabled e StockRoads in [Patch].
+La modifica riguarda le piste native, anche con l'espansione 2.3.
 
 mod.c inizializza FR2Race21.dll e il modulo FR2Lan25.asi. La patch
 mantiene l'unica implementazione del filtro in smooth25.h. visual151.py
@@ -37,7 +45,7 @@ prepara la proiezione comune, core251.py genera il layout di base.
 L'interfaccia versionata in host251.h permette a FR2X82.dll di registrare
 le estensioni tramite RegisterExpansion251. La patch valida la versione,
 gestisce gli eventi, raccoglie le richieste e applica il layout in memoria.
-I moduli ASI di base restano identici durante l'installazione della 2.1.
+I moduli ASI di base restano identici durante l'installazione della 2.3.
 Per verificare le due versioni confronta gli SHA-256 prima e dopo.
 
 Patch 24

@@ -1,12 +1,31 @@
-# FR2 - Patch DLL 25.1 pubblica
+# FR2 - Patch DLL 25.3 pubblica
+
+**[Download the latest public patch](https://github.com/danilo199362/mod-ford-racing-2/releases/latest)** · [All releases](https://github.com/danilo199362/mod-ford-racing-2/releases)
+
+For a new installation, download the latest [public patch](https://github.com/danilo199362/mod-ford-racing-2/releases/latest) first. If you want the extra cars, tracks and modes, also download the latest [expansion](https://github.com/danilo199362/espansione-ford-racing-2/releases/latest). Use the same versions on every LAN PC.
+
+Each release includes an English installer under **Assets**. To rebuild that exact version, extract its **Source code (zip)** and run `.\Compila.ps1 -Verifica` from the extracted folder in PowerShell. See [the build requirements](INSTALL_EN.txt) and [reference checksums](Riferimento.sha256). For a modified build, use `-Sviluppo`.
 
 [English installation guide for both packages](INSTALL_EN.txt) · [Play online with Tailscale (English)](TAILSCALE_EN.md) · [License](LICENSE.txt)
 
 Edizione pubblica senza le clip personalizzate. Per installarla serve Ford Racing 2 PC 2004.
 
-L'installer è in inglese. La lingua del gioco, le DLL e la generazione locale dei dati restano invariate. Se hai già installato questa versione, puoi continuare a usarla. L'impronta dell'installer cambia rispetto al pacchetto precedente.
+La 25.3 permette di scegliere le Stock Car sui sei circuiti stradali
+originali di Bay e Florida e sui quattro ovali. Deserto e Giungla
+restano esclusi. Le regole di sblocco e le altre classi restano invariate.
+La selezione delle piste importate resta gestita dall'espansione.
 
-L'installer pronto all'uso è `Installa-FR2-DLL-25.1-Pubblica.exe`. Per installazione, rimozione e aggiornamento leggi [LEGGIMI.txt](LEGGIMI.txt). Per la compilazione non servono i giochi. La procedura non installa nulla nelle loro cartelle e lascia intatto `fr2.exe`.
+Con la 25.2 puoi aggiornare direttamente usando la stessa edizione,
+anche se hai già la 2.8.9. Chiudi il gioco e scegli Install.
+Se hai una vecchia espansione, salva Expansion.ini e rimuovila con
+il suo installer prima di aggiornare. Un avviso della patch può ancora
+citare la 2.3. Per questa coppia usa l'espansione 2.8.9 dopo la 25.3.
+Il file plugins/FR2Stock253.asi applica la regola in memoria. Per
+ripristinare i soli ovali aggiungi StockRoads=0 in [Patch] nel file
+FR2Mod/Config.ini a gioco chiuso. La voce assente equivale a 1.
+In LAN usa le stesse versioni e impostazioni su tutti i PC.
+
+L'installer pronto all'uso è `Installa-FR2-DLL-25.3-Pubblica.exe`. Per installazione, rimozione e aggiornamento leggi [LEGGIMI.txt](LEGGIMI.txt). Per la compilazione non servono i giochi. La procedura non installa nulla nelle loro cartelle e lascia intatto `fr2.exe`.
 
 ## Ricompilare e confrontare
 
@@ -27,13 +46,13 @@ La procedura compila in una cartella temporanea usando `Sorgenti` e `Prepara-man
 Per confrontare gli installer anche manualmente
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\Installa-FR2-DLL-25.1-Pubblica.exe', '.\dist\Installa-FR2-DLL-25.1-Pubblica.exe'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Installa-FR2-DLL-25.3-Pubblica.exe', '.\dist\Installa-FR2-DLL-25.3-Pubblica.exe'
 ```
 
 SHA-256 dell'installer di riferimento
 
 ```text
-f65a3a88d0a2ce97bca10a5f296dbc7fc9f9f1f2cce233e06134162f1b351ab0
+7debbc40ae83570b79c7cc36b840fd69a2a0dfd355f24a7f3b2a8d0307fa5fdc
 ```
 
 ## Riproducibilità

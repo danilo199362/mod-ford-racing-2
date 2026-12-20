@@ -20,6 +20,10 @@ with tempfile.TemporaryDirectory() as t:
  check(b'Voices10' not in (d/'FR2Race21.dll').read_bytes())
  cc('mod.c',d/'FR2Mod.dll','-ladvapi32')
  cc('lan25.c',d/'FR2Lan25.asi')
+ cc('stock253.c',d/'FR2Stock253.asi','-ladvapi32')
+ roads=d/'test253.exe'
+ subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-DTEST253','stock253.c','-o',roads],check=True)
+ subprocess.run([roads],check=True)
  test=d/'test25.exe'
  subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','test25.c','-o',test],check=True)
  subprocess.run([test],check=True)
@@ -33,6 +37,7 @@ with tempfile.TemporaryDirectory() as t:
   z.write(d/'FR2Mod.dll','plugins/FR2Mod21.asi')
   z.write(d/'FR2Race21.dll','FR2Mod/FR2Race21.dll')
   z.write(d/'FR2Lan25.asi','plugins/FR2Lan25.asi')
+  z.write(d/'FR2Stock253.asi','plugins/FR2Stock253.asi')
   z.write(d/'FR2WMA.asi','plugins/FR2WMA.asi')
   z.write('Config.ini','FR2Mod/Config.ini')
  from release_meta import zip_dates
@@ -45,7 +50,7 @@ with tempfile.TemporaryDirectory() as t:
    dst=root.parent/'DLL'/key
    dst.parent.mkdir(exist_ok=True,parents=True)
    dst.write_bytes(pkg.read(key))
- out=root.parent/'Installa-FR2-DLL-25.1-Pubblica.exe'
+ out=root.parent/'Installa-FR2-DLL-25.3-Pubblica.exe'
  subprocess.run([P(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe','/nologo','/target:winexe','/optimize+','/platform:x64','/r:System.IO.Compression.dll','/resource:'+str(d/'files.zip')+',files','/out:'+str(out),'Installer.cs','MenuBuilder.cs'],check=True)
  from release_meta import finalize
  finalize(out)

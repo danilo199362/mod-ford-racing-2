@@ -31,7 +31,7 @@ def main():
         args.error("Serve fr2.exe originale PC 2004.")
     menus = build_menus(game)
     paths = ["dsound.dll", "FR2Mod/Config.ini", "FR2Mod/FR2Race21.dll",
-             "FR2Mod/UAL-LICENSE.txt", "plugins/FR2Mod21.asi", "plugins/FR2WMA.asi", "plugins/FR2Lan25.asi"]
+             "FR2Mod/UAL-LICENSE.txt", "plugins/FR2Mod21.asi", "plugins/FR2WMA.asi", "plugins/FR2Lan25.asi", "plugins/FR2Stock253.asi"]
     for key in ["plugins","scripts","update","modloader","FR2Mod","dsound.dll",
                 "dsound.ini","global.ini","dinput8.dll","winmm.dll","version.dll",
                 "Expansion.ini"] + ["UI/"+name+".UI" for name in menus]:

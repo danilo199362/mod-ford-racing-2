@@ -1,9 +1,32 @@
-FORD RACING 2    /    PATCH DLL 25.1 PUBBLICA
-Revisione con generazione locale. Le DLL di gioco restano invariate.
-Se usi già la stessa versione non occorre reinstallare. Per installare
-usa i dati locali originali e conserva i backup. La compilazione richiede
-gli strumenti descritti in README.md. L'installazione automatica funziona
-offline e non richiede un'installazione separata di Python.
+FORD RACING 2    /    PATCH DLL 25.3 PUBBLICA
+
+Scarica sempre l'ultima patch pubblica e, se usi i contenuti aggiuntivi,
+anche l'ultima espansione. In LAN usa le stesse versioni su tutti i PC.
+
+Patch pubblica
+https://github.com/danilo199362/mod-ford-racing-2/releases/latest
+
+Espansione
+https://github.com/danilo199362/espansione-ford-racing-2/releases/latest
+
+Nella sezione Assets di ogni release trovi l'installer e i sorgenti
+della stessa versione. Per ricompilarla estrai Source code (zip) ed esegui
+.\Compila.ps1 -Verifica in PowerShell. I requisiti sono nel README.
+
+La 25.3 permette di scegliere le Stock Car sui sei circuiti stradali
+originali di Bay e Florida e sui quattro ovali. Deserto e Giungla
+restano esclusi. Le regole di sblocco e le altre classi restano invariate.
+La selezione delle piste importate resta gestita dall'espansione.
+
+Con la 25.2 puoi aggiornare direttamente usando la stessa edizione,
+anche se hai già la 2.8.9. Chiudi il gioco e scegli Install.
+Se hai una vecchia espansione, salva Expansion.ini e rimuovila con
+il suo installer prima di aggiornare. Un avviso della patch può ancora
+citare la 2.3. Per questa coppia usa l'espansione 2.8.9 dopo la 25.3.
+Il file plugins/FR2Stock253.asi applica la regola in memoria. Per
+ripristinare i soli ovali aggiungi StockRoads=0 in [Patch] nel file
+FR2Mod/Config.ini a gioco chiuso. La voce assente equivale a 1.
+In LAN usa le stesse versioni e impostazioni su tutti i PC.
 
 PC 2004  |  Versione di prova per Windows x64 con .NET Framework 4.8
 
@@ -14,23 +37,22 @@ Multigiocatore offre solo Schermo suddiviso e Rete LAN. La LAN usa
 UDP 27602 come porta predefinita. Per collegarsi a distanza leggere
 TAILSCALE.txt. Il servizio è facoltativo e va configurato separatamente.
 
-NOVITÀ DELLA 25.1
+FUNZIONI DELLA PATCH
 
 La patch gestisce l'avvio, il multiplayer, la visualizzazione delle auto
-e l'attenuazione degli scatti LAN sia da sola sia con l'espansione 2.1.
+e l'attenuazione degli scatti LAN sia da sola sia con l'espansione 2.8.9.
 Per i piloti umani remoti la patch attenua le correzioni di posizione
 senza modificare la fisica. In FR2Mod/Config.ini, sezione [Patch],
 LanSmoothing=0 disattiva il filtro. Con 1 o con la voce assente è attivo.
 
-AGGIORNAMENTO ALLA 25.1
+AGGIORNAMENTO ALLA 25.3
 
-Chiudi FR2. Se hai un'espansione fino alla 2.0, salva Expansion.ini
-e rimuovila con il suo installer. Installa la 25.1 della stessa edizione
-della patch precedente. Per aggiungere la 2.1, usa poi il suo installer
-e le cartelle di FR2 e FR3. Ripristina le tue preferenze in Expansion.ini.
-Con la sola patch 25 puoi aggiornare direttamente. La vecchia intestazione
-di Config.ini può rimanere invariata. In FR2Mod/Startup.log, se abilitato,
-controlla la versione 25.1 e la voce LAN smoothing=1.
+Per passare dalla 25.2 segui le indicazioni iniziali. Con una patch
+precedente rimuovi prima l'eventuale espansione con il suo installer
+dopo aver salvato Expansion.ini. Aggiorna la patch della stessa edizione.
+Installa l'espansione 2.8.9 se la usi e ripristina le tue preferenze.
+Il modulo base e Startup.log possono riportare ancora 25.2. Controlla
+la presenza di plugins/FR2Stock253.asi e verifica con l'installer 25.3.
 
 Per disinstallare rimuovi prima l'espansione, poi la patch.
 SPECCHIETTO LAN 22.8
@@ -88,7 +110,7 @@ Nessun posto è riservato per nome. La gara già avviata può concludersi
 anche dopo una disconnessione. Per la prossima partenza servono di
 nuovo almeno due piloti umani.
 
-Usare la 25.1 su tutti i PC, tutti con la stessa espansione adattata oppure
+Usare la 25.3 su tutti i PC, tutti con la stessa espansione adattata oppure
 tutti senza espansione. Le due configurazioni hanno protocolli distinti.
 I test con piu' processi locali non coprono una partita tra PC distanti.
 
@@ -96,7 +118,7 @@ INSTALLAZIONE SU COPIA PULITA
 1. Chiudi FR2. Usa una cartella scrivibile del gioco 2004 originale, completa
    di SAVEDATA\AUTOSAVE. Se mancano queste cartelle, creale prima di giocare.
    Rimuovi prima eventuali espansioni e altre patch con i rispettivi installer.
-2. Avvia Installa-FR2-DLL-25.1-Pubblica.exe, seleziona la cartella e premi "Install".
+2. Avvia Installa-FR2-DLL-25.3-Pubblica.exe, seleziona la cartella e premi "Install".
    L'installer non firmato include gia' tutto. Non copiare anche la cartella DLL.
 3. Avvia fr2.exe come al solito. Modifica FR2Mod\Config.ini a gioco chiuso.
    Enabled=0 disattiva la mod mantenendo il loader. I due log sono facoltativi

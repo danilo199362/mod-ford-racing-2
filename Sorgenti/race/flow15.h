@@ -163,7 +163,7 @@ static int step(int module,int status,DWORD table){
   if(module==43){publish97(p);putChoice(table,0,53,lookup(TRACK,p->track,0));return 2;}
   if(module==37&&host){
    Options o=tx.settings;
-   if((p->turbo==3&&o.laps!=3)||!validLaps(p->mode,o.laps)||!U(0x52cb7c)||o.laps>U(U(0x52cb7c)+0x84)||o.diff>U(0x77f8f0)||o.bots!=extras())return 4;
+   if(!validLaps(p->mode,o.laps)||!U(0x52cb7c)||o.laps>U(U(0x52cb7c)+0x84)||o.diff>U(0x77f8f0)||o.bots!=extras())return 4;
    putChoice(table,0,39,o.laps);putChoice(table,1,40,o.bots);putChoice(table,2,41,o.field);putChoice(table,3,26,o.diff);
    status=2;
   }
@@ -226,7 +226,7 @@ static int step(int module,int status,DWORD table){
  }
  Options o=rx.settings;
  if(p->stage<3||!complete(p)||!o.laps||o.laps>99||o.bots!=extras()||o.field<1||o.field>2||!o.diff||o.diff>3)return 4;
- if((p->turbo==3&&o.laps!=3)||!validLaps(p->mode,o.laps)||!U(0x52cb7c)||o.laps>U(U(0x52cb7c)+0x84)||o.diff>U(0x77f8f0))return 4;
+ if(!validLaps(p->mode,o.laps)||!U(0x52cb7c)||o.laps>U(U(0x52cb7c)+0x84)||o.diff>U(0x77f8f0))return 4;
  tx.plan=*p;tx.plan.stage=4;tx.settings=o;
  if(p->stage!=4)return 4;
  putChoice(table,0,39,o.laps);putChoice(table,1,40,o.bots);putChoice(table,2,41,o.field);putChoice(table,3,26,o.diff);
