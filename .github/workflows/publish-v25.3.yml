@@ -1,0 +1,28 @@
+name: Publish v25.3
+on:
+  push:
+    branches: ['release/v25.3']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'danilo199362/mod-ford-racing-2' && github.event.created == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the original files and publish the tagged release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: 'danilo199362/mod-ford-racing-2'
+        shell: bash
+        run: |
+          set -euo pipefail
+          target='4451a9388dd4906bac7f85290d20671c969e332c'
+          installer='Installa-FR2-DLL-25.3-Pubblica.exe'
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$target"
+          for file in "$installer" RELEASE_NOTES.md; do
+            gh api "repos/$GH_REPO/contents/$file?ref=$target" -H 'Accept: application/vnd.github.raw+json' > "$file"
+          done
+          echo "7debbc40ae83570b79c7cc36b840fd69a2a0dfd355f24a7f3b2a8d0307fa5fdc  $installer" | sha256sum -c -
+          echo "0051a339d326d117513db678e24e9540c1c143a2d4300802b3e662d487c005a0  RELEASE_NOTES.md" | sha256sum -c -
+          gh release create 'v25.3' "$installer" --target "$target" --latest --title 'Ford Racing 2 - Public DLL Patch v25.3' --notes-file RELEASE_NOTES.md
