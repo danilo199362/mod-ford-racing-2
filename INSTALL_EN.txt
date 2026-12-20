@@ -68,20 +68,27 @@ BEFORE YOU START
   Compare the result with the release publisher's SHA-256. A checksum
   supplied with an untrusted download alone cannot establish its origin.
 
-UPGRADING AN EXISTING INSTALLATION
+UPGRADING FROM A PREVIOUS RELEASE
 
-1. Close FR2. Save your configuration files outside the game folder.
-   To replace an older expansion, uninstall it with its own installer
-   before updating the patch. Keep its backup folder until removal ends.
-2. If you have public Patch 25.1 or 25.2, run the 25.3 public installer
-   and choose Install. If you already have 25.3, keep it. Expansion
-   2.8.9 also supports 25.2. Use 25.3 for Stock Cars on road circuits.
-3. Install Expansion 2.8.9 as in step 2 below if you want the extra
-   content. Restore your preferred settings and keep the new backup.
+Keep the installers for BOTH versions you have installed. Use those
+installers to remove the old expansion and mod before installing the new
+versions. Close FR2 and back up your saved games, FR2Mod\Config.ini and
+Expansion.ini outside the game folder. Keep the game backup folders in
+place until removal finishes.
 
-If a patch upgrade warning mentions Expansion 2.3, that version number
-is outdated. Remove the older expansion using its own installer, then
-install Patch 25.3 followed by Expansion 2.8.9.
+1. Open the OLD expansion installer and select Uninstall.
+   For Expansion 2.1, download the installer under Assets at
+   https://github.com/danilo199362/espansione-ford-racing-2/releases/tag/v2.1
+2. Open the OLD public patch installer and select Uninstall.
+   For Patch 25.1, download the installer under Assets at
+   https://github.com/danilo199362/mod-ford-racing-2/releases/tag/v25.1
+3. Use the NEW 25.3 public patch installer and select Install.
+4. Use the NEW 2.8.9 expansion installer and select Install.
+
+For other versions, use the matching old installers. Skip removal for
+components you never installed. On a clean copy, start at step 3.
+The expansion is optional. Restore your preferred settings and keep
+both new installers for future removal.
 
 STEP 1   INSTALL THE PUBLIC PATCH
 
@@ -195,9 +202,7 @@ FROM 2.8.7
 
 Version 2.8.7 tunes 22 imported Classic, Modern, Performance and Offroad
 cars individually using FR3 model data and FR2 class limits. The original
-cars, Model A and Model T are unchanged. Keep your Expansion.ini settings,
-remove the previous expansion with its own installer, then install 2.8.9 on
-every LAN PC. Sorgenti/comparison287.csv lists estimates from a flat-road
+cars, Model A and Model T are unchanged. Sorgenti/comparison287.csv lists estimates from a flat-road
 simulation. Reference speeds and theoretical redlines are separate values.
 
 FROM 2.8.6
@@ -211,8 +216,7 @@ FROM 2.8.5
 
 Scenery on all Colonial Run and Asuka Battle routes uses longer draw
 distances based on object size. Displaced tree groups use nearby sectors.
-Applies to both directions and each local view, including LAN. Remove the
-previous expansion with its own installer and update each PC.
+Applies to both directions and each local view, including LAN.
 
 FROM 2.8.4
 
@@ -221,8 +225,7 @@ Imported tracks use stock FR3 friction and drag at each wheel. Setup
 generates FR2Mod/Terrain284.dat locally from the original FR3 SURFACE.DAT,
 TRACKS.DAT and track materials. Modified handling profiles are not used.
 FR2 still runs the vehicle physics. Original FR2 tracks retain their grip.
-Use this version on every LAN PC. Remove the previous expansion with its
-own installer before updating.
+Use this version on every LAN PC.
 
 TURBO FROM 2.8.3
 
@@ -283,8 +286,6 @@ CITY HIGHWAY FIX FROM 2.5
 
 On City Highway in both directions, the 240 streetlight flares now use
 the same draw distance as the poles (495 metres, previously 200 for flares).
-Keep Patch 25.2 or 25.3. Back up Expansion.ini, remove the previous
-expansion with its own installer, install 2.8.9 and restore your settings.
 
 RS200 FIX FROM 2.4
 
@@ -298,9 +299,6 @@ Steering now recenters at the FR2 class rate on all 24 imported cars.
 Steering builds up more gradually on 23 cars. The 1948 F1 keeps its
 lower rate. Maximum steering angle decreases at speed according to
 wheelbase. Engines, gear ratios, tires, brakes and suspension are unchanged.
-If Patch 25.2 or 25.3 is installed, keep it. Back up Expansion.ini, remove the
-previous expansion using its installer, then install 2.8.9 and restore
-your preferences. Use the same version on every computer on the LAN.
 
 FEATURES RETAINED FROM 2.2
 

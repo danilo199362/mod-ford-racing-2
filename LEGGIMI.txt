@@ -1,5 +1,23 @@
 FORD RACING 2    /    PATCH DLL 25.3 PUBBLICA
 
+COME AGGIORNARE MOD ED ESPANSIONE
+
+Chiudi FR2 e copia fuori dalla cartella del gioco i salvataggi,
+FR2Mod\Config.ini ed Expansion.ini. Conserva le cartelle di backup.
+Per disinstallare servono gli installer delle versioni già installate.
+Se li hai persi, scaricali dalla sezione Assets delle rispettive release.
+
+1. Rimuovi prima la vecchia espansione con il suo installer (Uninstall).
+   Per la 2.1 usa https://github.com/danilo199362/espansione-ford-racing-2/releases/tag/v2.1
+2. Rimuovi poi la vecchia mod con il suo installer (Uninstall).
+   Per la 25.1 usa https://github.com/danilo199362/mod-ford-racing-2/releases/tag/v25.1
+3. Installa la patch pubblica 25.3 con il nuovo installer (Install).
+4. Installa l'espansione 2.8.9 con il nuovo installer (Install).
+
+Per altre versioni usa i rispettivi installer. Su una copia pulita parti
+dal punto 3. Se usi solo la patch, salta i passaggi dell'espansione.
+Ripristina le tue preferenze e conserva i nuovi installer.
+
 Scarica sempre l'ultima patch pubblica e, se usi i contenuti aggiuntivi,
 anche l'ultima espansione. In LAN usa le stesse versioni su tutti i PC.
 
@@ -18,11 +36,6 @@ originali di Bay e Florida e sui quattro ovali. Deserto e Giungla
 restano esclusi. Le regole di sblocco e le altre classi restano invariate.
 La selezione delle piste importate resta gestita dall'espansione.
 
-Con la 25.2 puoi aggiornare direttamente usando la stessa edizione,
-anche se hai già la 2.8.9. Chiudi il gioco e scegli Install.
-Se hai una vecchia espansione, salva Expansion.ini e rimuovila con
-il suo installer prima di aggiornare. Un avviso della patch può ancora
-citare la 2.3. Per questa coppia usa l'espansione 2.8.9 dopo la 25.3.
 Il file plugins/FR2Stock253.asi applica la regola in memoria. Per
 ripristinare i soli ovali aggiungi StockRoads=0 in [Patch] nel file
 FR2Mod/Config.ini a gioco chiuso. La voce assente equivale a 1.
@@ -45,12 +58,6 @@ Per i piloti umani remoti la patch attenua le correzioni di posizione
 senza modificare la fisica. In FR2Mod/Config.ini, sezione [Patch],
 LanSmoothing=0 disattiva il filtro. Con 1 o con la voce assente è attivo.
 
-AGGIORNAMENTO ALLA 25.3
-
-Per passare dalla 25.2 segui le indicazioni iniziali. Con una patch
-precedente rimuovi prima l'eventuale espansione con il suo installer
-dopo aver salvato Expansion.ini. Aggiorna la patch della stessa edizione.
-Installa l'espansione 2.8.9 se la usi e ripristina le tue preferenze.
 Il modulo base e Startup.log possono riportare ancora 25.2. Controlla
 la presenza di plugins/FR2Stock253.asi e verifica con l'installer 25.3.
 

@@ -4,6 +4,10 @@
 
 For a new installation, download the latest [public patch](https://github.com/danilo199362/mod-ford-racing-2/releases/latest) first. If you want the extra cars, tracks and modes, also download the latest [expansion](https://github.com/danilo199362/espansione-ford-racing-2/releases/latest). Use the same versions on every LAN PC.
 
+**[Read the changelog and upgrade instructions](RELEASE_NOTES.md)**
+
+**Upgrading an existing installation?** You need the installers for the versions already installed. Close the game and back up your saves and settings. Use the [old expansion installer](https://github.com/danilo199362/espansione-ford-racing-2/releases/tag/v2.1) first and the [old patch installer](https://github.com/danilo199362/mod-ford-racing-2/releases/tag/v25.1) second to uninstall the previous pair. These links are for 2.1 and 25.1. For other versions, use their matching installers. Then install the new public patch first and the optional expansion second.
+
 Each release includes an English installer under **Assets**. To rebuild that exact version, extract its **Source code (zip)** and run `.\Compila.ps1 -Verifica` from the extracted folder in PowerShell. See [the build requirements](INSTALL_EN.txt) and [reference checksums](Riferimento.sha256). For a modified build, use `-Sviluppo`.
 
 [English installation guide for both packages](INSTALL_EN.txt) · [Play online with Tailscale (English)](TAILSCALE_EN.md) · [License](LICENSE.txt)
@@ -15,11 +19,6 @@ originali di Bay e Florida e sui quattro ovali. Deserto e Giungla
 restano esclusi. Le regole di sblocco e le altre classi restano invariate.
 La selezione delle piste importate resta gestita dall'espansione.
 
-Con la 25.2 puoi aggiornare direttamente usando la stessa edizione,
-anche se hai già la 2.8.9. Chiudi il gioco e scegli Install.
-Se hai una vecchia espansione, salva Expansion.ini e rimuovila con
-il suo installer prima di aggiornare. Un avviso della patch può ancora
-citare la 2.3. Per questa coppia usa l'espansione 2.8.9 dopo la 25.3.
 Il file plugins/FR2Stock253.asi applica la regola in memoria. Per
 ripristinare i soli ovali aggiungi StockRoads=0 in [Patch] nel file
 FR2Mod/Config.ini a gioco chiuso. La voce assente equivale a 1.
