@@ -13,14 +13,26 @@ with tempfile.TemporaryDirectory() as t:
  check212=d/'test212.exe'
  subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','test212.c','-o',check212],check=True)
  subprocess.run([check212],check=True)
+ rank=d/'rank87.exe'
+ subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','-I',str(d),'test87.c','-luser32','-lwinmm','-lgdi32','-lws2_32','-o',rank],check=True)
+ subprocess.run([rank],check=True,cwd=d)
  probe=d/'testMenu224.exe'
  subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','-I',str(d),'testMenu224.c','-luser32','-lwinmm','-lws2_32','-o',probe],check=True)
  subprocess.run([probe],check=True,cwd=d)
+ subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','-I',str(d),'testPanel82.c','-luser32','-lwinmm','-lws2_32','-o',d/'panel82.exe'],check=True)
+ subprocess.run([d/'panel82.exe'],check=True)
+ subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','-I',str(d),'testChat94.c','-luser32','-lwinmm','-lws2_32','-o',d/'chat94.exe'],check=True)
+ subprocess.run([d/'chat94.exe'],check=True,cwd=d)
  cc('race/race17.c',d/'FR2Race21.dll','-DFR2_PUBLIC','-lws2_32','-lwinmm')
  check(b'Voices10' not in (d/'FR2Race21.dll').read_bytes())
  cc('mod.c',d/'FR2Mod.dll','-ladvapi32')
  cc('lan25.c',d/'FR2Lan25.asi')
  cc('stock253.c',d/'FR2Stock253.asi','-ladvapi32')
+ cc('draft254.c',d/'FR2Draft254.asi','-ladvapi32')
+ from verify254 import verify as test_draft
+ test_draft(d/'FR2Draft254.asi')
+ from verify288 import verify as test_stock_lights
+ test_stock_lights(d/'FR2Stock253.asi')
  roads=d/'test253.exe'
  subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-DTEST253','stock253.c','-o',roads],check=True)
  subprocess.run([roads],check=True)
@@ -38,6 +50,7 @@ with tempfile.TemporaryDirectory() as t:
   z.write(d/'FR2Race21.dll','FR2Mod/FR2Race21.dll')
   z.write(d/'FR2Lan25.asi','plugins/FR2Lan25.asi')
   z.write(d/'FR2Stock253.asi','plugins/FR2Stock253.asi')
+  z.write(d/'FR2Draft254.asi','plugins/FR2Draft254.asi')
   z.write(d/'FR2WMA.asi','plugins/FR2WMA.asi')
   z.write('Config.ini','FR2Mod/Config.ini')
  from release_meta import zip_dates
@@ -50,7 +63,7 @@ with tempfile.TemporaryDirectory() as t:
    dst=root.parent/'DLL'/key
    dst.parent.mkdir(exist_ok=True,parents=True)
    dst.write_bytes(pkg.read(key))
- out=root.parent/'Installa-FR2-DLL-25.3-Pubblica.exe'
+ out=root.parent/'Installa-FR2-DLL-25.94-Pubblica.exe'
  subprocess.run([P(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe','/nologo','/target:winexe','/optimize+','/platform:x64','/r:System.IO.Compression.dll','/resource:'+str(d/'files.zip')+',files','/out:'+str(out),'Installer.cs','MenuBuilder.cs'],check=True)
  from release_meta import finalize
  finalize(out)

@@ -1,37 +1,152 @@
-FORD RACING 2    /    PATCH DLL 25.3 PUBBLICA
+FORD RACING 2    /    PATCH DLL 25.94 PUBBLICA
 
-COME AGGIORNARE MOD ED ESPANSIONE
+Aggiornamento diretto alla 25.94
 
-Chiudi FR2 e copia fuori dalla cartella del gioco i salvataggi,
-FR2Mod\Config.ini ed Expansion.ini. Conserva le cartelle di backup.
-Per disinstallare servono gli installer delle versioni già installate.
-Se li hai persi, scaricali dalla sezione Assets delle rispettive release.
+Chiudi il gioco, apri il nuovo installer della stessa edizione e scegli
+la cartella di fr2.exe. Premi Install / Update per aggiornare la patch, anche
+dalla 25.3. Non serve disinstallare la patch precedente né usare il
+vecchio installer. Le impostazioni e i salvataggi vengono conservati.
 
-1. Rimuovi prima la vecchia espansione con il suo installer (Uninstall).
-   Per la 2.1 usa https://github.com/danilo199362/espansione-ford-racing-2/releases/tag/v2.1
-2. Rimuovi poi la vecchia mod con il suo installer (Uninstall).
-   Per la 25.1 usa https://github.com/danilo199362/mod-ford-racing-2/releases/tag/v25.1
-3. Installa la patch pubblica 25.3 con il nuovo installer (Install).
-4. Installa l'espansione 2.8.9 con il nuovo installer (Install).
+Chat nella lobby LAN della 25.94
 
-Per altre versioni usa i rispettivi installer. Su una copia pulita parti
-dal punto 3. Se usi solo la patch, salta i passaggi dell'espansione.
-Ripristina le tue preferenze e conserva i nuovi installer.
+Il testo inviato appare sotto il nome anche con il solo host in stanza.
 
-Scarica sempre l'ultima patch pubblica e, se usi i contenuti aggiuntivi,
-anche l'ultima espansione. In LAN usa le stesse versioni su tutti i PC.
+Installa la 25.94 su tutti i PC. La lobby ritrasmette i messaggi in attesa
+di conferma anche con gli aggiornamenti dell'elenco piloti. Le copie con
+lo stesso identificativo vengono mostrate una sola volta. Dopo l'invio,
+un secondo evento dello stesso Invio viene ignorato per 350 ms.
 
-Patch pubblica
-https://github.com/danilo199362/mod-ford-racing-2/releases/latest
+Premi T per scrivere fino a 120 caratteri, Invio per inviare ed Esc per
+annullare. Pag Su e Pag Giu scorrono gli ultimi 32 messaggi. Il nome
+dell'host appare in giallo. I messaggi sono visibili nella lobby a tutti
+i piloti presenti e restano in memoria tra le gare fino alla disconnessione.
+Aggiorna tutti i PC alla 25.94 per usare la chat.
 
-Espansione
-https://github.com/danilo199362/espansione-ford-racing-2/releases/latest
+Stock Car in LAN
 
-Nella sezione Assets di ogni release trovi l'installer e i sorgenti
-della stessa versione. Per ricompilarla estrai Source code (zip) ed esegui
-.\Compila.ps1 -Verifica in PowerShell. I requisiti sono nel README.
+La classe scelta dall'host è l'unica disponibile per gli altri piloti.
+Le altre tre rimangono visibili ma oscurate. Ogni pilota può scegliere
+il proprio colore. Aggiorna tutti i PC alla 25.94 prima della gara.
 
-La 25.3 permette di scegliere le Stock Car sui sei circuiti stradali
+Lobby LAN
+
+La chiusura della stanza usa la finestra originale di Ford Racing 2.
+Il suono viene riprodotto una sola volta quando cambi scelta. OK
+chiude la stanza e riporta al menu principale. Il gioco resta aperto.
+
+Nella selezione della modalità di gara, l'host può premere Esc per
+tornare alla lobby con i piloti collegati. In lobby, Esc apre la
+conferma di chiusura. Annulla è già selezionato. Per chiudere la
+stanza seleziona OK con la freccia sinistra e premi Invio. Per
+restare nella stanza premi Esc oppure conferma Annulla.
+
+Luci delle Stock Car dalla 25.88
+
+Le Taurus delle classi A, B, C e D hanno fari anteriori e luci di
+posizione legati alla luminosità della pista. Gli stop rossi e le luci
+bianche di retromarcia funzionano anche di giorno e in Staffetta.
+Per disattivare solo questi effetti imposta StockLights=0 nella sezione
+[Patch] di FR2Mod\Config.ini. Il valore predefinito è 1.
+
+Classifica LAN dalla 25.87
+
+Aggiorna tutti i PC alla patch 25.94 prima della partita. L'host invia
+la classifica durante la gara e conferma gli arrivi al traguardo.
+In Staffetta il cambio di auto mantiene il posto del pilota in rete.
+Il client usa il risultato dell'host anche nel ritorno alla stanza.
+L'espansione 3.0.8 può restare installata.
+
+Stanza LAN
+
+Durante la ricerca dell'host, il client mostra di nuovo Verifica e
+Aggiorna nel menu originale. Alla connessione si apre la lobby.
+I controlli di compatibilità tra i PC restano invariati.
+Quando l'host conferma l'auto, una tabella con lo
+stile della lobby indica chi ha già scelto. L'host vede anche il modello.
+La tabella è di sola lettura. Il giallo è quello del titolo originale.
+
+Usa la 25.94 su tutti i PC. Potete giocare tutti senza espansione
+oppure tutti con la stessa espansione. Usa l'installer della 3.0.8
+per installare o rimuovere questa versione dell'espansione.
+
+Riserva da 2 a 8 posti umani, incluso l'host. Ogni bot occupa uno
+degli altri posti. Puoi partire da solo con almeno un bot, oppure con
+un altro pilota senza bot. Eliminazione richiede almeno tre vetture.
+
+Nella stanza, seleziona un ospite con le frecce e premi Canc due
+volte entro 4,5 secondi per espellerlo. Solo l'host può farlo, prima
+di Avanti o al ritorno dai risultati. L'host blocca il rientro per
+30 secondi usando l'indirizzo LAN o l'identificativo della sessione.
+Premi Invio per proseguire.
+
+Quando l'host conferma l'auto, i nuovi arrivati devono aspettare la
+gara successiva. Dopo la scelta vedi chi ha confermato l'auto. Durante
+la scelta sul client puoi aprire e chiudere la lista con F8. La lista
+è di sola lettura. Attendi che l'host completi le impostazioni.
+In LAN premi Invio sui risultati per tornare alla stanza. Il gioco
+salta Record, Replay e Riprova. Le altre modalità restano invariate.
+
+Novità della 25.8
+
+Nelle griglie con veicoli Diversi i bot pescano dalla classe disponibile
+senza ripetere modelli finché restano alternative. La patch tiene conto
+anche delle griglie precedenti nella sessione e cambia l'ordine dei bot.
+Se i modelli sono pochi, le ripetizioni rimangono possibili.
+In LAN l'host sorteggia la griglia quando conferma una nuova gara e la
+comunica ai client.
+Restano invariate le scelte dei piloti, le livree Stock Car, i veicoli
+Uguali e i cambi della Staffetta. L'espansione 3.0.8 può restare installata.
+
+Novità della 25.7
+
+In Duello la posizione e il distacco in metri usano lo stesso confronto
+con l'avversario attivo, anche all'ottavo e al nono giro. Nei testa a
+testa la posizione resta stabile entro sei centimetri di parità.
+L'ordine di arrivo resta quello del gioco.
+
+Novità della 25.6
+
+In Inseguimento e Duello, Diversi mescola i modelli disponibili nella
+classe prima di riutilizzarli. Può uscire anche la tua auto se dispone
+di una vernice diversa dalla tua. Le Stock Car mantengono le livree
+del gioco. Con più di sette rivali il motore deve riutilizzare due
+posti della griglia. La selezione privilegia i modelli meno usati ed
+evita due avversari consecutivi identici quando possibile.
+
+In Duello il riepilogo mostra i duelli vinti rispetto ai giri impostati,
+anche oltre il sesto. Nei sorpassi ravvicinati il distacco tiene conto
+della posizione dei due veicoli lungo la direzione del tracciato.
+
+Duello nella Collezione Ford per giocatore singolo
+
+Scegli da 2 a 9 avversari e imposta i veicoli su Uguali o Diversi.
+Ogni avversario corrisponde a un giro. Se scegli 5 avversari, ad esempio,
+la voce Giri mostra 5 e rimane bloccata. Per vincere devi precedere
+il rivale di turno sul traguardo a ogni giro. Se passa prima lui, perdi.
+
+Il gioco conta tutti i duelli e conserva i primi sei dettagli
+individuali. Le sfide predefinite restano invariate.
+
+Per tornare alle regole originali di Duello aggiungi DuelOptions=0
+nella sezione [Patch] di FR2Mod/Config.ini a gioco chiuso. Se la voce
+manca, la funzione è attiva. Inseguimento ha un'impostazione separata.
+
+Inseguimento nella Collezione Ford per giocatore singolo
+
+Scegli da 2 a 9 avversari e imposta i veicoli su Diversi o Uguali.
+Il numero di giri è fisso a 9. Rimane il cronometro originale. Vinci
+se elimini tutti gli avversari prendendo la loro scia prima della
+scadenza del tempo e del limite di giri. La prova finisce appena
+elimini l'ultimo avversario. Le sfide predefinite restano invariate.
+
+Il gioco presenta un avversario alla volta. Il totale considera tutte
+le catture. Il registro interno conserva i primi sei dettagli individuali.
+
+Puoi mantenere l'espansione 3.0.8 installata. Per tornare
+alle regole originali di Inseguimento aggiungi DraftOptions=0 nella
+sezione [Patch] di FR2Mod/Config.ini. Il valore predefinito è 1.
+
+Dalla 25.3 puoi scegliere le Stock Car sui sei circuiti stradali
 originali di Bay e Florida e sui quattro ovali. Deserto e Giungla
 restano esclusi. Le regole di sblocco e le altre classi restano invariate.
 La selezione delle piste importate resta gestita dall'espansione.
@@ -53,13 +168,18 @@ TAILSCALE.txt. Il servizio è facoltativo e va configurato separatamente.
 FUNZIONI DELLA PATCH
 
 La patch gestisce l'avvio, il multiplayer, la visualizzazione delle auto
-e l'attenuazione degli scatti LAN sia da sola sia con l'espansione 2.8.9.
+e l'attenuazione degli scatti LAN sia da sola sia con l'espansione 3.0.8.
 Per i piloti umani remoti la patch attenua le correzioni di posizione
 senza modificare la fisica. In FR2Mod/Config.ini, sezione [Patch],
 LanSmoothing=0 disattiva il filtro. Con 1 o con la voce assente è attivo.
 
+AGGIORNAMENTO ALLA 25.94
+
+Per aggiornare solo la patch segui le indicazioni iniziali.
+Se vuoi anche sostituire una vecchia espansione, salva Expansion.ini
+e segui le istruzioni dell'espansione per la rimozione e l'installazione.
 Il modulo base e Startup.log possono riportare ancora 25.2. Controlla
-la presenza di plugins/FR2Stock253.asi e verifica con l'installer 25.3.
+la presenza di FR2Mod/FR2Race21.dll e verifica con l'installer 25.94.
 
 Per disinstallare rimuovi prima l'espansione, poi la patch.
 SPECCHIETTO LAN 22.8
@@ -72,8 +192,8 @@ MENU LAN 22.7
 
 Usa le frecce a sinistra e a destra per cambiare il numero di giocatori
 e di bot. Appaiono solo quando ci sono più valori numerici disponibili.
-In Attesa piloti puoi ancora scegliere Aggiorna. Solo l'host vede
-il contatore nei menu LAN. Il primo numero indica
+In Attesa piloti puoi ancora scegliere Aggiorna. La tabella mostra
+il conteggio dei piloti. Il primo numero indica
 quanti piloti umani sono connessi sul totale dei posti umani disponibili.
 LAN 2/4 indica due piloti collegati, host compreso, e due posti liberi.
 Il conteggio include chi attende la prossima gara ed esclude i bot.
@@ -92,10 +212,7 @@ posti umani puoi scegliere rispettivamente fino a 6, 5, 4, 3, 2 o 1 bot.
 Seleziona Senza bot per azzerare il numero. Con 8 posti umani rimangono
 solo Senza bot e Indietro.
 
-Dalla 22.5 puoi creare la stanza anche da solo. Per partire servono
-almeno due piloti umani, incluso l'host, anche se hai scelto dei bot.
-Finché sei solo il menu mostra ATTESA PILOTI. Appena il secondo pilota
-si collega ed è pronto puoi proseguire anche con posti umani liberi.
+Puoi partire da solo con almeno un bot o con un altro pilota senza bot.
 
 Con quattro posti umani e quattro bot, due piloti partono con sei auto.
 Gli altri due posti restano disponibili per due piloti umani. I bot
@@ -104,7 +221,7 @@ due posti umani e Senza bot. Per tenere sei posti liberi durante il
 duello scegli otto posti umani e Senza bot.
 
 Chi entra nei menu segue le scelte dell'host e conferma la propria vettura.
-Alla conferma della partenza si chiude la griglia. Un nuovo arrivo o
+Alla conferma della vettura dell’host si chiude la griglia. Un nuovo arrivo o
 un rientro occupa un posto umano libero e vede GARA GIÀ IN CORSO.
 Dovra' aspettare la gara successiva. Non viene mostrata la pista.
 
@@ -114,10 +231,9 @@ Una perdita di rete improvvisa puo' richiedere circa cinque secondi.
 Il gioco conserva gli indici dei piloti fino al termine della gara.
 Se cambia il gruppo si torna alla selezione per formare la nuova griglia.
 Nessun posto è riservato per nome. La gara già avviata può concludersi
-anche dopo una disconnessione. Per la prossima partenza servono di
-nuovo almeno due piloti umani.
+anche dopo una disconnessione. Per ripartire serve almeno un altro pilota o un bot.
 
-Usare la 25.3 su tutti i PC, tutti con la stessa espansione adattata oppure
+Usare la 25.94 su tutti i PC, tutti con la stessa espansione adattata oppure
 tutti senza espansione. Le due configurazioni hanno protocolli distinti.
 I test con piu' processi locali non coprono una partita tra PC distanti.
 
@@ -125,7 +241,7 @@ INSTALLAZIONE SU COPIA PULITA
 1. Chiudi FR2. Usa una cartella scrivibile del gioco 2004 originale, completa
    di SAVEDATA\AUTOSAVE. Se mancano queste cartelle, creale prima di giocare.
    Rimuovi prima eventuali espansioni e altre patch con i rispettivi installer.
-2. Avvia Installa-FR2-DLL-25.3-Pubblica.exe, seleziona la cartella e premi "Install".
+2. Avvia Installa-FR2-DLL-25.94-Pubblica.exe, seleziona la cartella e premi "Install".
    L'installer non firmato include gia' tutto. Non copiare anche la cartella DLL.
 3. Avvia fr2.exe come al solito. Modifica FR2Mod\Config.ini a gioco chiuso.
    Enabled=0 disattiva la mod mantenendo il loader. I due log sono facoltativi

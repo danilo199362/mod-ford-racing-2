@@ -17,6 +17,7 @@ static int enableRoads(DWORD *stock) {
     return 1;
 }
 
+#include "lights88.h"
 #ifndef TEST253
 static int pc2004(const wchar_t *path) {
     static const BYTE expected[]={
@@ -51,8 +52,9 @@ __declspec(dllexport) void __cdecl InitializeASI(void) {
     if(last+1-path+_countof(config)>MAX_PATH)return;
     wcscpy(last+1,config);
     if(GetFileAttributesW(path)==INVALID_FILE_ATTRIBUTES ||
-       !GetPrivateProfileIntW(L"Patch",L"Enabled",1,path) ||
-       !GetPrivateProfileIntW(L"Patch",L"StockRoads",1,path))return;
+       !GetPrivateProfileIntW(L"Patch",L"Enabled",1,path))return;
+    if(GetPrivateProfileIntW(L"Patch",L"StockLights",1,path))installLamps88(base);
+    if(!GetPrivateProfileIntW(L"Patch",L"StockRoads",1,path))return;
     // The original, writable class data is not part of the expansion.
     enableRoads((DWORD*)(base+0x12c088));
 }

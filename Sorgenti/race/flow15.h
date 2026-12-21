@@ -94,11 +94,12 @@ static int complete(Plan *p){
     (p->turbo&&p->key!=5)||(p->turbo!=0&&p->turbo!=1&&p->turbo!=3))return 0;
  for(DWORD i=0;i<tx.humans+tx.bots;i++)if(!lookup(CAR,p->cars[i],0))return 0;
  DWORD g=group(p->cars[0]);if(!g||g>6)return 0;
- for(int i=1;i<tx.humans+tx.bots;i++)if(group(p->cars[i])!=g)return 0;
+ for(int i=1;i<tx.humans+tx.bots;i++)if(group(p->cars[i])!=g||(g==5&&p->cars[i]!=p->cars[0]))return 0;
  return 1;
 }
 // The network grid always uses the two native seats. Refresh the
 // cached guest car after any changes during vehicle selection.
+#include "seat83.h"
 static int nativeGrid221(Plan *p){
  if(!enoughDrivers225())return 0;
  DWORD ctx=U(0x52c5d0);
@@ -108,6 +109,7 @@ static int nativeGrid221(Plan *p){
   for(DWORD node=U(U(ctx+0x70)+8),i=0;node&&i<8;node=U(node+12),i++){
    DWORD e=dataOf(node);
    if(U(e+16)==1&&U(e+4)==4){
+    pending83=tx.humans==1?ctx:0;
     U(e)=dataOf(lookup(CAR,p->cars[1],0));
     U(e+0x24)=palette(p->cars[1],p->paint[1],0);break;
    }
@@ -120,7 +122,12 @@ static void grid(DWORD context,Plan *p){
  DWORD node=U(list+8);
  for(int i=0;node&&i<8;i++,node=U(node+12)){
   DWORD entry=dataOf(node),j=U(entry+16);
-  if(j<2||j>=tx.humans+tx.bots||U(entry+4)!=1)continue;
+  if(j==1&&tx.humans==1&&tx.role==1&&tx.bots&&U(entry+4)==4){
+   pending83=context;
+   U(entry)=dataOf(lookup(CAR,p->cars[1],0));U(entry+0x24)=palette(p->cars[1],p->paint[1],0);
+   continue;
+  }
+  if(j<(tx.humans==1?1u:2u)||j>=tx.humans+tx.bots||U(entry+4)!=1)continue;
   if(tx.role==2&&j==tx.seat)j=1;
   U(entry)=dataOf(lookup(CAR,p->cars[j],0));U(entry+0x24)=palette(p->cars[j],p->paint[j],0);
  }
@@ -133,7 +140,7 @@ static int selections100(Plan *p){
  for(unsigned j=1;j<tx.humans;j++){
   Frame *f=&guest[j].frame;Plan *q=&f->plan;
   if(!guest[j].admitted||f->seat!=j||f->round!=tx.round||q->stage!=1||q->cars[0]!=chosen||
-     !q->cars[j]||group(q->cars[j])!=group(chosen))return 0;
+     !q->cars[j]||(stockId91(chosen)&&q->cars[j]!=chosen)||group(q->cars[j])!=group(chosen))return 0;
   p->cars[j]=q->cars[j];p->paint[j]=p->cars[j]>=100?q->paint[j]:palette(p->cars[j],q->paint[j],0);
  }
  for(unsigned i=tx.humans;i<8;i++)p->cars[i]=p->paint[i]=0;
@@ -149,25 +156,6 @@ static int step(int module,int status,DWORD table){
  if(status==1)return 1;
  if(status!=4&&status!=2)return status;
  if(!linked||(host&&!enoughDrivers225()))return 4;
- if(tx.retry==2){
-  if(p->stage<3||!complete(p))return 4;
-  if(module==21){
-   DWORD choice=lookup(MODE,p->mode,0);
-   if(!choice||(p->key!=5&&p->key!=34))return 4;
-   putChoice(table,0,p->key,choice);return 2;
-  }
-  if(module==1){
-   applyPaint(p);putChoice(table,0,1,lookup(CAR,p->cars[host?0:tx.seat],0));
-   putChoice(table,1,2,lookup(CAR,p->cars[host&&tx.humans>1?1:0],0));return 2;
-  }
-  if(module==43){publish97(p);putChoice(table,0,53,lookup(TRACK,p->track,0));return 2;}
-  if(module==37&&host){
-   Options o=tx.settings;
-   if(!validLaps(p->mode,o.laps)||!U(0x52cb7c)||o.laps>U(U(0x52cb7c)+0x84)||o.diff>U(0x77f8f0)||o.bots!=extras())return 4;
-   putChoice(table,0,39,o.laps);putChoice(table,1,40,o.bots);putChoice(table,2,41,o.field);putChoice(table,3,26,o.diff);
-   status=2;
-  }
- }
  if(module==21){
   if(host){
    if(status==2&&U(table+4)==1){
@@ -192,9 +180,15 @@ static int step(int module,int status,DWORD table){
   if(host){
    if(!p->stage){p->cars[0]=chosen;p->paint[0]=selected97(chosen);p->stage=1;logmsg("host-car");}
    if(!selections100(p))return 4;
+   // FR2 needs two valid constructor arguments even with no guests.
+   // The actual first bot and its paint are chosen when the grid commits.
+   if(tx.humans==1){p->cars[1]=chosen;p->paint[1]=p->paint[0];}
    p->stage=2;
   }else{
    if(group(chosen)!=group(p->cars[0]))return 4;
+   // A stale local table must never send a different Stock Car.
+   // Keep the driver's paint, resolved against the host's palette.
+   if(stockId91(p->cars[0]))chosen=p->cars[0];
    if(!tx.plan.stage){tx.plan.stage=1;tx.plan.cars[0]=p->cars[0];tx.plan.cars[tx.seat]=chosen;tx.plan.paint[tx.seat]=selected97(chosen);logmsg("client-car");}
    if(p->stage<3||p->cars[tx.seat]!=chosen||!complete(p))return 4;
   }

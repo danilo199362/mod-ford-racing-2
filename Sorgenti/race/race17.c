@@ -34,17 +34,22 @@ static DWORD corrections,poseTime[8],updated[8];
 #include "shared97.h"
 static Catalog97 *catalog97;
 // Keep a stock room and an expanded one separate even on the same host port.
-#define MAGIC (catalog97?0x454c5622u:0x424c5622u)
+#define MAGIC (catalog97?0x454c5681u:0x424c5681u)
 typedef struct {DWORD laps,bots,field,diff;} Options;
 typedef struct {DWORD stage,key,mode,cars[8],track,paint[8],showMap,reverse,expert,turbo,course97,seed97;} Plan;
-typedef struct {Plan plan; DWORD retry,loaded,go,delay,round,stop,humans,seat,count,magic,id,echo,seq,role,ready,mask; BYTE cmd[8][7]; float axis[8][3]; DWORD bots,poses; char name[16]; Pose pose[8];DWORD sample[8]; Options settings;BYTE boost[8];Ghost97 ghosts[8];BYTE capacity,departed,busy,bye;} Frame;
+// Round and grid seed also tag the last results while the host returns to the lobby.
+typedef struct {DWORD round,seed; BYTE rank[8],count,arrived,done;} Stand87;
+// One-based indices of the four original Stock Car records (group 5).
+static int stockId91(DWORD model){return model>=32&&model<=35;}
+__attribute__((used)) static const char compatible87[]="FR2EXP|251|25.94|Public";
+typedef struct {Plan plan; DWORD retry,loaded,go,delay,round,stop,humans,seat,count,magic,id,echo,seq,role,ready,mask; BYTE cmd[8][7]; float axis[8][3]; DWORD bots,poses; char name[16]; Pose pose[8];DWORD sample[8]; Options settings;BYTE boost[8];Ghost97 ghosts[8];BYTE capacity,departed,busy,bye;DWORD token;char names[7][16];BYTE picked,excluded;Stand87 board;} Frame;
 static int selectedBoost;
 _Static_assert(sizeof(Frame)<=1400,"LAN frame size");
 static Frame tx,rx;
-typedef struct {Frame frame;struct sockaddr_in addr;DWORD last;int admitted;} Guest;
+typedef struct {Frame frame;struct sockaddr_in addr;DWORD last;int admitted;DWORD chatInit,chatAck,chatIn,chatSent;} Guest;
 static Guest guest[8];
 static int committing100,returnCars100;
-static int extras(void){return (tx.humans<2?2:tx.humans)+tx.bots-2;}
+static int extras(void){return tx.humans+tx.bots>2?tx.humans+tx.bots-2:0;}
 static int owner(int j){if(tx.role==1)return j==0||j>=tx.humans;return j==tx.seat;}
 
 static SOCKET sock=INVALID_SOCKET;
@@ -82,9 +87,17 @@ static void logmsg(const char *msg){
  if(!netlog)return; FILE *f=fopen("FR2Mod\\LAN.log","a");
  if(f){fprintf(f,"%lu %s role=%lu link=%d ready=%lu/%lu mask=%lx/%lx applied=%ld bots=%lu corrections=%lu\n",GetTickCount(),msg,tx.role,linked,tx.ready,rx.ready,tx.mask,rx.mask,applied,tx.bots,corrections);fclose(f);}
 }
+static int retired100(unsigned);
+static int frozen100(void);
+static void leave100(unsigned);
+static void hostTick100(DWORD);
+#include "lobby2581.h"
+#include "chat92.h"
 #include "room100.h"
 #include "mirror222.h"
+static void close90(void);
 static void reset(void){
+ close90();
  mirror222(0);
  if(worker){InterlockedExchange(&halt,1);SetEvent(wakeNet);WaitForSingleObject(worker,INFINITE);CloseHandle(worker);worker=NULL;DeleteCriticalSection(&lock);}
  if(sock!=INVALID_SOCKET&&tx.role==2&&tx.echo){
@@ -99,7 +112,7 @@ static void reset(void){
  if(started)WSACleanup();
  gateAt=releaseAt=lastRound=startedAt=joinedAt=ended=waitMode=localAligned=confirmed=racing=hostBack=unwind=0;sock=INVALID_SOCKET;logged=started=active=linked=applied=0;
  memset(poseTime,0,sizeof poseTime);memset(updated,0,sizeof updated);corrections=0;
- memset(guest,0,sizeof guest);memset(&tx,0,sizeof tx);memset(&rx,0,sizeof rx);memset(seen,0,sizeof seen);memset(&peer,0,sizeof peer);
+ clear81();memset(&chat92,0,sizeof chat92);memset(guest,0,sizeof guest);memset(&tx,0,sizeof tx);memset(&rx,0,sizeof rx);memset(seen,0,sizeof seen);memset(&peer,0,sizeof peer);
 }
 static int begin(int role,int local){
  WSADATA w;struct sockaddr_in a={0};BOOL yes=TRUE;u_long one=1;
@@ -111,9 +124,10 @@ static int begin(int role,int local){
  if(sock==INVALID_SOCKET||bind(sock,(void*)&a,sizeof a)||ioctlsocket(sock,FIONBIO,&one)||(setsockopt(sock,SOL_SOCKET,SO_BROADCAST,(char*)&yes,sizeof yes))){reset();return 0;}
  peer.sin_family=AF_INET;peer.sin_port=htons(port);peer.sin_addr.s_addr=local?htonl(INADDR_LOOPBACK):inet_addr(ip);
  tx.round=1;tx.capacity=role==1?players:0;tx.humans=1;tx.count=1;tx.bots=role==1?bots:0;strcpy(tx.name,pilot);tx.magic=MAGIC;tx.role=role;LARGE_INTEGER stamp;QueryPerformanceCounter(&stamp);tx.id=(stamp.LowPart^GetCurrentProcessId()*2654435761u)|1;sendTime=GetTickCount()-500;
+ if(!token81)token81=tx.id;tx.token=token81;
  readable=WSACreateEvent();wakeNet=CreateEventW(NULL,FALSE,FALSE,NULL);
  if(!readable||!wakeNet||WSAEventSelect(sock,readable,FD_READ)||!QueryPerformanceFrequency(&clockRate)){reset();return 0;}
- statStart=GetTickCount();logmsg("lan-open patch=24");
+ statStart=GetTickCount();logmsg("lan-open patch=25.94");
  InitializeCriticalSection(&lock);halt=0;worker=CreateThread(NULL,0,run,NULL,0,NULL);
  if(!worker){DeleteCriticalSection(&lock);reset();return 0;}
  return 1;
@@ -125,15 +139,20 @@ static void pump(void){
   Frame v;struct sockaddr_in a;int n=sizeof a;
   int r=recvfrom(sock,(char*)&v,sizeof v,0,(struct sockaddr*)&a,&n);
   if(r<0)break;
+  if(r==sizeof(Packet92)){
+   Packet92 p;memcpy(&p,&v,sizeof p);receive92(&p,&a,now);continue;
+  }
   if(r!=sizeof v||v.magic!=MAGIC||(!catalog97&&(v.plan.course97||v.plan.turbo))||v.role!=3-tx.role||!v.id||v.ready>1||v.mask>255||v.poses>255||v.plan.showMap>1||(v.plan.turbo!=0&&v.plan.turbo!=1&&v.plan.turbo!=3)||v.plan.course97>26||v.plan.expert>1||v.plan.reverse>1||v.bots>6||v.name[15])continue;
   if(tx.role==2)clientFrame100(&v,a,now);
   else hostFrame100(&v,a,now);
+  rosterChat93(&v,&a,now);
  }
  if(tx.role==1){
   hostTick100(now);
  }else if(rx.id&&now-last>(active?5000u:1500u)){
   linked=0;rx.ready=0;rx.mask=0;if(!active){tx.ready=0;tx.echo=tx.seat=tx.departed=0;tx.count=1;memset(&rx,0,sizeof rx);}
  }
+ tickChat92(now);
  if(!active)tx.ready=linked;
  if(tx.role==1){tx.go=releaseAt!=0;tx.delay=releaseAt&&(LONG)(releaseAt-now)>0?releaseAt-now:0;}
  LARGE_INTEGER tick;QueryPerformanceCounter(&tick);
@@ -146,7 +165,8 @@ static void pump(void){
    if(seen[j]&&now-seen[j]<150)tx.mask|=1u<<j;
   }
   if(tx.role==2){
-   if(transmit(&tx,&peer)==SOCKET_ERROR)sendErrors++;
+   if(denied81)return;
+   if(transmit93(&tx,&peer,NULL)==SOCKET_ERROR)sendErrors++;
   }else{
    sendRoom100();
   }
@@ -259,6 +279,7 @@ static int character(int scan){
  return 0;
 }
 #include "menus.h"
+#include "panel2581.h"
 static void line(int i,const char *s){MultiByteToWideChar(CP_UTF8,0,s,-1,labels[i],64);}
 static int botLimit221(void){return players>=2&&players<=8?8-players:0;}
 static void clamp221(void){
@@ -348,15 +369,19 @@ static void say(const char *a,const char *b){}
 static void announce(int old,int a,int ready){}
 static DWORD drawn;
 #include "flow15.h"
+#include "stock91.h"
 #include "paint214.h"
+#include "standings87.h"
 #include "round15.h"
 #include "counter226.h"
+#include "menu2582.h"
 #include "gate15.h"
 #include "reverse.h"
 #include "book.h"
 #include "tune.h"
 __declspec(dllexport) int __cdecl Event(int action,void *entity){
  static int named;settings21();
+ if(action==0){restoreSeat81();installPanel81();installStock91();installSeat83();install87();}
  if(action==0&&!named){strcpy(pilot,TXT(driver));named=1;}
  if(action==0||action==30||action==31){
   U(raceBase+0x96e0)=0;
@@ -437,6 +462,7 @@ __declspec(dllexport) int __cdecl Event(int action,void *entity){
 
  if(action==24)return gate();
  if(action==22){
+  if(panelKey81((int)entity))return 1;
   if(!active||racing||(!confirmed&&!waitMode&&tx.retry!=2))return 0;
   if((DWORD)entity==1||(DWORD)entity==14){if(tx.role==1){if(!tx.retry)hostBack=1;return 1;}unwind=1;return 0;}
   return 1;
@@ -445,7 +471,11 @@ __declspec(dllexport) int __cdecl Event(int action,void *entity){
   if(!active||!racing||ended||tx.role!=2||!joinedAt)return 0;
   EnterCriticalSection(&lock);
   int stop=rx.round!=tx.round||rx.stop||(!linked&&GetTickCount()-joinedAt>6000);
-  if(stop)finishRound();
+  if(stop){
+   if(tx.plan.key==5&&valid87(&rx.board)&&rx.board.done)
+    result87(&rx.board,(BYTE*)U(0x52c5d0),NULL,NULL);
+   finishRound();
+  }
   LeaveCriticalSection(&lock);return stop;
  }
  if(action==202)return paint214((DWORD)entity);
@@ -460,7 +490,9 @@ __declspec(dllexport) int __cdecl Event(int action,void *entity){
   if(action==17){
    DWORD *arg=entity;
    DWORD mod=arg[0],state=arg[1];
-   U(raceBase+0x96dc)=mod==21&&tx.role==2;
+   // Both the base and expanded menus consult this flag for the
+   // four directions. The paint key and Confirm have separate paths.
+   U(raceBase+0x96dc)=tx.role==2&&(mod==21||(mod==1&&installed91&&stockNode91()));
    // If the last guest left while locking the grid, cancel that grid.
    // Return through the normal car menu and allow queued guests to join.
    if(tx.role==1&&!racing&&frozen100()&&!enoughDrivers225()){
@@ -469,6 +501,11 @@ __declspec(dllexport) int __cdecl Event(int action,void *entity){
     logmsg("grid-cancel-wait-for-driver");
    }
    int life=lifecycle(mod,state,arg[2]);
+   int show=0;
+   if(!racing&&!unwind&&mod==21&&(lobby81||tx.role==2))show=1;
+   if(!racing&&mod==1&&(confirmed||tx.plan.stage==1||(preview81&&rx.plan.stage==1)))show=(tx.role==2&&rx.plan.stage>=2)?5:2;
+   panel81(show);
+   if(denied81&&tx.role==2&&!racing&&mod==21&&!unwind&&state!=1&&state!=3){waitMode=2;panel81(3);LeaveCriticalSection(&lock);return 4;}
    if(!racing)roomTitle226(mod,state);
    if(life>=0){LeaveCriticalSection(&lock);return life;}
    if(!racing && (mod==1||mod==21||mod==43||mod==37)){
@@ -504,23 +541,27 @@ __declspec(dllexport) int __cdecl Event(int action,void *entity){
      return 1;
     }
    }
-   if(tx.role==1&&!racing&&mod==37&&state==4&&tx.plan.stage==2&&tx.humans>=2&&arg[2]&&U(arg[2])==37){
+   if(tx.role==1&&!racing&&mod==37&&state==4&&tx.plan.stage==2&&enoughDrivers225()&&arg[2]&&U(arg[2])==37){
     // Native options store additional drivers, including extra human seats.
     if(U(0x52cb7c)&&U(0x77f918)<=6){
      U(0x77f8fc)=U(0x77f960)=U(0x77f918)=extras();
     }
    }
    result=step(mod,state,arg[2]);
-   if(result==2)confirmed=0;
+   if(result==2){confirmed=preview81=0;panel81(0);}
    if(mod==37&&result==2&&!racing){
     if(!nativeGrid221(&tx.plan)){tx.plan.stage=2;committing100=0;logmsg("grid-seat-mismatch");LeaveCriticalSection(&lock);return 4;}
     DWORD viewCtx=U(0x52c5d0);
-    mirror222(useMirror222(active,tx.role,viewCtx?U(viewCtx+0x58):0));
+    // A solo host will have one native viewport after the script merge.
+    DWORD locals84=viewCtx?U(viewCtx+0x58):0;
+    if(tx.role==1&&tx.humans==1&&tx.bots&&pending83==viewCtx)locals84=1;
+    mirror222(useMirror222(active,tx.role,locals84));
     publish97(&tx.plan);memset(tx.ghosts,0,sizeof tx.ghosts);memset(rx.ghosts,0,sizeof rx.ghosts);
     applyPaint(&tx.plan);
     if(mapMemory())U((raceBase+0x13c8))=tx.plan.showMap;
     char colors[180];sprintf(colors,"map=%lu paints=%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu",tx.plan.showMap,tx.plan.paint[0],tx.plan.paint[1],tx.plan.paint[2],tx.plan.paint[3],tx.plan.paint[4],tx.plan.paint[5],tx.plan.paint[6],tx.plan.paint[7]);logmsg(colors);
     char info[220];sprintf(info,"grid round=%lu retry=%lu track=%lu fr3=%lu laps=%lu cars=%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu",tx.round,tx.retry,tx.plan.track,tx.plan.course97,tx.settings.laps,tx.plan.cars[0],tx.plan.cars[1],tx.plan.cars[2],tx.plan.cars[3],tx.plan.cars[4],tx.plan.cars[5],tx.plan.cars[6],tx.plan.cars[7]);logmsg(info);
+    tx.board=(Stand87){0};
     tx.retry=0;tx.loaded=tx.go=tx.delay=gateAt=releaseAt=0;racing=1;startedAt=GetTickCount();joinedAt=0;tx.stop=0;logmsg("armed");}
   }else if(action==18){result=tx.role==2?group(rx.plan.cars[0]):0;if(result==6)result=1;}
   else grid((DWORD)entity,tx.role==1?&tx.plan:&rx.plan);
@@ -528,8 +569,37 @@ __declspec(dllexport) int __cdecl Event(int action,void *entity){
  }
  if(action==16){union {uintptr_t raw;float level;} u;u.raw=(uintptr_t)entity;
   gain=isfinite(u.level)&&u.level>=0&&u.level<=1?u.level:1;return 0;}
+ if(page==8&&!active&&worker&&panelInstalled81&&
+    ((action>=256&&action<512)||(action>=1&&action<=3))){
+  EnterCriticalSection(&lock);
+  int used=action>=256?chatKey92(action-256):(chat92.typing||(action!=3&&enterGuard93()));
+  LeaveCriticalSection(&lock);
+  if(used)return action>=256?-2:8;
+ }
+ // The first waiting room uses the native LAN screen, before module 21.
+ // Consume modal keys here, including Enter, before they can select Next.
+ if(page==8&&!active&&worker&&tx.role==1&&panelInstalled81&&
+    ((action>=256&&action<512)||(action>=1&&action<=3))){
+  int keyboard=action>=256;
+  int scan=keyboard?action-256:action==3?1:28;
+  EnterCriticalSection(&lock);
+  int result=exitKey89(scan);
+  if(keyboard&&result)consume90(scan);
+  LeaveCriticalSection(&lock);
+  if(result==2){
+   silence();reset();page=0;U(raceBase+0x1030)=0;U(0x52c838)=1;
+   return 0;
+  }
+  if(result)return keyboard?-2:8;
+ }
  if(action>=256&&action<512){
   int scan=action-256,c=character(scan);
+  if(page==8&&worker&&scan!=1&&scan!=14){
+   EnterCriticalSection(&lock);
+   int nav=nav81(scan);
+   LeaveCriticalSection(&lock);
+   if(nav)return -1;
+  }
   if(scan==1||scan==14)action=3;
   else if(scan==0xcb||scan==0xcd||scan==0xd3){
    if(page==11&&(scan==0xcb||scan==0xcd)){players=2+(players-2+(scan==0xcb?limit21-2:1))%(limit21-1);clamp221();}
@@ -595,13 +665,19 @@ __declspec(dllexport) int __cdecl Event(int action,void *entity){
  if(action==8){
   if(page!=8)return 0;
   EnterCriticalSection(&lock);
-  if(tx.role==2&&tx.ready&&canChoose100()){
+  if(tx.role==2&&tx.ready&&canChoose100()){panel81(0);
    tx.ready=1;active=1;page=10;logmsg("auto-enter");
   }else if(GetTickCount()-drawn<200){LeaveCriticalSection(&lock);return 0;}
   LeaveCriticalSection(&lock);
  }
- int before=page,wasReady=0;if(worker){EnterCriticalSection(&lock);wasReady=tx.ready;LeaveCriticalSection(&lock);}
+ int before=page,wasReady=0;if(worker){
+  EnterCriticalSection(&lock);wasReady=tx.ready;
+  // Keep the native Refresh button distinct while looking for the host.
+  if(page==8&&panelInstalled81&&!nativeCheck85()&&(action==1||action==2))action=1;
+  LeaveCriticalSection(&lock);
+ }
  if(action>=1&&action<=3)choose(action);
+ if(page!=8)panel81(0);
  if(worker)EnterCriticalSection(&lock);
  if(action>=1&&action<=3)announce(before,action,wasReady);
  else if(action==256+0xcb||action==256+0xcd){
@@ -609,6 +685,6 @@ __declspec(dllexport) int __cdecl Event(int action,void *entity){
   if(page==6){char cue[3]={'b','0'+counter,0};say(cue,NULL);}
  }
  if(action<8){char b[80];sprintf(b,"menu action=%d page=%d",action,page);logmsg(b);}
- if(page>0&&page!=10){display();drawn=GetTickCount();if(entity)memcpy(entity,labels,sizeof labels);}
+ if(page>0&&page!=10){display();if(page==8)panel81(1);drawn=GetTickCount();if(entity)memcpy(entity,labels,sizeof labels);}
  if(worker)LeaveCriticalSection(&lock);return page;
 }

@@ -8,7 +8,7 @@ with tempfile.TemporaryDirectory() as work:
  from languages import header
  header(lab)
  exe=lab/'testColour214.exe'
- subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','-I',str(lab),'testColour214.c','-luser32','-lwinmm','-lws2_32','-o',exe],cwd=src,check=True)
+ subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','-I',str(lab),'testColour214.c','-luser32','-lwinmm','-lgdi32','-luser32','-lws2_32','-o',exe],cwd=src,check=True)
  for players,bots in [(2,0),(4,4),(8,0)]:
   port=random.randrange(31000,46000)
   procs=[]

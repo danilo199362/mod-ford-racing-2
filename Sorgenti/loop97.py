@@ -8,7 +8,7 @@ with tempfile.TemporaryDirectory() as work:
  header(Path(work))
  lab=Path(work)
  exe=lab/'loop97.exe'
- subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','-I',work,'testNet97.c','-luser32','-lwinmm','-lws2_32','-o',exe],cwd=src,check=True)
+ subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','-I',work,'testNet97.c','-luser32','-lwinmm','-lgdi32','-luser32','-lws2_32','-o',exe],cwd=src,check=True)
  for players,bots in [(2,0),(2,6),(4,0),(8,0)]:
   port=random.randrange(31000,46000)
   procs=[]

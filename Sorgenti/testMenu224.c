@@ -25,7 +25,21 @@ int main(void){
   CHECK(menu224(1)==7&&label(1,TXT(connect))&&menu224(3)==5&&menu224(3)==4&&menu224(3)==3&&menu224(3)==2);
   CHECK(menu224(3)==1&&menu224(35)==0&&label(1,TXT(split))&&label(2,TXT(network)));
   CHECK(menu224(7)==0);
+  // Mock the pre-connection tick, both buttons and subsequent room states.
+  InitializeCriticalSection(&lock);worker=(HANDLE)1;panelInstalled81=1;voices=0;
+  page=8;tx.role=2;tx.humans=1;panel81(1);Board81 board;
+  for(int action=1;action<=2;action++){
+   CHECK(menu224(action)==8&&!snapshot81(&board)&&!active);
+   CHECK(label(0,TXT(network))&&label(1,TXT(check))&&label(2,TXT(refresh)));
+   if(lang==3)CHECK(label(1,"VERIFICA")&&label(2,"AGGIORNA"));
+  }
+  linked=1;CHECK(snapshot81(&board)&&board.mode==1);
+  rx.busy=1;CHECK(snapshot81(&board)&&board.mode==4&&board.busy);
+  rx.busy=linked=0;denied81=1;CHECK(snapshot81(&board)&&board.mode==3);
+  denied81=0;tx.role=1;CHECK(snapshot81(&board)&&board.mode==1&&board.host);
+  worker=NULL;DeleteCriticalSection(&lock);panelInstalled81=0;reset();
  }
+ puts("OK 25.85 native client Check / Refresh, lobby, busy, removal and host in 6 languages");
  puts("OK two choices, 6 languages, split, host, client, port, 100.x address, return");
  return 0;
 }

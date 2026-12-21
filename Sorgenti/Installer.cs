@@ -8,10 +8,10 @@ using System.Diagnostics;
 using System.Windows.Forms;
 using System.Drawing;
 
-[assembly: System.Reflection.AssemblyFileVersion("25.3.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("25.94.0.0")]
 class Installer : Form {
  const string Clean="DE0E88A1BDA9DF8AEBD1EA1D27CE7BAE500645AEA9722E96B385324812E49768";
- const string Title="Ford Racing 2   /   DLL Patch 25.3 (Public)";
+ const string Title="Ford Racing 2   /   DLL Patch 25.94 (Public)";
  static string Hash(byte[] bytes){
   using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","");
  }
@@ -62,6 +62,29 @@ class Installer : Form {
   return original.Take(offset).Concat(enc.GetBytes(result.ToString())).ToArray();
  }
 
+ static readonly HashSet<string> EngineReleases = new HashSet<string>{
+  "0770C2D438C13D2C3EF2D57880D2A2242FDC086AAA2D2E5C6B13EF9DF877BDBC",
+  "0E4EC6FB770C8DC5C7CFF8FF18DA7FDA224930181DA077C4C99D6662B56D7936",
+  "11687A66A57BC1BFC8BBDAF52FFA09C7B5E8496BFFF0716835219C75E3938220",
+  "135A2A56A8E2D8C67E4562809CA9FB5F9B05F128CFB8184790CB4D1D25D9EC3E",
+  "4B6E09B03D0F18751631747893CD4A68AB8E188ED16D1EB21F9D3E466A180345",
+  "5CE62023CFEDD72B1EBE09F34D0BFAF6CB8B5747821A345490D997769940804B",
+  "6FE633E3D8653F79949FBE577DD4F9947BB81DDFE1B950FE4C79274810D6C5A8",
+  "7D75C083D3EBB4CB9CB70C7C5429FEAC1C7A4E151320BC4995A35795E59685A3",
+  "93F69235E9968E59988AE09E8854E39B89134EE6D4AC51665842C3E761864531",
+  "9665BB2B59FC9F9EACC9260211B921ACADFB1EFDC5D568155C47484CC4046BF5",
+  "CD65B0EF199BA4CDDF615EF861445BFB064D63A83704F3A205D81A040D7CDA5C",
+  "D89F3100993F9A95951FD0A203EC619E53D1D309B86EF8026A7598492D7735BE",
+  "E5FAD1A85BAE343CBD8CF99159B045491CDB5B4F76080224BC2EFBB0075AD150",
+  "E7BC781CB26035550CF338AFFE34263002E191A8E5D2C2D05479230AAE78A0C8"
+ };
+ static bool KnownEngine(string dir, Dictionary<string,byte[]> files){
+  const string key=@"FR2Mod\FR2Race21.dll";
+  string path=Path.Combine(dir,key);
+  if(!File.Exists(path)||(File.GetAttributes(path)&FileAttributes.ReparsePoint)!=0)return false;
+  string hash=Hash(File.ReadAllBytes(path));
+  return hash==Hash(files[key])||EngineReleases.Contains(hash);
+ }
  static string Upgrade(string dir,Dictionary<string,byte[]> files){
   const string Race=@"FR2Mod\FR2Race21.dll";
   const string Prev23="A02EAC21CC3EC7BEC8C1AE028F755435E7E90E219BACCDF218C2E348467BC0E5";
@@ -76,17 +99,18 @@ class Installer : Form {
   const string Prev="9399F0F372895B3D2F3E3BE3A50BF2B0BEF536BFB3AC379D24674A67FA5374AE";
   string backup=Path.Combine(dir,"FR2-Backup-Expansion");
   bool expanded=Directory.Exists(backup)||File.Exists(Path.Combine(dir,"Expansion.ini"));
+  bool knownEngine=KnownEngine(dir,files);
   if(expanded){
    Check(File.Exists(Path.Combine(backup,"manifest.txt"))&&File.Exists(Path.Combine(dir,"Expansion.ini"))&&
      Matches(Path.Combine(dir,Plugin),files[Plugin])&&Matches(Path.Combine(dir,@"plugins\FR2Lan25.asi"),files[@"plugins\FR2Lan25.asi"])&&
-     Matches(Path.Combine(dir,Race),files[Race])&&File.Exists(Path.Combine(dir,@"FR2Mod\FR2X82.dll")),
-     "Use the previous expansion installer to uninstall it first. Then install Patch 25.3 followed by Expansion 2.3.");
+     knownEngine&&File.Exists(Path.Combine(dir,@"FR2Mod\FR2X82.dll")),
+     "Could not verify the installed expansion or its base patch. Check the game folder and patch edition.");
   }
   var prior=new Dictionary<string,string>{{Plugin,"2141A4B021F63D4DDC2E4EDFD6269CFA054F521BA296CDF136E2ED72B3B341D9"},{Race,"667972B0AFE4A71F43D268F685BD10E16A7F389D6C665A7BBDC72E6143D27862"}};
   var old=new Dictionary<string,byte[]>();
   foreach(var item in files){
    string key=item.Key,path=Path.Combine(dir,key);
-   if((key==@"plugins\FR2Lan25.asi"||key==@"plugins\FR2Stock253.asi")&&!File.Exists(path)){
+   if((knownEngine||key==@"plugins\FR2Lan25.asi"||key==@"plugins\FR2Stock253.asi"||key==@"plugins\FR2Draft254.asi")&&!File.Exists(path)){
     Check(!Directory.Exists(path),"Path already in use: "+key);
     old.Add(key,null);continue;
    }
@@ -101,10 +125,10 @@ class Installer : Form {
    byte[] data=File.ReadAllBytes(path);
    bool stock25=!expanded&&((key==Plugin&&Hash(data)=="0C71B9F31BA5D4E0B42AAF206CD474007ED9DBAC93DF7AE7B2743AC6F584D0C9")||
      (key==@"plugins\FR2Lan25.asi"&&Hash(data)=="9C457605A9CB3AF123D61AEF996C092B9F2F1DAF86B1E11499D55FD650460421"));
-   Check((!expanded&&((key==Race&&Hash(data)=="530199CB801157F7C756DC120686B01B33A8049B939D8A518653BED00D95A3F0")||(key==Plugin&&Hash(data)=="986FE244BEB268C31DFC1D3814C9F232A1AC803931FFBAF98203FCF3B36D93F8")))||stock25||(key==Race&&(Hash(data)==Prev||Hash(data)==Prev221||Hash(data)==Prev222||Hash(data)==Prev223||Hash(data)==Prev224||Hash(data)==Prev225||Hash(data)==Prev226||Hash(data)==Prev227||Hash(data)==Prev228||Hash(data)==Prev23))||(!expanded&&prior.ContainsKey(key)&&Hash(data)==prior[key]),"To upgrade, use the same edition of Patch 21.5, 22 through 22.8, 23, 24, 25, 25.1 or 25.2. Unexpected file: "+key);
+   Check((!expanded&&((key==Race&&Hash(data)=="530199CB801157F7C756DC120686B01B33A8049B939D8A518653BED00D95A3F0")||(key==Plugin&&Hash(data)=="986FE244BEB268C31DFC1D3814C9F232A1AC803931FFBAF98203FCF3B36D93F8")))||stock25||(key==Race&&knownEngine)||(key==Race&&Hash(data)=="D89F3100993F9A95951FD0A203EC619E53D1D309B86EF8026A7598492D7735BE")||(key==Race&&Hash(data)=="E7BC781CB26035550CF338AFFE34263002E191A8E5D2C2D05479230AAE78A0C8")||(key==Race&&Hash(data)=="7D75C083D3EBB4CB9CB70C7C5429FEAC1C7A4E151320BC4995A35795E59685A3")||(key==Race&&Hash(data)=="CD65B0EF199BA4CDDF615EF861445BFB064D63A83704F3A205D81A040D7CDA5C")||(key==Race&&Hash(data)=="6FE633E3D8653F79949FBE577DD4F9947BB81DDFE1B950FE4C79274810D6C5A8")||(key==Race&&Hash(data)=="0E4EC6FB770C8DC5C7CFF8FF18DA7FDA224930181DA077C4C99D6662B56D7936")||(key==@"plugins\FR2Stock253.asi"&&Hash(data)=="E58F835458C60C1A279FB5A48DC56EE0B0B68EB8160BB1E96E0E5F6A534147AC")||(key==Race&&Hash(data)=="135A2A56A8E2D8C67E4562809CA9FB5F9B05F128CFB8184790CB4D1D25D9EC3E")||(key==Race&&Hash(data)=="5CE62023CFEDD72B1EBE09F34D0BFAF6CB8B5747821A345490D997769940804B")||(key==Race&&Hash(data)=="E5FAD1A85BAE343CBD8CF99159B045491CDB5B4F76080224BC2EFBB0075AD150")||(key==Race&&Hash(data)=="4B6E09B03D0F18751631747893CD4A68AB8E188ED16D1EB21F9D3E466A180345")||(key==Race&&Hash(data)=="93F69235E9968E59988AE09E8854E39B89134EE6D4AC51665842C3E761864531")||(key==Race&&Hash(data)=="11687A66A57BC1BFC8BBDAF52FFA09C7B5E8496BFFF0716835219C75E3938220")||(key==Race&&Hash(data)=="0770C2D438C13D2C3EF2D57880D2A2242FDC086AAA2D2E5C6B13EF9DF877BDBC")||(key==@"plugins\FR2Draft254.asi"&&Hash(data)=="00D6744F8422DD04CC7113514D2B966D728A98E5FDB5FBF582A6333B7C417A66")||(key==@"plugins\FR2Draft254.asi"&&Hash(data)=="01B0091A9D3C31D6E731F09BE20AD6A3059B30ABA45E777C9D80A4741A4BE5AB")||(key==@"plugins\FR2Draft254.asi"&&Hash(data)=="2EF918D46B956A0280B89652F22955B958246A77CA513129A6F730C5FA7DFFFD")||(key==@"plugins\FR2Draft254.asi"&&Hash(data)=="FB865E7A8C895B3424A6CE7CB2E390C0637DFE067946D50B276225B69A74835D")||(key==Race&&(Hash(data)==Prev||Hash(data)==Prev221||Hash(data)==Prev222||Hash(data)==Prev223||Hash(data)==Prev224||Hash(data)==Prev225||Hash(data)==Prev226||Hash(data)==Prev227||Hash(data)==Prev228||Hash(data)==Prev23))||(!expanded&&prior.ContainsKey(key)&&Hash(data)==prior[key]),"Use the same patch edition to update. Unrecognized file: "+key);
    old.Add(key,data);
   }
-  if(old.Count==0)return "Patch 25.3 is already installed.";
+  if(old.Count==0)return "Patch 25.94 is already installed.";
   var done=new Stack<string>();
   try{
    foreach(string key in old.Keys.OrderBy(k=>k==Plugin?1:0)){
@@ -126,7 +150,7 @@ class Installer : Form {
    }
    throw;
   }
-  return "Patch 25.3 installed. Your settings and profiles have been preserved.";
+  return "Patch 25.94 installed. Your settings and profiles have been preserved.";
  }
  static string Run(string dir,bool remove){
   dir=Path.GetFullPath(dir.Trim().Trim('"'));
@@ -134,14 +158,14 @@ class Installer : Form {
   Check(File.Exists(exe),"Select the folder containing fr2.exe.");
   Check(Process.GetProcessesByName("fr2").Length==0,"Close Ford Racing 2 before continuing.");
   using(var guard=File.Open(exe,FileMode.Open,FileAccess.Read,FileShare.Read)){
-   Check(Hash(File.ReadAllBytes(exe))==Clean,"The original 2004 PC version of fr2.exe is required. If you have an older expansion or patch, uninstall the expansion first, then the patch, using their respective installers.");
+   Check(Hash(File.ReadAllBytes(exe))==Clean,"The original 2004 PC version of fr2.exe is required. Select the game folder containing the original executable.");
    foreach(string component in new[]{"UI","plugins","FR2Mod"}){
     string sub=Path.Combine(dir,component);
     Check(!Directory.Exists(sub)||(File.GetAttributes(sub)&FileAttributes.ReparsePoint)==0,"Linked folders are not supported: "+sub);
    }
    var files=Package(dir);
-   Check(files.ContainsKey(Music)&&files.ContainsKey(@"plugins\FR2Stock253.asi"),"The audio package is incomplete.");
-   if(!remove&&File.Exists(Path.Combine(dir,Plugin)))return Upgrade(dir,files);
+   Check(files.ContainsKey(Music)&&files.ContainsKey(@"plugins\FR2Stock253.asi")&&files.ContainsKey(@"plugins\FR2Draft254.asi"),"The audio package is incomplete.");
+   if(!remove&&(File.Exists(Path.Combine(dir,Plugin))||KnownEngine(dir,files)))return Upgrade(dir,files);
    if(remove)Check(!Directory.Exists(Path.Combine(dir,"FR2-Backup-Expansion"))&&!File.Exists(Path.Combine(dir,"Expansion.ini")),"Uninstall the expansion first using its installer.");
    if(!remove){
     string previous=Path.Combine(dir,"FR2Mod");
@@ -168,7 +192,7 @@ class Installer : Form {
    string saved="";
    try{
     if(remove){
-     Check(File.Exists(Path.Combine(dir,@"plugins\FR2Mod21.asi"))||File.Exists(Path.Combine(dir,@"FR2Mod\FR2Race21.dll")),"Patch 25.3 was not found.");
+     Check(File.Exists(Path.Combine(dir,@"plugins\FR2Mod21.asi"))||File.Exists(Path.Combine(dir,@"FR2Mod\FR2Race21.dll")),"Patch 25.94 was not found.");
      var ini=Path.Combine(dir,@"FR2Mod\Config.ini");
      if(File.Exists(ini)&&Hash(File.ReadAllBytes(ini))!=Hash(files[@"FR2Mod\Config.ini"])){
       saved=Path.Combine(dir,"FR2-config-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".ini");
@@ -215,10 +239,12 @@ class Installer : Form {
  Installer(){
   Text=Title;Font=new Font("Segoe UI",10);ClientSize=new Size(604,275);
   FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
-  var title=new Label{Text="FORD RACING 2    /    DLL PATCH 25.3",Font=new Font(Font.FontFamily,15,FontStyle.Bold),ForeColor=Color.White,BackColor=Color.FromArgb(22,51,86),TextAlign=ContentAlignment.MiddleLeft,Padding=new Padding(16,0,0,0)};
+  var title=new Label{Text="FORD RACING 2    /    DLL PATCH 25.94",Font=new Font(Font.FontFamily,15,FontStyle.Bold),ForeColor=Color.White,BackColor=Color.FromArgb(22,51,86),TextAlign=ContentAlignment.MiddleLeft,Padding=new Padding(16,0,0,0)};
   title.SetBounds(0,0,604,58);
-  var hint=new Label{Text="Public patch for the 2004 PC game. Stock Cars on road and oval tracks.\nUse a clean copy or upgrade from public patch 21.5, 22.x, 23, 24, 25, 25.1 or 25.2."};
+  var hint=new Label{Text="Public patch for the 2004 PC game.\nLAN lobby chat. Press T to type.\nYou can update the same edition without uninstalling the previous patch."};
   hint.SetBounds(20,73,570,48);
+  hint.MaximumSize=new Size(570,0);
+  hint.AutoSize=true;
   folder.Text=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),@"Empire Interactive\Ford Racing 2");
   folder.SetBounds(20,129,462,29);
   var browse=new Button{Text="Browse..."};browse.SetBounds(490,126,94,32);
@@ -233,10 +259,21 @@ class Installer : Form {
    }catch(Exception e){MessageBox.Show(e.Message,Title);}
   };
   Controls.Add(config);
-  install.Text="Install";install.SetBounds(450,215,134,40);install.BackColor=Color.Gold;
-  uninstall.Text="Uninstall";uninstall.SetBounds(302,215,134,40);
+  install.Text="Install / Update";install.SetBounds(437,215,147,40);install.BackColor=Color.Gold;
+  uninstall.Text="Uninstall";uninstall.SetBounds(296,215,134,40);
   install.Click+=delegate{ActionButton(false);};uninstall.Click+=delegate{ActionButton(true);};
   Controls.AddRange(new Control[]{title,hint,folder,browse,info,install,uninstall});
+  // Reserve room for all wrapped lines at the current Windows font size.
+  EventHandler fitHint=delegate{
+   int offset=hint.Bottom+10-browse.Top;
+   if(offset<=0)return;
+   SuspendLayout();
+   ClientSize=new Size(ClientSize.Width,ClientSize.Height+offset);
+   foreach(Control c in new Control[]{folder,browse,info,config,install,uninstall})c.Top+=offset;
+   ResumeLayout();
+  };
+  hint.SizeChanged+=fitHint;
+  fitHint(hint,EventArgs.Empty);
  }
  [STAThread] static int Main(string[] args){
   if(args.Length==2&&(args[0]=="--install"||args[0]=="--remove")){

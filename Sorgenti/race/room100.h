@@ -6,6 +6,7 @@ static int retired100(unsigned j){return j<8&&(tx.departed&(1u<<j));}
 // The connected count includes waiting spectators. Only the host and a
 // confirmed guest on this grid can satisfy the minimum. Called under lock.
 static int enoughDrivers225(void){
+ if(tx.role==1&&tx.humans==1&&tx.bots>=1&&tx.capacity>=2&&tx.capacity+tx.bots<=8)return 1;
  if(tx.humans<2||tx.humans>tx.capacity||tx.capacity>8)return 0;
  if(tx.role==2)return tx.seat>0&&tx.seat<tx.humans;
  if(tx.role!=1)return 0;
@@ -25,7 +26,9 @@ static void compact100(void){
  unsigned n=1;
  for(unsigned j=1;j<tx.capacity;j++){
   if(!guest[j].frame.id||guest[j].frame.echo!=tx.id)continue;
+  if(closed81()&&!guest[j].admitted)continue;
   if(j!=n){Guest tmp=guest[n];guest[n]=guest[j];guest[j]=tmp;}
+  if(!guest[n].chatInit){guest[n].chatInit=1;guest[n].chatAck=chat92.last;guest[n].chatSent=GetTickCount()-500;}
   guest[n++].admitted=1;
  }
  tx.humans=n;
@@ -49,10 +52,12 @@ static void hostFrame100(Frame *v,struct sockaddr_in a,DWORD now){
  unsigned slot=0,freeSeat=0;
  for(unsigned j=1;j<tx.capacity;j++){
   Guest *g=guest+j;
-  if(!g->frame.id&&!freeSeat)freeSeat=j;
+  if(!g->frame.id&&!freeSeat&&(!closed81()||j>=tx.humans))freeSeat=j;
   if(g->frame.id==v->id&&g->addr.sin_addr.s_addr==a.sin_addr.s_addr&&g->addr.sin_port==a.sin_port)slot=j;
  }
  if(!slot){
+  unsigned seconds=cooldown81(a.sin_addr.s_addr,v->token,now);
+  if(seconds){reject81(v,&a,seconds);return;}
   if(!freeSeat||v->echo||v->mask||v->poses||v->bye)return;
   slot=freeSeat;
  }
@@ -83,9 +88,15 @@ static void hostTick100(DWORD now){
   }
  }
  // Losing the last guest never destroys the host's room.
- linked=active||tx.humans>=2;rx.ready&=linked;
+ linked=active||tx.humans>=2||tx.bots>0;rx.ready&=linked;
 }
 static void clientFrame100(Frame *v,struct sockaddr_in a,DWORD now){
+ if(v->bye&&v->excluded&&v->excluded<=30&&v->echo==tx.id&&v->token==tx.token&&
+    peer.sin_addr.s_addr==a.sin_addr.s_addr&&peer.sin_port==a.sin_port&&(!rx.id||v->id==rx.id)){
+   if(!denied81){denied81=1;blocked81=now+1000u*v->excluded;logmsg("removed-by-host");}
+   linked=0;tx.ready=0;return;
+ }
+ if(denied81)return;
  if(v->echo!=tx.id||peer.sin_addr.s_addr!=a.sin_addr.s_addr||peer.sin_port!=a.sin_port||
     v->capacity<2||v->capacity>8||v->capacity+v->bots>8||!v->humans||v->humans>v->capacity||
     v->seat>=v->humans||v->count>v->capacity||v->departed>=1u<<v->humans||(v->departed&1)||
@@ -109,18 +120,18 @@ static int canChoose100(void){
 }
 static void sendRoom100(void){
  for(unsigned j=1;j<tx.capacity;j++)if(guest[j].frame.id){
-  Frame out=tx;out.echo=guest[j].frame.id;out.ready=tx.ready&&rx.ready;
+  Frame out=tx;if(!racing||ended)roster81(&out);out.echo=guest[j].frame.id;out.ready=tx.ready&&rx.ready;
   if(!guest[j].admitted){
    // No controls, poses, choices or valid grid seat for waiting peers.
    out=(Frame){.magic=MAGIC,.id=tx.id,.echo=out.echo,.seq=tx.seq,.role=1,
     .round=tx.round,.count=tx.count,.capacity=tx.capacity,.humans=tx.humans,
-    .bots=tx.bots,.busy=guest[j].frame.echo==tx.id&&frozen100()};
+    .bots=tx.bots,.busy=guest[j].frame.echo==tx.id&&closed81()};
   }else{
    out.seat=j;
    for(unsigned k=1;k<tx.humans;k++)if(k!=j&&(rx.mask&(1<<k))){
     out.boost[k]=rx.boost[k];out.ghosts[k]=rx.ghosts[k];memcpy(out.cmd[k],rx.cmd[k],7);memcpy(out.axis[k],rx.axis[k],12);out.mask|=1<<k;
    }
   }
-  if(transmit(&out,&guest[j].addr)==SOCKET_ERROR)sendErrors++;
+  if(transmit93(&out,&guest[j].addr,guest+j)==SOCKET_ERROR)sendErrors++;
  }
 }

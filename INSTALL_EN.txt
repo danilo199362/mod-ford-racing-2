@@ -1,27 +1,153 @@
 FORD RACING 2 FOR PC
-Community Patch DLL 25.3 (public) and Expansion DLL 2.8.9
+Community Patch DLL 25.94 (public) and Expansion DLL 3.0.8
 Installation and user guide
-
-RECOMMENDED DOWNLOADS
-
-Always download the latest public patch first. For the extra content,
-also download the latest expansion. Use matching versions on all LAN PCs.
-
-Public patch
-https://github.com/danilo199362/mod-ford-racing-2/releases/latest
-
-Optional expansion
-https://github.com/danilo199362/espansione-ford-racing-2/releases/latest
-
-Open Assets on the release page. Download the installer to play, or
-extract Source code (zip) from the same release to rebuild that version.
-For older versions, use the specific release page and its matching guide.
-Keep the installer for removal. See REBUILD AND VERIFY below.
 
 This is an unofficial community project. The patch can be used on its
 own. Install the patch first if you also want the expansion. Neither
 installer replaces fr2.exe on disk. Keep the installers for removal.
 Both installers use English and preserve the in-game language setting.
+
+UPGRADING FROM PUBLIC PATCH 25.3 AND EXPANSION 2.8.9
+
+Close Ford Racing 2. Open the public 25.94 patch installer, select the
+folder containing fr2.exe and choose Install / Update. If you also use
+the expansion, keep FR2-Backup-Expansion in place. Open the 3.0.8
+installer, select the same FR2 folder and your local Ford Racing 3
+folder containing DATA and SND, then choose Install / Update.
+Use the same versions on all PCs in a LAN room.
+
+LAN LOBBY CHAT IN 25.94
+
+Sent messages appear below the sender, including in a host-only lobby.
+
+Use 25.94 on every PC. Unacknowledged messages are also carried by
+lobby updates. Repeated copies share one message ID and are displayed
+once. A short guard keeps Enter from advancing the menu after sending.
+
+Press T to type up to 120 characters, Enter to send or Esc to cancel.
+Page Up and Page Down scroll through the last 32 messages. The host
+name is yellow. Messages are shared with everyone in the lobby and
+kept in memory between races until disconnect. Update every PC to
+25.94 to use chat. Chat is unavailable during setup and racing.
+
+LAN STOCK CARS
+
+The host picks the class for everyone. The other three cars stay
+visible but dimmed. Each player can select their own paint colour.
+Update every PC to patch 25.94 before joining a race.
+
+LAN LOBBY
+
+The host now sees the game's original exit prompt. A single sound
+plays when the selected button changes. OK closes the room and
+returns to the main menu. The game stays open.
+
+From the race mode screen, the host can press Esc to return to the
+lobby. Players stay connected. In the lobby, Esc asks for confirmation
+with Cancel selected. Press Esc again or choose Cancel to keep playing.
+To close the room, press Left to select OK and press Enter.
+
+STOCK CAR LIGHTS SINCE 25.88
+
+Taurus classes A, B, C and D use the track lighting level for headlights
+and tail lights. Brake and reversing lights also work in daylight.
+The effects follow the active car in Relay. Set StockLights=0 under
+[Patch] in FR2Mod\Config.ini to disable them independently of StockRoads.
+The default is 1.
+
+UPDATING TO PATCH 25.94
+
+Close the game. Run the new installer for the same edition, select
+the folder containing fr2.exe and click Install / Update. You can update
+directly from 25.3 without running the old patch installer or removing
+the patch. Setup keeps your settings and saved games.
+
+LAN STANDINGS SINCE 25.87
+
+Update every PC before joining a room. The host now sends the running
+order and confirms finishes. Relay uses driver slots across car changes.
+The client keeps the result for that round even if the host has already
+returned to the lobby. Expansion 3.0.8 can stay installed.
+
+LAN ROOM
+
+The LAN client uses the original Check and Refresh menu while
+looking for the host. Once connected, it shows the existing lobby.
+The game still checks that both PCs use compatible game content.
+After the host confirms a car, a read-only list uses the lobby layout
+and original light yellow. The host sees confirmed car models too.
+
+Run 25.94 on every PC. Use the same expansion on all PCs or none.
+Use its matching 3.0.8 installer to install or remove the expansion.
+
+Reserve 2 to 8 human seats including the host. A host alone needs
+at least one bot. Two humans can race without bots. Elimination
+requires three cars. Empty human seats stay available for later races.
+
+In the room, the host can select a guest with the arrow keys and press
+Delete twice within 4.5 seconds to remove them. A 30-second rejoin
+delay applies to the LAN address or session ID. Press Enter to continue.
+When the host confirms a car, new arrivals wait for the next race.
+The selection list shows who has picked a car. Clients can press F8
+to toggle the list while choosing. Nobody can remove drivers here.
+After confirming your car, wait for the host to finish setup.
+Press Enter on the LAN results to return directly to the room.
+The records, replay and retry menus are skipped in LAN races.
+
+PATCH 25.8   MIXED BOT GRIDS
+
+In Mixed races, bots draw from the available class without replacement.
+The game remembers recent grids during the session. Small classes still
+need repeats. In LAN the host selects a fresh grid for each new race
+and shares it with the clients.
+Same, Stock Car liveries and Relay handovers are unchanged.
+You can keep Expansion 3.0.8 installed when updating the patch.
+
+PATCH 25.7   DUEL
+
+The position indicator and gap now use the same comparison with the
+active rival, including laps eight and nine. A six-centimetre tolerance
+prevents jitter when the cars are level. Finish rules are unchanged.
+
+PATCH 25.6   DUEL AND DRAFTING
+
+Mixed shuffles available models in the class before repeating them.
+Your own model can appear with a different paint when available.
+Stock Cars keep their original liveries. For opponents eight and nine,
+the game reuses retired slots. Mixed favours less frequent models
+and avoids consecutive duplicates where possible.
+
+Duel results now show wins against the configured lap count up to 9.
+During a close pass the gap uses both cars' positions along the track.
+
+PATCH 25.5   SINGLE-PLAYER DUEL
+
+In Ford Collection, choose 2 to 9 opponents and select Same or Mixed.
+The lap count updates automatically and stays locked. Five opponents
+mean five laps. Beat each rival to the line to face the next one.
+If a rival crosses first, you lose.
+
+All rounds count. The internal list stores the first six details.
+Preset challenges are unchanged. To restore the original Duel rules,
+close FR2 and set DuelOptions=0 under [Patch] in FR2Mod/Config.ini.
+This option defaults to 1 and works independently of DraftOptions.
+
+PATCH 25.4   SINGLE-PLAYER DRAFTING
+
+In Ford Collection, choose 2 to 9 opponents and select Mixed or Same.
+The lap limit is fixed at 9. Draft every opponent before time runs
+out or you complete the ninth lap. Capturing the last opponent ends
+the race. Preset Ford Challenges and multiplayer are unchanged.
+
+All captures count towards the final total.
+The internal detail list stores the first six captures.
+
+Close FR2 and click Install to update the same edition.
+Expansion 3.0.8 can stay installed. Older version numbers in the core
+log and expansion installer refer to the unchanged core. Check for
+plugins/FR2Draft254.asi and verify with the 25.94 installer. Set
+DraftOptions=0 under [Patch] in FR2Mod/Config.ini to disable this
+feature. The default is 1.
 
 WHAT YOU GET
 
@@ -34,16 +160,6 @@ The expansion adds 24 cars, 14 tracks with 26 variants, imported engine
 sounds and three modes (Turbo, Relay and Overtake). It uses the patch's
 LAN code. It also keeps imported car bodies detailed at a distance.
 That can increase rendering cost when many cars are visible.
-
-PATCH 25.3   STOCK CARS
-
-Stock Cars can now race on the six original Bay and Florida road circuits
-and all four ovals. Desert and Jungle remain unavailable. Track unlocks
-still apply. This change only affects the native FR2 track selection.
-
-To restore ovals only, set StockRoads=0 under [Patch] in FR2Mod/Config.ini
-and restart. The default is 1. Patch 25.3 adds plugins/FR2Stock253.asi.
-The core modules may still report 25.2.
 
 BEFORE YOU START
 
@@ -68,33 +184,360 @@ BEFORE YOU START
   Compare the result with the release publisher's SHA-256. A checksum
   supplied with an untrusted download alone cannot establish its origin.
 
-UPGRADING FROM A PREVIOUS RELEASE
+EXPANSION 2.9.94 CHANGES
 
-Keep the installers for BOTH versions you have installed. Use those
-installers to remove the old expansion and mod before installing the new
-versions. Close FR2 and back up your saved games, FR2Mod\Config.ini and
-Expansion.ini outside the game folder. Keep the game backup folders in
-place until removal finishes.
+2.9.94 improves the Relay ghost. It follows the track line, adjusts
+to the surface height and banking and slows before corners. Both yellow
+marker strokes are twice as thick. The 140 km/h cap and handover
+timer are unchanged.
 
-1. Open the OLD expansion installer and select Uninstall.
-   For Expansion 2.1, download the installer under Assets at
-   https://github.com/danilo199362/espansione-ford-racing-2/releases/tag/v2.1
-2. Open the OLD public patch installer and select Uninstall.
-   For Patch 25.1, download the installer under Assets at
-   https://github.com/danilo199362/mod-ford-racing-2/releases/tag/v25.1
-3. Use the NEW 25.3 public patch installer and select Install.
-4. Use the NEW 2.8.9 expansion installer and select Install.
+Close FR2 and save your settings. Remove the previous expansion with
+its own installer. Keep the base patch, install 3.0.8 and restore your
+settings. Use 3.0.8 on every LAN computer.
 
-For other versions, use the matching old installers. Skip removal for
-components you never installed. On a clean copy, start at step 3.
-The expansion is optional. Restore your preferred settings and keep
-both new installers for future removal.
+Previous version 2.9.93
+
+2.9.93 restores both side exhaust flames on the player-driven 2004
+Mustang GT-R Concept after Relay handovers. Lifting off above 5,250 rpm
+triggers four frames on each side. Engine settings, gauges and AI are unchanged.
+
+Previous version 2.9.92
+
+2.9.92 gives the 1973 Escort RS2000 and 1985 RS200 the 1948 F1
+instrument layout. Their external tachometers go up to 7,000 and
+8,000 rpm respectively. Engine settings are unchanged.
+Solo and LAN Relay now switch the full instrument cluster between
+classic and modern layouts at handovers. Split screen keeps its compact HUD.
+
+Previous version 2.9.91
+
+2.9.91 fixes lift-off flames after Relay handovers to the player-driven
+GT90 Concept and FR200. It uses both GT90 pipes and the left pipe on
+the FR200. AI cars, gauges and engine settings are unchanged.
+
+Previous version 2.9.9
+
+2.9.9 fixes lift-off flames after Relay handovers to the player-driven
+Ford GT and Air Force Reserve Ford Focus. It uses both Ford GT exhausts
+and the right pipe on the Focus. No changes to cameras, handling,
+opponents or engine thresholds.
+
+Previous version 2.9.89
+
+2.9.89 fixes the player-driven Indigo Concept exhaust flames after
+a Relay handover. The animation uses both exhausts of the live car
+even when the game reuses a reserve slot. Handling, cameras and
+other vehicles are unchanged.
+
+Previous version 2.9.88
+
+2.9.88 checks the visible camera after a Relay handover to the 2005
+Mustang GT. Press Enter to switch views. On player-driven Ford GT,
+Indigo Concept, GT90 Concept and FR200 cars, a high-RPM lift now starts
+the exhaust sequence on the live model. Vehicle files, handling, AI
+and performance are unchanged.
+
+Previous version 2.9.87
+
+2.9.87 keeps exhaust flames on the active car after each Relay swap
+in solo, LAN and split-screen races. If the multiplayer effect is missing,
+the expansion uses each car's local engine speed and throttle values.
+The Air Force Reserve Focus has a rear flame and the Mustang GT-R has side exits. Removed
+misplaced donor flames on the Escort RS Cosworth, GT70 and Falcon XR8.
+No handling or engine tuning changes.
+
+Previous version 2.9.86
+
+2.9.86 smooths the concrete lip near the outside wall of The Railroad
+in both directions. On imported tracks, if a collision sends coordinates
+or velocity out of range, the game can return the car to the racing
+line at its last valid progress. Each LAN peer handles its own driver.
+The host also handles AI cars.
+
+In Relay, after a handover, if Enter fails to change the view within
+150 ms, the DLL retries on the local camera. This applies to solo and
+LAN races. Split screen keeps its native controls.
+
+Previous version 2.9.85
+
+2.9.85 updates Relay only, in solo, split-screen and LAN races. Same
+Vehicles gives everyone one shared model per exchange. Mixed Vehicles
+rotates models per driver. The shuffle includes the starting car and uses
+the available models before repeating. Small classes avoid the three
+most recent models when possible. The race now checks the reserve
+at handover even if a ghost missed its visual update.
+
+Each model's loaded colours are shared evenly at each exchange.
+Single-colour cars keep their paint. Each extra imported paint uses
+one of the 11 slots shared with car models. Long races may therefore
+offer fewer colours than the garage.
+
+Previous version 2.9.84
+
+Only the imported 2004 Mustang GT-R Concept changes in 2.9.84. Each
+of its four front lights now sits 2 mm ahead of its domed lens, with a
+smaller glow under the bodywork. The track still sets the base intensity.
+Other cars, including the 2005 Mustang GT, rear lights and handling are
+unchanged.
+
+Previous 2.9.83 revision
+
+FR100 instruments and headlights revision
+
+The 2003 FR100 Concept uses modern gauges, with an 8,000 rpm scale and
+a 7,000 rpm redline. Engine settings and gearing are unchanged. This
+revision aligns the headlights on the three imported Off-road and seven
+imported Performance cars. The GT70 uses raised headlights even during
+daytime. The track still controls the dynamic light intensity.
+The Classic, Vintage and Modern imports retain their previous settings.
+
+Version 2.9.83 centres the front flares on the lenses of the Model A
+and all seven imported Classics. The conversion uses the lit FR3 glass
+and removes redundant covers on distant models with built-in lenses.
+The track still controls the flare intensity. Wheels, rear lights and
+handling are unchanged.
+
+Version 2.9.82 converts the wheel geometry and textures from your local
+Ford Racing 3 files for all 24 imported models, including the Model T and
+Model A. The same spoke design stays visible at speed. At long range the
+Mondeo and 2005 Mustang use the last separate wheel meshes available in
+FR3. Handling, hub positions, lights and original FR2 cars are unchanged.
+
+Version 2.9.81 restores both headlight origins on the 1931 Model A
+Roadster to their Ford Racing 3 positions, about 6 cm farther forward.
+The other 23 imported cars are unchanged.
+
+The 24 imported models use their own front lamp layouts both at the
+start and after a Relay handover. The light sources align with the lens
+covers and the track still controls brightness. Rear lamps, wheels and
+vehicle handling are unchanged.
+
+The Capri Mk III and SVT Lightning Concept now retain the fixed rear
+lamp sections from your local Ford Racing 3 installation. Imported
+wheels use the same detailed rims and finish at rest and at speed.
+This replaces the separate blurred wheel model. Brake and reverse
+light activation, handling and performance remain unchanged.
+
+Relay changes in 2.9.6
+
+Relay now plans the whole race up to nine laps. Same gives every driver
+the same replacement model per exchange. Mixed gives each driver a
+separate sequence and favours different models on each lap. A driver
+uses the available deck before repeating a model. A two-car class still
+alternates. Single-paint models remain eligible in both settings.
+Each exchange distributes the available colours in shuffled order.
+Your ghost keeps its colour at handover. Use 3.0.8 on every LAN PC.
+
+Earlier versions
+
+Updated only brake lights and reversing lights on imported cars.
+Rear light positions follow the FR3 lenses. The 17 models fitted with
+reversing lights show white lights in reverse. Daylight brightness was
+increased for both brake and reversing lights. Headlights, physics,
+paint selection and Relay vehicle order are unchanged.
+
+Relay now assigns each driver's paint when creating the replacement
+and keeps it through the handover. Same gives every driver the same
+model per exchange. Available paints are distributed before repeating,
+including on later laps, in single player, split screen and LAN.
+
+In Relay, each driver gets a random paint at each exchange in both
+Same and Mixed. The replacement keeps its ghost's colour. In all modes
+the grid assigns random colours to AI cars and keeps human selections.
+Paints can repeat when drivers outnumber available colours. Large mixed
+grids can limit how many imported paint variants fit in the game cache.
+Single-colour models retain their only paint. Use 3.0.8 on all LAN
+computers so everyone sees the same colours.
+
+In Relay, select Same to give all drivers the same model for each
+exchange. The first replacement differs from the starting model when
+the class allows it. The next exchange gives everyone another model.
+Drivers still chase separate
+ghosts and switch individually on capture or timeout. Drivers on
+different laps can be in different cars. Mixed keeps the previous
+selection within the class. In LAN races the host chooses the setting.
+
+In single-player Relay, select 1 to 7 AI opponents and 2 to 9 laps
+in the race options. Each driver gets a replacement at the start of
+each new lap. A two-lap race has one exchange per driver. A nine-lap
+race has eight. LAN and split-screen options stay unchanged.
+
+To upgrade from 2.9.83, close FR2 and back up Expansion.ini.
+Remove the old expansion using its own installer. Keep the base patch
+installed. Run the 2.9.94 installer, then restore your settings.
+Use the same expansion version on every LAN computer.
+
+This version keeps the Relay finish and traffic cone fixes from 2.9.0,
+including both directions of all three Colonial Run tracks and City Highway.
+
+FROM 2.8.9
+
+The 18 Turbo streaks are twice as long and move twice as fast as in
+2.8.8. The effect keeps its thickness and leaves the road centre clear
+in single player, LAN and split screen. Boost strength, duration and
+vehicle tuning are unchanged. Use 3.0.8 on all LAN computers.
+
+FROM 2.8.8
+
+The dry pavement on five imported road courses no longer produces
+water spray in either direction. Streams still produce spray. Trees at
+two locations on Japan C now have wider visibility bounds and their
+leaf surfaces are visible from both sides. Vehicle tuning and grip
+are unchanged. Use 3.0.8 on all LAN computers.
+
+FROM 2.8.7
+
+Version 2.8.7 tunes 22 imported Classic, Modern, Performance and Offroad
+cars individually using FR3 model data and FR2 class limits. The original
+cars, Model A and Model T are unchanged. Keep your Expansion.ini settings,
+remove the previous expansion with its own installer, then install 3.0.8 on
+every LAN PC. Sorgenti/comparison287.csv lists estimates from a flat-road
+simulation. Reference speeds and theoretical redlines are separate values.
+
+FROM 2.8.6
+
+The 18 Turbo streaks are twice as thick as in 2.8.5. Their paths,
+opacity, timing and boost power are unchanged. City Highway now draws
+streetlights earlier in both directions. Two previously unlit poles
+use the same glow as the adjacent lights. Update every LAN PC.
+
+FROM 2.8.5
+
+Scenery on all Colonial Run and Asuka Battle routes uses longer draw
+distances based on object size. Displaced tree groups use nearby sectors.
+Applies to both directions and each local view, including LAN. Remove the
+previous expansion with its own installer and update each PC.
+
+FROM 2.8.4
+
+Turbo streaks are twice as thick. Their paths and timing are unchanged.
+Imported tracks use stock FR3 friction and drag at each wheel. Setup
+generates FR2Mod/Terrain284.dat locally from the original FR3 SURFACE.DAT,
+TRACKS.DAT and track materials. Modified handling profiles are not used.
+FR2 still runs the vehicle physics. Original FR2 tracks retain their grip.
+Use this version on every LAN PC. Remove the previous expansion with its
+own installer before updating.
+
+TURBO FROM 2.8.3
+
+Turbo now sends 18 streaks towards all four edges of the view.
+They leave a clear area around the road ahead and dim near the gauges.
+Each split-screen player sees their own effect. Boost strength and
+duration are unchanged.
+
+SNOWFALL FROM 2.8.2
+
+Logging Company now simulates 40% more snowflakes in both directions.
+Flakes are 12% larger. The denser snowfall also applies to split screen.
+Fall speed, opacity and road grip are unchanged.
+
+TURBO FROM 2.8.1
+
+Turbo now draws 12 speed streaks on each side of the view, up from 4.
+They are staggered within the same screen area. Boost strength and
+duration are unchanged. Each split-screen player has independent effects.
+
+SNOWFALL FROM 2.8
+
+Logging Company now has falling snow in both directions. The expansion
+recreates the effect locally using projected particles for each view.
+It leaves grip, physics and all other tracks unchanged.
+
+CITY HIGHWAY FROM 2.7
+
+The streetlight glow on City Highway can now be seen from both sides.
+Reverse races may reuse the forward scene, so both versions of the scene
+include rear faces for all 240 lights. The original front faces, textures,
+positions and draw distances are unchanged.
+
+CITY HIGHWAY VISIBILITY FROM 2.6.3
+
+Both directions of City Highway draw the 240 streetlight flares in the
+same visibility group as the posts. This avoids an additional distance check
+that could hide a whole group of lights. The 495 metre range is unchanged.
+No new textures are required. Vehicle performance is unchanged.
+
+SPEEDOMETERS FROM 2.6.2
+
+The 1946 Convertible, 1972 Ranchero GT and 1966 Fairlane GT now use the
+original round FR2 speedometer with a separate gear indicator in the mirror
+view. Its 280 km/h or 160 mph scale covers their calculated top gear speed
+at the rev limit (about 245.5 km/h without boost). Engine, transmission
+and external tachometer settings are unchanged.
+
+RPM CHANGES FROM 2.6.1
+
+Imported cars have an extra 1,000 rpm of dial range above MAX_RPM.
+The red sector starts at the engine limit. Imported Classics use FR2's
+vintage needle cap. The installer generates 5,000 rpm faces locally for
+the Model T and Model A. Original FR2 cars, shift points, gearing and
+engine limits are unchanged.
+
+CITY HIGHWAY FIX FROM 2.5
+
+On City Highway in both directions, the 240 streetlight flares now use
+the same draw distance as the poles (495 metres, previously 200 for flares).
+Keep Patch 25.2 through 25.94. Back up Expansion.ini, remove the previous
+expansion with its own installer, install 3.0.8 and restore your settings.
+
+RS200 FIX FROM 2.4
+
+The 1985 RS200 (Off-road) no longer draws the duplicate Ford EX driver
+and steering wheel at close and medium distances. The RS200 driver and
+helmet remain in place. All handling settings are unchanged from 2.3.
+
+STEERING CHANGES FROM 2.3
+
+Steering now recenters at the FR2 class rate on all 24 imported cars.
+Steering builds up more gradually on 23 cars. The 1948 F1 keeps its
+lower rate. Maximum steering angle decreases at speed according to
+wheelbase. Engines, gear ratios, tires, brakes and suspension are unchanged.
+If Patch 25.2 through 25.94 is installed, keep it. Back up Expansion.ini, remove the
+previous expansion using its installer, then install 3.0.8 and restore
+your preferences. Use the same version on every computer on the LAN.
+
+FEATURES RETAINED FROM 2.2
+
+The Capri Mk I RS2600 keeps its gear ratios and torque curve. At full
+throttle the automatic downshift threshold is now 4250 rpm in the lower
+gear, leaving a 500 rpm gap below the forced upshift.
+
+Relay draws replacements within the chosen class in single-player,
+split-screen and LAN. Mixed assigns distinct models when possible. Two-model classes alternate. The race uses at most 11 different
+models including starters. Use version 2.9.94 on every LAN computer.
+
+Solo Relay requires at least two laps. On LAN the host selects laps. There is
+no vehicle change in a one-lap race. From lap four, each driver alternates
+between the two reserves loaded for that race.
+
+UPGRADING FROM EXPANSION 2.1 THROUGH 2.2
+
+Close FR2. Save Expansion.ini outside the game folder. Remove the previous
+expansion with its own installer. Upgrade the same patch edition to 25.94. Install 3.0.8
+as in Step 2 and restore your settings. Use the same version on all LAN PCs.
+
+The 24 imported cars keep their 2.1.1 geometry, engines, gearing, total mass
+and straight-line tuning. Lateral grip and brake bias use FR3 profiles.
+To address bouncing on the grid, suspension components now use the
+matched FR2 settings from Expansion 2.1.1. Load transfer can affect starts and corner exits. FR2 shares a
+single digital and gamepad steering curve. The steering wheel is separate.
+
+UPGRADING FROM PATCH 25 AND EXPANSION 2.0
+
+1. Save Expansion.ini outside the game folder. Close FR2 and remove
+   Expansion 2.0 using its own installer. Keep its backup in place
+   until removal finishes.
+2. Upgrade Patch 25 to 25.2 using the same edition. If you have only
+   Patch 25, you can upgrade it directly. For other older versions,
+   remove the older expansion and then its patch with their installers.
+3. Install Expansion 3.0.8 as described below. Restore your preferred
+   bindings and options in Expansion.ini. Keep the new backup folder.
 
 STEP 1   INSTALL THE PUBLIC PATCH
 
-1. Run Installa-FR2-DLL-25.3-Pubblica.exe.
+1. Run Installa-FR2-DLL-25.94-Pubblica.exe (or another compatible installer).
 2. Click "Browse..." and select fr2.exe in your Ford Racing 2 folder.
-   Click "Install". Wait for the operation to finish.
+   Click "Install / Update". Wait for the operation to finish.
 3. Start fr2.exe normally. Check your profile and run a standard race.
    Close FR2 before installing the expansion or editing configuration.
    If you only want the patch, you are done.
@@ -106,11 +549,11 @@ Internal module names can retain earlier version numbers.
 
 STEP 2   INSTALL THE OPTIONAL EXPANSION
 
-1. Run Installa-FR2-Espansione-DLL-2.8.9.exe.
+1. Run Installa-FR2-Espansione-DLL-3.0.8.exe.
 2. In the FR2 field, choose the same patched folder as in step 1.
    In the FR3 field, select the folder containing DATA and SND.
    Select the parent folder, not either subfolder.
-3. Click "Install". Let the conversion finish. Keep the
+3. Click "Install / Update". Let the conversion finish. Keep the
    FR2-Backup-Expansion folder in the game directory. It holds the data
    needed to restore files adapted by the expansion.
 4. Launch fr2.exe. Check an imported car and track, then try a race.
@@ -175,145 +618,14 @@ virtual environment. For offline use, supply a prepared interpreter
 The build uses the included sources and input data. No installed game
 is required for compilation. The patch builds three menus from local FR2 templates.
 The expansion generates the content from local FR2 and FR3 files and
-checks 790 transformations. It runs the packaged scripts with a
+checks 786 intermediate outputs. It runs the packaged scripts with a
 temporary copy of CPython 3.12.8 x64. No separate Python installation or
 online download is required to install either package. See the bundled
-Python license in the expansion's Sorgenti/vendor folder.
-The build checks outputs against Riferimento.sha256 before copying them
-to dist. Use -Sviluppo instead of -Verifica for
+Python license in the expansion's Sorgenti/vendor folder. Both packages
+retain the previous gameplay DLLs. Only the installers have new hashes.
+Outputs are checked against Riferimento.sha256
+before being copied to dist. Use -Sviluppo instead of -Verifica for
 a modified development build in dist-dev.
-
-EXPANSION 2.8.9 CHANGES
-
-The 18 Turbo streaks are twice as long and move twice as fast as in
-2.8.8. The effect keeps its thickness and leaves the road centre clear
-in single player, LAN and split screen. Boost strength, duration and
-vehicle tuning are unchanged. Use 2.8.9 on all LAN computers.
-
-FROM 2.8.8
-
-The dry pavement on five imported road courses no longer produces
-water spray in either direction. Streams still produce spray. Trees at
-two locations on Japan C now have wider visibility bounds and their
-leaf surfaces are visible from both sides. Vehicle tuning and grip
-are unchanged. Use 2.8.9 on all LAN computers.
-
-FROM 2.8.7
-
-Version 2.8.7 tunes 22 imported Classic, Modern, Performance and Offroad
-cars individually using FR3 model data and FR2 class limits. The original
-cars, Model A and Model T are unchanged. Sorgenti/comparison287.csv lists estimates from a flat-road
-simulation. Reference speeds and theoretical redlines are separate values.
-
-FROM 2.8.6
-
-The 18 Turbo streaks are twice as thick as in 2.8.5. Their paths,
-opacity, timing and boost power are unchanged. City Highway now draws
-streetlights earlier in both directions. Two previously unlit poles
-use the same glow as the adjacent lights. Update every LAN PC.
-
-FROM 2.8.5
-
-Scenery on all Colonial Run and Asuka Battle routes uses longer draw
-distances based on object size. Displaced tree groups use nearby sectors.
-Applies to both directions and each local view, including LAN.
-
-FROM 2.8.4
-
-Turbo streaks are twice as thick. Their paths and timing are unchanged.
-Imported tracks use stock FR3 friction and drag at each wheel. Setup
-generates FR2Mod/Terrain284.dat locally from the original FR3 SURFACE.DAT,
-TRACKS.DAT and track materials. Modified handling profiles are not used.
-FR2 still runs the vehicle physics. Original FR2 tracks retain their grip.
-Use this version on every LAN PC.
-
-TURBO FROM 2.8.3
-
-Turbo now sends 18 streaks towards all four edges of the view.
-They leave a clear area around the road ahead and dim near the gauges.
-Each split-screen player sees their own effect. Boost strength and
-duration are unchanged.
-
-SNOWFALL FROM 2.8.2
-
-Logging Company now simulates 40% more snowflakes in both directions.
-Flakes are 12% larger. The denser snowfall also applies to split screen.
-Fall speed, opacity and road grip are unchanged.
-
-TURBO FROM 2.8.1
-
-Turbo now draws 12 speed streaks on each side of the view, up from 4.
-They are staggered within the same screen area. Boost strength and
-duration are unchanged. Each split-screen player has independent effects.
-
-SNOWFALL FROM 2.8
-
-Logging Company now has falling snow in both directions. The expansion
-recreates the effect locally using projected particles for each view.
-It leaves grip, physics and all other tracks unchanged.
-
-CITY HIGHWAY FROM 2.7
-
-The streetlight glow on City Highway can now be seen from both sides.
-Reverse races may reuse the forward scene, so both versions of the scene
-include rear faces for all 240 lights. The original front faces, textures,
-positions and draw distances are unchanged.
-
-CITY HIGHWAY VISIBILITY FROM 2.6.3
-
-Both directions of City Highway draw the 240 streetlight flares in the
-same visibility group as the posts. This avoids an additional distance check
-that could hide a whole group of lights. The 495 metre range is unchanged.
-No new textures are required. Vehicle performance is unchanged.
-
-SPEEDOMETERS FROM 2.6.2
-
-The 1946 Convertible, 1972 Ranchero GT and 1966 Fairlane GT now use the
-original round FR2 speedometer with a separate gear indicator in the mirror
-view. Its 280 km/h or 160 mph scale covers their calculated top gear speed
-at the rev limit (about 245.5 km/h without boost). Engine, transmission
-and external tachometer settings are unchanged.
-
-RPM CHANGES FROM 2.6.1
-
-Imported cars have an extra 1,000 rpm of dial range above MAX_RPM.
-The red sector starts at the engine limit. Imported Classics use FR2's
-vintage needle cap. The installer generates 5,000 rpm faces locally for
-the Model T and Model A. Original FR2 cars, shift points, gearing and
-engine limits are unchanged.
-
-CITY HIGHWAY FIX FROM 2.5
-
-On City Highway in both directions, the 240 streetlight flares now use
-the same draw distance as the poles (495 metres, previously 200 for flares).
-
-RS200 FIX FROM 2.4
-
-The 1985 RS200 (Off-road) no longer draws the duplicate Ford EX driver
-and steering wheel at close and medium distances. The RS200 driver and
-helmet remain in place. All handling settings are unchanged from 2.3.
-
-STEERING CHANGES FROM 2.3
-
-Steering now recenters at the FR2 class rate on all 24 imported cars.
-Steering builds up more gradually on 23 cars. The 1948 F1 keeps its
-lower rate. Maximum steering angle decreases at speed according to
-wheelbase. Engines, gear ratios, tires, brakes and suspension are unchanged.
-
-FEATURES RETAINED FROM 2.2
-
-The Capri Mk I RS2600 keeps its gear ratios and torque curve. At full
-throttle the automatic downshift threshold is now 4250 rpm in the lower
-gear, leaving a 500 rpm gap below the forced upshift.
-
-Relay draws replacements within the chosen class in single-player,
-split-screen and LAN. Drivers get distinct models at each change when
-possible. Two-model classes alternate. The race uses at most 11 different
-models including starters. Use version 2.8.9 on every LAN computer.
-
-Choose laps in the Relay race options. The host chooses on LAN. There is
-no vehicle change in a one-lap race. From lap four, each driver alternates
-between the two reserves loaded for that race.
 
 LICENSE AND CREDITS
 

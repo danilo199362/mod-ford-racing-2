@@ -1,4 +1,55 @@
-Ford Racing 2 - DLL 25.3 pubblica
+Ford Racing 2 - DLL 25.8 pubblica
+Patch 25.8
+
+variety258.h e draft254.c gestiscono la scelta dei modelli dei bot.
+La cronologia è locale alla sessione e separata per classe e per host.
+Il modulo FR2Draft254.asi aggiorna in memoria solo il sorteggio di
+roster in race/flow15.h per le due build note di FR2Race21.dll. Verifica
+hash e istruzioni prima di attivarsi. Il modulo di rete sul disco resta
+compatibile con l'installer dell'espansione 2.9.7.
+verify254.py esegue il codice del modulo su griglie simulate, incluse
+quelle dell'host con classi da uno a venti modelli.
+
+Patch 25.7
+
+In draft254.c position257 e la visualizzazione del distacco usano
+lead256 per confrontare i due piloti attivi nel Duello libero.
+La direzione segue la tangente interpolata della pista. Entro 6 cm
+si conserva il lato precedente per la stessa coppia e lo stesso giro.
+verify254.py verifica posizione e distacco, anche nei giri con rivali
+riutilizzati. Rimangono invariati il traguardo e le altre modalità.
+
+Patch 25.6
+
+draft254.c gestisce il sorteggio, il colore dei modelli uguali a quello
+del giocatore, i posti riutilizzati e il riepilogo di Duello. Il distacco
+usa la tangente della pista durante i sorpassi ravvicinati. verify254.py
+controlla risultati parziali, distacchi e assegnazioni nella griglia.
+
+Patch 25.5
+
+Il modulo FR2Draft254.asi mantiene il nome per gli aggiornamenti.
+draft254.c gestisce sia VERSUS (Duello) sia CATCH (Inseguimento).
+In Duello il conteggio dei giri viene calcolato al ridisegno del menu
+e alla conferma. La gara usa il numero logico di rivali per il quadro
+e il passaggio sul traguardo. Il limite fisico resta di sette rivali.
+Il gioco seleziona i modelli in base alla voce Uguali o Diversi.
+verify254.py verifica anche Duello, il riavvio e i limiti dei contatori.
+
+Patch 25.4
+
+draft254.c aggiunge plugins/FR2Draft254.asi. La DLL verifica la versione
+del gioco e i punti di intervento. Le opzioni sono locali a CATCH.
+Il limite di sette rivali fisici resta invariato. La sequenza arriva
+a nove con la riattivazione di due vetture. Il risultato usa il totale
+di gioco separato dai sei dettagli. Il passaggio sul traguardo usa il
+contatore nativo, con scadenza alla fine del nono giro.
+verify254.py prova il modulo compilato senza richiedere i giochi.
+Per includere le istruzioni della copia del 2004 nella verifica, esegui
+da questa cartella dopo la build
+
+    python -B verify254.py ../DLL/plugins/FR2Draft254.asi "D:\Giochi\Ford Racing 2\fr2.exe"
+
 Da questa cartella, Windows x64 con Python 3.12 e .NET Framework 4.8
 
     python -m pip install -r requirements.txt
@@ -25,8 +76,8 @@ scambiarlo con un altro componente audio. La build pubblica esclude il
 codice di riproduzione delle registrazioni personalizzate.
 
 Test da riga di comando su copia isolata
-    Installa-FR2-DLL-25.3-Pubblica.exe --install "D:\Giochi\Ford Racing 2"
-    Installa-FR2-DLL-25.3-Pubblica.exe --remove "D:\Giochi\Ford Racing 2"
+    Installa-FR2-DLL-25.8-Pubblica.exe --install "D:\Giochi\Ford Racing 2"
+    Installa-FR2-DLL-25.8-Pubblica.exe --remove "D:\Giochi\Ford Racing 2"
 Codice di uscita 0 in caso di successo, 1 per errore.
 
 Patch 25.3
@@ -37,7 +88,7 @@ BAY e FLORIDA nella maschera dei gruppi pista, da 0x60 a 0x6A. Il gruppo
 predefinito TRACK e i requisiti di sblocco restano invariati. Il test
 compilato con TEST253 verifica tutti e sei i gruppi e rifiuta una riga
 non riconosciuta. Il modulo segue Enabled e StockRoads in [Patch].
-La modifica riguarda le piste native, anche con l'espansione 2.3.
+La modifica riguarda le piste native, anche con l'espansione 2.9.7.
 
 mod.c inizializza FR2Race21.dll e il modulo FR2Lan25.asi. La patch
 mantiene l'unica implementazione del filtro in smooth25.h. visual151.py
@@ -45,7 +96,7 @@ prepara la proiezione comune, core251.py genera il layout di base.
 L'interfaccia versionata in host251.h permette a FR2X82.dll di registrare
 le estensioni tramite RegisterExpansion251. La patch valida la versione,
 gestisce gli eventi, raccoglie le richieste e applica il layout in memoria.
-I moduli ASI di base restano identici durante l'installazione della 2.3.
+I moduli ASI di base restano identici durante l'installazione della 2.9.7.
 Per verificare le due versioni confronta gli SHA-256 prima e dopo.
 
 Patch 24
