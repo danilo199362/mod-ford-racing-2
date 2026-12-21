@@ -1,0 +1,29 @@
+name: Publish v25.94
+on:
+  push:
+    branches: ['release/v25.94']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'danilo199362/mod-ford-racing-2' && github.event.created == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify the installer and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: 'danilo199362/mod-ford-racing-2'
+        shell: bash
+        run: |
+          set -euo pipefail
+          target='9f5c79f4d5a107418a26bda7529f6cded9f4be93'
+          installer='Installa-FR2-DLL-25.94-Pubblica.exe'
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$target"
+          git init -q
+          git fetch -q --depth=1 "https://github.com/$GH_REPO.git" "$target"
+          git show "FETCH_HEAD:$installer" > "$installer"
+          git show 'FETCH_HEAD:RELEASE_NOTES.md' > RELEASE_NOTES.md
+          echo '96098a80e582dfe8310330cf94632379d363a29a53c6173fdc09ba439e5c38d8  Installa-FR2-DLL-25.94-Pubblica.exe' | sha256sum --check
+          echo 'a9bdf0fad937b4300f24dee35697d2f97213445edb45f73ef3b4673cbf0fa1bd  RELEASE_NOTES.md' | sha256sum --check
+          gh release create 'v25.94' "$installer" --target "$target" --latest --title 'Ford Racing 2 - Public DLL Patch v25.94' --notes-file RELEASE_NOTES.md
