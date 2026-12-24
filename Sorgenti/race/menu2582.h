@@ -73,6 +73,7 @@ static void field82(int left,int right,int y,int align,int size,DWORD color,cons
 static void label82(int l,int r,int y,int a,int font,DWORD c,const char *s){
  WCHAR buf[96];wide82(buf,s);field82(l,r,y,a,font,c,buf);
 }
+#include "driftPanel95.h"
 // Use the game's localized confirmation title and both button captions.
 // Short PC dialogs occupy 60% x 45% of the 640 x 480 reference surface.
 static const WCHAR *caption89(DWORD id,const WCHAR *fallback){
@@ -242,7 +243,7 @@ __attribute__((used,noinline,force_align_arg_pointer)) static void __cdecl menu8
  int native90=sync90(active82?s.exitChoice:0);
  if(active82)replace82(&saved,&s);
  __asm__ volatile("call *%0"::"r"(0x465650):"eax","ecx","edx","memory","cc",VOLATILE94);
- if(!active82)return;
+ if(!active82){results95();return;}
  restore82(&saved);
  if(native90)return;
  DWORD font=U(0x528f30),data=U(0x528f28),color=U(0x54c150),style=U(0x54c14c);
@@ -254,7 +255,7 @@ __attribute__((naked)) static void dispatch82(void){
  __asm__ volatile("pushfl; pushal; cld; call _menu82; popal; popfl; ret");
 }
 static void installPanel81(void){
- if(panelInstalled81||!allowLAN||GetModuleHandleW(NULL)!=GetModuleHandleW(L"fr2.exe"))return;
+ if(panelInstalled81||GetModuleHandleW(NULL)!=GetModuleHandleW(L"fr2.exe"))return;
  BYTE *p=(BYTE*)0x457c59;
  if(memcmp(p,"\xe8\xf2\xd9\x00\x00\xe8",6))return;
  DWORD old,tmp,offset=(DWORD)&dispatch82-(DWORD)(p+5);

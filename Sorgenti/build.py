@@ -16,7 +16,10 @@ with tempfile.TemporaryDirectory() as t:
  rank=d/'rank87.exe'
  subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','-I',str(d),'test87.c','-luser32','-lwinmm','-lgdi32','-lws2_32','-o',rank],check=True)
  subprocess.run([rank],check=True,cwd=d)
- probe=d/'testMenu224.exe'
+ drift=d/'drift95.exe'
+ subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','-I',str(d),'testDrift95.c','-luser32','-lwinmm','-lgdi32','-lws2_32','-o',drift],check=True)
+ subprocess.run([drift],check=True,cwd=d)
+ probe=d/'testMenu224.exe' 
  subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','-I',str(d),'testMenu224.c','-luser32','-lwinmm','-lws2_32','-o',probe],check=True)
  subprocess.run([probe],check=True,cwd=d)
  subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','-I',str(d),'testPanel82.c','-luser32','-lwinmm','-lws2_32','-o',d/'panel82.exe'],check=True)
@@ -63,7 +66,7 @@ with tempfile.TemporaryDirectory() as t:
    dst=root.parent/'DLL'/key
    dst.parent.mkdir(exist_ok=True,parents=True)
    dst.write_bytes(pkg.read(key))
- out=root.parent/'Installa-FR2-DLL-25.94-Pubblica.exe'
+ out=root.parent/'Installa-FR2-DLL-25.97-Pubblica.exe'
  subprocess.run([P(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe','/nologo','/target:winexe','/optimize+','/platform:x64','/r:System.IO.Compression.dll','/resource:'+str(d/'files.zip')+',files','/out:'+str(out),'Installer.cs','MenuBuilder.cs'],check=True)
  from release_meta import finalize
  finalize(out)

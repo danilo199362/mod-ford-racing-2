@@ -34,14 +34,15 @@ static DWORD corrections,poseTime[8],updated[8];
 #include "shared97.h"
 static Catalog97 *catalog97;
 // Keep a stock room and an expanded one separate even on the same host port.
-#define MAGIC (catalog97?0x454c5681u:0x424c5681u)
+static int driftCap95;
+#define MAGIC (catalog97&&driftCap95?0x454c5695u:catalog97?0x454c5681u:0x424c5681u)
 typedef struct {DWORD laps,bots,field,diff;} Options;
 typedef struct {DWORD stage,key,mode,cars[8],track,paint[8],showMap,reverse,expert,turbo,course97,seed97;} Plan;
 // Round and grid seed also tag the last results while the host returns to the lobby.
 typedef struct {DWORD round,seed; BYTE rank[8],count,arrived,done;} Stand87;
 // One-based indices of the four original Stock Car records (group 5).
 static int stockId91(DWORD model){return model>=32&&model<=35;}
-__attribute__((used)) static const char compatible87[]="FR2EXP|251|25.94|Public";
+__attribute__((used)) static const char compatible87[]="FR2EXP|251|25.97|Public";
 typedef struct {Plan plan; DWORD retry,loaded,go,delay,round,stop,humans,seat,count,magic,id,echo,seq,role,ready,mask; BYTE cmd[8][7]; float axis[8][3]; DWORD bots,poses; char name[16]; Pose pose[8];DWORD sample[8]; Options settings;BYTE boost[8];Ghost97 ghosts[8];BYTE capacity,departed,busy,bye;DWORD token;char names[7][16];BYTE picked,excluded;Stand87 board;} Frame;
 static int selectedBoost;
 _Static_assert(sizeof(Frame)<=1400,"LAN frame size");
@@ -127,7 +128,7 @@ static int begin(int role,int local){
  if(!token81)token81=tx.id;tx.token=token81;
  readable=WSACreateEvent();wakeNet=CreateEventW(NULL,FALSE,FALSE,NULL);
  if(!readable||!wakeNet||WSAEventSelect(sock,readable,FD_READ)||!QueryPerformanceFrequency(&clockRate)){reset();return 0;}
- statStart=GetTickCount();logmsg("lan-open patch=25.94");
+ statStart=GetTickCount();logmsg("lan-open patch=25.97");
  InitializeCriticalSection(&lock);halt=0;worker=CreateThread(NULL,0,run,NULL,0,NULL);
  if(!worker){DeleteCriticalSection(&lock);reset();return 0;}
  return 1;
@@ -142,7 +143,7 @@ static void pump(void){
   if(r==sizeof(Packet92)){
    Packet92 p;memcpy(&p,&v,sizeof p);receive92(&p,&a,now);continue;
   }
-  if(r!=sizeof v||v.magic!=MAGIC||(!catalog97&&(v.plan.course97||v.plan.turbo))||v.role!=3-tx.role||!v.id||v.ready>1||v.mask>255||v.poses>255||v.plan.showMap>1||(v.plan.turbo!=0&&v.plan.turbo!=1&&v.plan.turbo!=3)||v.plan.course97>26||v.plan.expert>1||v.plan.reverse>1||v.bots>6||v.name[15])continue;
+  if(r!=sizeof v||v.magic!=MAGIC||(!catalog97&&(v.plan.course97||v.plan.turbo))||v.role!=3-tx.role||!v.id||v.ready>1||v.mask>255||v.poses>255||v.plan.showMap>1||(v.plan.turbo!=0&&v.plan.turbo!=1&&v.plan.turbo!=3&&(!driftCap95||v.plan.turbo!=4))||v.plan.course97>26||v.plan.expert>1||v.plan.reverse>1||v.bots>6||v.name[15])continue;
   if(tx.role==2)clientFrame100(&v,a,now);
   else hostFrame100(&v,a,now);
   rosterChat93(&v,&a,now);
@@ -387,7 +388,29 @@ __declspec(dllexport) int __cdecl Event(int action,void *entity){
   U(raceBase+0x96e0)=0;
   memset((void*)(raceBase+0x9780),0,8*sizeof(DWORD));
  }
- if(action==195){catalog97=entity;return 1;}
+ if(action==220){
+    if((DWORD)entity==0x31796&&!active&&!worker)driftCap95=1;
+    return driftCap95?0x31796:0;
+   }
+   if(action==30||action==0)drift95=(Drift95){0};
+   if(action==221||action==222){
+    if(!driftCap95)return 0;
+    if(active)EnterCriticalSection(&lock);
+    int result=0;
+    if(action==221){begin95(entity);result=drift95.on;}
+    else result=update95(entity,GetTickCount());
+    if(active)LeaveCriticalSection(&lock);
+    return result;
+   }
+   if(action==223){display95(entity);return 0;}
+   if(action==224)return active&&tx.plan.turbo==4?(int)(tx.plan.expert?4:tx.settings.diff):0;
+   if(action==17&&entity){
+    DWORD mod=U(entity);
+    drift95.show=mod==38&&drift95.board.done;
+    if(mod==21||mod==3||mod==14)drift95.on=0;
+   }
+   if(action==31){drift95.on=0;memset(drift95.props,0,sizeof drift95.props);}
+   if(action==195){catalog97=entity;return 1;}
  if(action==214){
   if(!active)return 0;
   EnterCriticalSection(&lock);
@@ -430,7 +453,7 @@ __declspec(dllexport) int __cdecl Event(int action,void *entity){
   if(!active||tx.role!=2)return 0;
   EnterCriticalSection(&lock);DWORD g=group(rx.plan.cars[0]);LeaveCriticalSection(&lock);return g;
  }
- if(action==56){selectedBoost=(DWORD)entity==3?3:(DWORD)entity==1;return 0;}
+ if(action==56){selectedBoost=driftCap95&&(DWORD)entity==4?4:(DWORD)entity==3?3:(DWORD)entity==1;return 0;}
  if(action==57)return active?1+tx.plan.turbo:0;
  if(action==58){
   if(!active||!racing||ended||!worker)return 0;
@@ -472,8 +495,12 @@ __declspec(dllexport) int __cdecl Event(int action,void *entity){
   EnterCriticalSection(&lock);
   int stop=rx.round!=tx.round||rx.stop||(!linked&&GetTickCount()-joinedAt>6000);
   if(stop){
-   if(tx.plan.key==5&&valid87(&rx.board)&&rx.board.done)
-    result87(&rx.board,(BYTE*)U(0x52c5d0),NULL,NULL);
+   if(tx.plan.turbo==4&&valid87(&rx.board)&&rx.board.done){
+      drift95.board=rx.board;
+      for(unsigned i=0;i<drift95.count;i++){Mark95 m;memcpy(&m,rx.ghosts+i,sizeof m);accept95(i,m);}
+     }
+     if(tx.plan.key==5&&valid87(&rx.board)&&rx.board.done)
+      result87(&rx.board,(BYTE*)U(0x52c5d0),NULL,NULL);
    finishRound();
   }
   LeaveCriticalSection(&lock);return stop;

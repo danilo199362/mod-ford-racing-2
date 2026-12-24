@@ -6,7 +6,7 @@ Use **Multiplayer → LAN Game** to race with friends over the internet. Tailsca
 
 ## 1. Get ready on every PC
 
-- Install [DLL Patch 25.94](INSTALL_EN.txt). Everyone should use the same setup, either the patch alone or the patch with [Expansion 3.0.8](https://github.com/danilo199362/espansione-ford-racing-2).
+- Install [DLL Patch 25.2](INSTALL_EN.txt). Everyone should use the same setup, either the patch alone or the patch with [Expansion 2.1](https://github.com/danilo199362/espansione-ford-racing-2).
 - Choose one player to host. Each player installs [Tailscale for Windows](https://tailscale.com/download/windows), signs in with their own account and stays connected while playing. The current [Windows client](https://tailscale.com/docs/install/windows) requires Windows 10 or later on desktop PCs.
 
 ## 2. Host a game

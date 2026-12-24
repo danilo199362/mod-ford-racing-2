@@ -10,8 +10,8 @@ static int label(int i,const char *s){
 }
 int main(void){
  Bind21((DWORD)addon);
- for(int lang=0;lang<6;lang++){
-  addon[0x1ff0]=lang;
+ for(int lang=0;lang<9;lang++){
+  addon[0x1ff0]=lang<6?lang:0;addon[0x1ff4]=lang<6?0:lang;
   CHECK(menu224(0)==1&&menu224(35)==0&&menu224(6)==1);
   CHECK(label(0," ")&&label(1,TXT(split))&&label(2,TXT(network)));
   CHECK(menu224(1)==10&&menu224(7)==0);
@@ -39,8 +39,8 @@ int main(void){
   denied81=0;tx.role=1;CHECK(snapshot81(&board)&&board.mode==1&&board.host);
   worker=NULL;DeleteCriticalSection(&lock);panelInstalled81=0;reset();
  }
- puts("OK 25.85 native client Check / Refresh, lobby, busy, removal and host in 6 languages");
- puts("OK two choices, 6 languages, split, host, client, port, 100.x address, return");
+ puts("OK 25.85 native client Check / Refresh, lobby, busy, removal and host in 9 languages");
+ puts("OK two choices, 9 languages, split, host, client, port, 100.x address, return");
  return 0;
 }
 

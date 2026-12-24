@@ -15,6 +15,7 @@ static int valid87(const Stand87 *s){
  }
  return 1;
 }
+#include "drift95.h"
 static void ranks87(BYTE **props,unsigned n,DWORD now){
  if(!grid87()||ended||n!=tx.humans+tx.bots)return;
  if(tx.role==1){
@@ -32,6 +33,7 @@ static void ranks87(BYTE **props,unsigned n,DWORD now){
 // The native sorter has completed both passes. Read its temporary list
 // only here and resolve each body anew after any vehicle handover.
 __attribute__((used,noinline,force_align_arg_pointer)) static void __cdecl sorted87(DWORD *order){
+ if(drift95.on){apply95();return;}
  if(!active||!racing||ended||!worker)return;
  EnterCriticalSection(&lock);
  if(grid87()){
@@ -90,6 +92,7 @@ static void settle87(void){
 // A guest whose local simulation finished early must not close the
 // race ahead of the host. Event 23 handles the host end or a lost link.
 __attribute__((used,noinline,force_align_arg_pointer)) static int __cdecl close87(int gate){
+ if(drift95.on&&drift95.board.done){settle95();return 0;}
  if(!active||!racing||!worker)return 0;
  EnterCriticalSection(&lock);
  int wait=gate&&tx.role==2&&!ended&&linked&&tx.plan.key==5&&
@@ -115,7 +118,7 @@ __attribute__((naked)) static void onResults87(void){
 #undef RESTORE87
 static void install87(void){
  static int installed;
- if(installed||!allowLAN||GetModuleHandleW(NULL)!=GetModuleHandleW(L"fr2.exe"))return;
+ if(installed||GetModuleHandleW(NULL)!=GetModuleHandleW(L"fr2.exe"))return;
  BYTE *site[]={(BYTE*)0x49d5b3,(BYTE*)0x4b0c8a,(BYTE*)0x4b0c34};
  void (*hook[])(void)={onSort87,onResults87,onGate87};
  const char *expect[]={"\xba\x0b\x00\x00\x00","\xe8\x11\x00\x00\x00","\xe8\xf7\xc9\xff\xff"};
@@ -129,7 +132,7 @@ static void install87(void){
    site[i][0]=0xe8;memcpy(site[i]+1,&rel,4);
    FlushInstructionCache(GetCurrentProcess(),site[i],5);
   }
-  installed=1;logmsg("host standings 25.94");
+  installed=1;logmsg("host standings 25.97");
  }
  while(n){n--;VirtualProtect(site[n],5,old[n],&tmp);}
 }

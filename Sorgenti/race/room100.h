@@ -129,7 +129,7 @@ static void sendRoom100(void){
   }else{
    out.seat=j;
    for(unsigned k=1;k<tx.humans;k++)if(k!=j&&(rx.mask&(1<<k))){
-    out.boost[k]=rx.boost[k];out.ghosts[k]=rx.ghosts[k];memcpy(out.cmd[k],rx.cmd[k],7);memcpy(out.axis[k],rx.axis[k],12);out.mask|=1<<k;
+    out.boost[k]=rx.boost[k];if(tx.plan.turbo!=4)out.ghosts[k]=rx.ghosts[k];memcpy(out.cmd[k],rx.cmd[k],7);memcpy(out.axis[k],rx.axis[k],12);out.mask|=1<<k;
    }
   }
   if(transmit93(&out,&guest[j].addr,guest+j)==SOCKET_ERROR)sendErrors++;

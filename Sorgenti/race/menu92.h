@@ -37,7 +37,7 @@ static void drawChat92(const Board81 *s,unsigned n){
   if(focus)rect89(28,y-10,211,20,0xaa000000);
   int who=!j||j==s->seat;
   label82(37,who?174:231,y,-1,1,focus||!j?YELLOW82:WHITE82,s->name[j]);
-  if(who)label82(177,232,y,1,1,j?ICE82:YELLOW82,j?TXT(you81):"HOST");
+  if(who)label82(177,232,y,1,1,j?ICE82:YELLOW82,j?TXT(you81):TXT(host));
  }
  int y=305;
  for(unsigned i=0;i<p->count&&y>=179;i++){

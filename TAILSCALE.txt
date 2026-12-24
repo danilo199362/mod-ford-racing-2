@@ -1,4 +1,4 @@
-FORD RACING 2    /    RETE LAN E TAILSCALE    /    25.94
+FORD RACING 2    /    RETE LAN E TAILSCALE    /    25.2
 
 Tutti i piloti devono avere la stessa versione della patch e la stessa
 espansione, oppure giocare tutti senza espansione. Su una rete domestica
@@ -48,7 +48,7 @@ Messaggio da inviare in privato a ogni pilota
     Accedi a Tailscale e accetta il link che ti mando separatamente.
     Nel gioco scegli Rete LAN > Client. Il mio PC si chiama [nome].
     Inserisci il suo IPv4 indicato in Tailscale e la porta UDP 27602.
-    Usiamo la patch 25.94 e [versione espansione oppure gioco base].
+    Usiamo la patch 25.2 e [versione espansione oppure gioco base].
 
 Riferimenti
 https://tailscale.com/docs/features/sharing

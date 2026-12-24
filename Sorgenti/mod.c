@@ -40,6 +40,7 @@ static int __cdecl queue251(DWORD rva,const void *data,DWORD size){
  plan[items++]=(Write251){rva,size,used};
  memcpy(values+used,data,size);used+=size;return 1;
 }
+#include "Language97.h"
 static HMODULE localModule(const wchar_t *dir,const wchar_t *file){
  wchar_t full[MAX_PATH];
  if(wcslen(dir)+wcslen(file)+1>=MAX_PATH)return NULL;
@@ -99,6 +100,7 @@ __declspec(dllexport) void __cdecl InitializeASI(void){
   const Host251 api={API251,sizeof(Host251),addon,shared,draw,queue251};
   if(!attach||!event||!attach(&api))goto fail;
  }
+ if(!language97(addon,expanded))goto fail;
  memcpy(addon+0x1000,&event,4);
  // Keep the 20.1 menu layout. Skip selection of the disabled values.
  if(!rev)addon[0x20b8]=0xeb;

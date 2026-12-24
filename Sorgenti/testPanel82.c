@@ -57,8 +57,8 @@ int main(void){
  }
  keys90=NULL;
  puts("OK 25.94 native popup state, 61440 frames, 128 selection cues, held keys, dismissal");
- for(unsigned lang=0;lang<6;lang++)for(int role=0;role<2;role++)for(int n=1;n<=8;n++){
-  addon[0x1ff0]=lang;
+ for(unsigned lang=0;lang<9;lang++)for(int role=0;role<2;role++)for(int n=1;n<=8;n++){
+  addon[0x1ff0]=lang<6?lang:0;addon[0x1ff4]=lang<6?0:lang;
   choice89=0;mode82=1;
   Board81 b={0};b.host=role;b.mode=1;b.cap=8;b.can=1;b.count=b.humans=n;
   b.seat=role?0:n-1;b.chat.visible=1;b.chat.count=9;
@@ -75,10 +75,10 @@ int main(void){
    paint82(&b);require82(rectangles89>=4&&calls82>=n+10);
   }
  }
- puts("OK 25.94 chat, 192 layouts, 6 languages, 120 wide characters");
+ puts("OK 25.94 chat, 288 layouts, 9 languages, 120 wide characters");
  int tested=0;
- for(unsigned lang=0;lang<6;lang++){
-  addon[0x1ff0]=lang;
+ for(unsigned lang=0;lang<9;lang++){
+  addon[0x1ff0]=lang<6?lang:0;addon[0x1ff4]=lang<6?0:lang;
   for(choice89=1;choice89<=2;choice89++){
    mode82=1;Board81 s={0};s.host=1;s.exitChoice=choice89;
    calls82=buttons89=rectangles89=0;popup89(&s);
@@ -96,7 +96,7 @@ int main(void){
    else if(mode82!=2)require82(!lanes82);
   }
  }
- puts("OK 25.94 confirmation layouts, 6 languages, OK and Cancel");
+ puts("OK 25.94 confirmation layouts, 9 languages, OK and Cancel");
  printf("OK 25.83 native menu, %d layouts, selection list, host-only models\n",tested);
  return 0;
 }

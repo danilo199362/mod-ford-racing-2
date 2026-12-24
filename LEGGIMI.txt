@@ -1,6 +1,42 @@
-FORD RACING 2    /    PATCH DLL 25.94 PUBBLICA
+FORD RACING 2    /    PATCH DLL 25.97 PUBBLICA
 
-Aggiornamento diretto alla 25.94
+Lingue dei testi in gioco
+
+Il gioco usa la lingua già selezionata in Ford Racing 2. Sono disponibili
+inglese (britannico e americano), tedesco, francese, italiano, spagnolo,
+portoghese, ceco, polacco e russo. Le due varianti inglesi condividono
+i testi aggiunti. I nomi propri dei modelli e dei circuiti importati restano
+quelli del catalogo. Non cambiano voci, regole di gara e salvataggi.
+
+Per il supporto completo installa, a gioco chiuso, la patch 25.97 della tua
+edizione e l'espansione 3.1.95. Se usi Ford Challenge aggiorna poi alla
+0.8.32. La patch base funziona anche da sola. Per ceco, polacco e russo
+servono i file originali del gioco in LANGUAGE e la coppia fontdata e
+fontbase in FONTS con estensione cz, po o ru. Se manca un file di questi
+tre pacchetti viene usato l'inglese. Nessuna modifica al registro.
+
+Correzione dell'avvio con Drift
+
+Lo stato della gara e le posizioni del menu ora usano la memoria
+riservata ai dati. Corretto il crash all'avvio della 3.1.6 e lo stesso
+problema nella selezione LAN. Aggiorna entrambi i pacchetti prima di giocare.
+
+Drift in LAN e a schermo suddiviso
+
+A gioco chiuso installa prima la patch 25.97 della tua edizione e poi
+l'espansione 3.1.95 nella stessa cartella. In LAN aggiorna tutti i PC.
+L'host sceglie Drift dopo Staffetta, imposta giri e difficoltà. I bot
+partecipano al punteggio. Il cronometro riparte a ogni giro. Se sfori,
+perdi i punti del giro in corso e puoi proseguire. Vince chi totalizza
+più punti. A parità prevale il tempo totale più basso, poi il numero
+di giocatore più basso. I bot ancora in gara 30 secondi dopo l'ultimo
+giocatore umano vengono classificati come ritirati.
+
+In Collezione Ford scegli uno o due giri. Con due giri il punteggio
+richiesto raddoppia e ogni giro va completato entro il proprio limite.
+I record in singolo restano condivisi tra le due distanze.
+
+Aggiornamento diretto alla 25.97
 
 Chiudi il gioco, apri il nuovo installer della stessa edizione e scegli
 la cartella di fr2.exe. Premi Install / Update per aggiornare la patch, anche
@@ -11,7 +47,7 @@ Chat nella lobby LAN della 25.94
 
 Il testo inviato appare sotto il nome anche con il solo host in stanza.
 
-Installa la 25.94 su tutti i PC. La lobby ritrasmette i messaggi in attesa
+Installa la 25.97 su tutti i PC. La lobby ritrasmette i messaggi in attesa
 di conferma anche con gli aggiornamenti dell'elenco piloti. Le copie con
 lo stesso identificativo vengono mostrate una sola volta. Dopo l'invio,
 un secondo evento dello stesso Invio viene ignorato per 350 ms.
@@ -20,13 +56,13 @@ Premi T per scrivere fino a 120 caratteri, Invio per inviare ed Esc per
 annullare. Pag Su e Pag Giu scorrono gli ultimi 32 messaggi. Il nome
 dell'host appare in giallo. I messaggi sono visibili nella lobby a tutti
 i piloti presenti e restano in memoria tra le gare fino alla disconnessione.
-Aggiorna tutti i PC alla 25.94 per usare la chat.
+Aggiorna tutti i PC alla 25.97 per usare la chat.
 
 Stock Car in LAN
 
 La classe scelta dall'host è l'unica disponibile per gli altri piloti.
 Le altre tre rimangono visibili ma oscurate. Ogni pilota può scegliere
-il proprio colore. Aggiorna tutti i PC alla 25.94 prima della gara.
+il proprio colore. Aggiorna tutti i PC alla 25.97 prima della gara.
 
 Lobby LAN
 
@@ -50,11 +86,11 @@ Per disattivare solo questi effetti imposta StockLights=0 nella sezione
 
 Classifica LAN dalla 25.87
 
-Aggiorna tutti i PC alla patch 25.94 prima della partita. L'host invia
+Aggiorna tutti i PC alla patch 25.97 prima della partita. L'host invia
 la classifica durante la gara e conferma gli arrivi al traguardo.
 In Staffetta il cambio di auto mantiene il posto del pilota in rete.
 Il client usa il risultato dell'host anche nel ritorno alla stanza.
-L'espansione 3.0.8 può restare installata.
+L'espansione 3.1.95 può restare installata.
 
 Stanza LAN
 
@@ -65,8 +101,8 @@ Quando l'host conferma l'auto, una tabella con lo
 stile della lobby indica chi ha già scelto. L'host vede anche il modello.
 La tabella è di sola lettura. Il giallo è quello del titolo originale.
 
-Usa la 25.94 su tutti i PC. Potete giocare tutti senza espansione
-oppure tutti con la stessa espansione. Usa l'installer della 3.0.8
+Usa la 25.97 su tutti i PC. Potete giocare tutti senza espansione
+oppure tutti con la stessa espansione. Usa l'installer della 3.1.95
 per installare o rimuovere questa versione dell'espansione.
 
 Riserva da 2 a 8 posti umani, incluso l'host. Ogni bot occupa uno
@@ -95,7 +131,7 @@ Se i modelli sono pochi, le ripetizioni rimangono possibili.
 In LAN l'host sorteggia la griglia quando conferma una nuova gara e la
 comunica ai client.
 Restano invariate le scelte dei piloti, le livree Stock Car, i veicoli
-Uguali e i cambi della Staffetta. L'espansione 3.0.8 può restare installata.
+Uguali e i cambi della Staffetta. L'espansione 3.1.95 può restare installata.
 
 Novità della 25.7
 
@@ -142,7 +178,7 @@ elimini l'ultimo avversario. Le sfide predefinite restano invariate.
 Il gioco presenta un avversario alla volta. Il totale considera tutte
 le catture. Il registro interno conserva i primi sei dettagli individuali.
 
-Puoi mantenere l'espansione 3.0.8 installata. Per tornare
+Puoi mantenere l'espansione 3.1.95 installata. Per tornare
 alle regole originali di Inseguimento aggiungi DraftOptions=0 nella
 sezione [Patch] di FR2Mod/Config.ini. Il valore predefinito è 1.
 
@@ -168,18 +204,18 @@ TAILSCALE.txt. Il servizio è facoltativo e va configurato separatamente.
 FUNZIONI DELLA PATCH
 
 La patch gestisce l'avvio, il multiplayer, la visualizzazione delle auto
-e l'attenuazione degli scatti LAN sia da sola sia con l'espansione 3.0.8.
+e l'attenuazione degli scatti LAN sia da sola sia con l'espansione 3.1.95.
 Per i piloti umani remoti la patch attenua le correzioni di posizione
 senza modificare la fisica. In FR2Mod/Config.ini, sezione [Patch],
 LanSmoothing=0 disattiva il filtro. Con 1 o con la voce assente è attivo.
 
-AGGIORNAMENTO ALLA 25.94
+AGGIORNAMENTO ALLA 25.97
 
 Per aggiornare solo la patch segui le indicazioni iniziali.
 Se vuoi anche sostituire una vecchia espansione, salva Expansion.ini
 e segui le istruzioni dell'espansione per la rimozione e l'installazione.
 Il modulo base e Startup.log possono riportare ancora 25.2. Controlla
-la presenza di FR2Mod/FR2Race21.dll e verifica con l'installer 25.94.
+la presenza di FR2Mod/FR2Race21.dll e verifica con l'installer 25.97.
 
 Per disinstallare rimuovi prima l'espansione, poi la patch.
 SPECCHIETTO LAN 22.8
@@ -233,7 +269,7 @@ Se cambia il gruppo si torna alla selezione per formare la nuova griglia.
 Nessun posto è riservato per nome. La gara già avviata può concludersi
 anche dopo una disconnessione. Per ripartire serve almeno un altro pilota o un bot.
 
-Usare la 25.94 su tutti i PC, tutti con la stessa espansione adattata oppure
+Usare la 25.97 su tutti i PC, tutti con la stessa espansione adattata oppure
 tutti senza espansione. Le due configurazioni hanno protocolli distinti.
 I test con piu' processi locali non coprono una partita tra PC distanti.
 
@@ -241,7 +277,7 @@ INSTALLAZIONE SU COPIA PULITA
 1. Chiudi FR2. Usa una cartella scrivibile del gioco 2004 originale, completa
    di SAVEDATA\AUTOSAVE. Se mancano queste cartelle, creale prima di giocare.
    Rimuovi prima eventuali espansioni e altre patch con i rispettivi installer.
-2. Avvia Installa-FR2-DLL-25.94-Pubblica.exe, seleziona la cartella e premi "Install".
+2. Avvia Installa-FR2-DLL-25.97-Pubblica.exe, seleziona la cartella e premi "Install".
    L'installer non firmato include gia' tutto. Non copiare anche la cartella DLL.
 3. Avvia fr2.exe come al solito. Modifica FR2Mod\Config.ini a gioco chiuso.
    Enabled=0 disattiva la mod mantenendo il loader. I due log sono facoltativi

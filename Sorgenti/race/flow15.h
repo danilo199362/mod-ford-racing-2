@@ -44,7 +44,8 @@ static DWORD palette(DWORD model,DWORD wanted,DWORD random){
 }
 static void publish97(Plan *p){
  U(raceBase+0x9008)=p->course97&&p->course97<=26?raceBase+0x8900+64*(p->course97-1):0;
- U(raceBase+0x9034)=p->turbo;
+ U(raceBase+0x9034)=p->turbo==4?1:p->turbo;
+   if(driftCap95)U(raceBase+0x9e04)=p->turbo==4?2:0;
 }
 static DWORD selected97(DWORD model){
  if(model>=100&&model<124&&catalog97)return catalog97->paint[model-100];
@@ -91,7 +92,7 @@ static int roster(Plan *p){
 }
 static int complete(Plan *p){
  if(!lookup(TRACK,p->track,0)||!p->cars[0]||p->course97>26||!p->seed97||
-    (p->turbo&&p->key!=5)||(p->turbo!=0&&p->turbo!=1&&p->turbo!=3))return 0;
+    (p->turbo&&p->key!=5)||(p->turbo!=0&&p->turbo!=1&&p->turbo!=3&&(!driftCap95||p->turbo!=4)))return 0;
  for(DWORD i=0;i<tx.humans+tx.bots;i++)if(!lookup(CAR,p->cars[i],0))return 0;
  DWORD g=group(p->cars[0]);if(!g||g>6)return 0;
  for(int i=1;i<tx.humans+tx.bots;i++)if(group(p->cars[i])!=g||(g==5&&p->cars[i]!=p->cars[0]))return 0;

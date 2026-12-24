@@ -1,16 +1,54 @@
-# FR2 - Patch DLL 25.94 pubblica
+# FR2 - Patch DLL 25.97 pubblica
 
-**[Download the latest release](https://github.com/danilo199362/mod-ford-racing-2/releases/latest)** · [All releases](https://github.com/danilo199362/mod-ford-racing-2/releases)
+**[Download v25.97](https://github.com/danilo199362/mod-ford-racing-2/releases/tag/v25.97)** · [Release notes](RELEASE_NOTES.md) · [Source code](Sorgenti) · [Guida italiana](LEGGIMI.txt) · [English guide](INSTALL_EN.txt) · [License](LICENSE.txt)
 
-Choose the installer under **Assets** to play. To rebuild this version, extract **Source code (zip)** and run `.\Compila.ps1 -Verifica` in PowerShell.
+Install the packages in this order, with Ford Racing 2 (PC 2004) closed.
 
-[Release notes and upgrade instructions](RELEASE_NOTES.md)
+[Public Patch 25.97](https://github.com/danilo199362/mod-ford-racing-2/releases/tag/v25.97) → [Expansion 3.1.95](https://github.com/danilo199362/espansione-ford-racing-2/releases/tag/v3.1.95) → [Ford Challenge 0.8.32](https://github.com/danilo199362/ford-challenge-ford-racing-2/releases/tag/v0.8.32)
+
+The public patch works on its own. Ford Challenge requires both the patch and the expansion. Choose the installer under **Assets** to play. The full ZIP includes the sources. Run `.\Compila.ps1 -Verifica` from the extracted folder in PowerShell. See the included build instructions for the required tools.
+
+## Lingue dei testi in gioco
+
+Il gioco usa la lingua già selezionata in Ford Racing 2. Sono disponibili
+inglese (britannico e americano), tedesco, francese, italiano, spagnolo,
+portoghese, ceco, polacco e russo. Le due varianti inglesi condividono
+i testi aggiunti. I nomi propri dei modelli e dei circuiti importati restano
+quelli del catalogo. Non cambiano voci, regole di gara e salvataggi.
+
+Per il supporto completo installa, a gioco chiuso, la patch 25.97 della tua
+edizione e l'espansione 3.1.95. Se usi Ford Challenge aggiorna poi alla
+0.8.32. La patch base funziona anche da sola. Per ceco, polacco e russo
+servono i file originali del gioco in LANGUAGE e la coppia fontdata e
+fontbase in FONTS con estensione cz, po o ru. Se manca un file di questi
+tre pacchetti viene usato l'inglese. Nessuna modifica al registro.
+
+Correzione dell'avvio con Drift
+
+Lo stato della gara e le posizioni del menu ora usano la memoria
+riservata ai dati. Corretto il crash all'avvio della 3.1.6 e lo stesso
+problema nella selezione LAN. Aggiorna entrambi i pacchetti prima di giocare.
+
+Drift in LAN e a schermo suddiviso
+
+A gioco chiuso installa prima la patch 25.97 della tua edizione e poi
+l'espansione 3.1.95 nella stessa cartella. In LAN aggiorna tutti i PC.
+L'host sceglie Drift dopo Staffetta, imposta giri e difficoltà. I bot
+partecipano al punteggio. Il cronometro riparte a ogni giro. Se sfori,
+perdi i punti del giro in corso e puoi proseguire. Vince chi totalizza
+più punti. A parità prevale il tempo totale più basso, poi il numero
+di giocatore più basso. I bot ancora in gara 30 secondi dopo l'ultimo
+giocatore umano vengono classificati come ritirati.
+
+In Collezione Ford scegli uno o due giri. Con due giri il punteggio
+richiesto raddoppia e ogni giro va completato entro il proprio limite.
+I record in singolo restano condivisi tra le due distanze.
 
 [English installation guide for both packages](INSTALL_EN.txt) · [Play online with Tailscale (English)](TAILSCALE_EN.md) · [License](LICENSE.txt)
 
 Edizione pubblica senza le clip personalizzate. Per installarla serve Ford Racing 2 PC 2004.
 
-Aggiornamento diretto alla 25.94
+Aggiornamento diretto alla 25.97
 
 Chiudi il gioco, apri il nuovo installer della stessa edizione e scegli
 la cartella di fr2.exe. Premi Install / Update per aggiornare la patch, anche
@@ -21,7 +59,7 @@ Chat nella lobby LAN della 25.94
 
 Il testo inviato appare sotto il nome anche con il solo host in stanza.
 
-Installa la 25.94 su tutti i PC. La lobby ritrasmette i messaggi in attesa
+Installa la 25.97 su tutti i PC. La lobby ritrasmette i messaggi in attesa
 di conferma anche con gli aggiornamenti dell'elenco piloti. Le copie con
 lo stesso identificativo vengono mostrate una sola volta. Dopo l'invio,
 un secondo evento dello stesso Invio viene ignorato per 350 ms.
@@ -30,13 +68,13 @@ Premi T per scrivere fino a 120 caratteri, Invio per inviare ed Esc per
 annullare. Pag Su e Pag Giu scorrono gli ultimi 32 messaggi. Il nome
 dell'host appare in giallo. I messaggi sono visibili nella lobby a tutti
 i piloti presenti e restano in memoria tra le gare fino alla disconnessione.
-Aggiorna tutti i PC alla 25.94 per usare la chat.
+Aggiorna tutti i PC alla 25.97 per usare la chat.
 
 Stock Car in LAN
 
 La classe scelta dall'host è l'unica disponibile per gli altri piloti.
 Le altre tre rimangono visibili ma oscurate. Ogni pilota può scegliere
-il proprio colore. Aggiorna tutti i PC alla 25.94 prima della gara.
+il proprio colore. Aggiorna tutti i PC alla 25.97 prima della gara.
 
 Lobby LAN
 
@@ -60,11 +98,11 @@ Per disattivare solo questi effetti imposta StockLights=0 nella sezione
 
 Classifica LAN dalla 25.87
 
-Aggiorna tutti i PC alla patch 25.94 prima della partita. L'host invia
+Aggiorna tutti i PC alla patch 25.97 prima della partita. L'host invia
 la classifica durante la gara e conferma gli arrivi al traguardo.
 In Staffetta il cambio di auto mantiene il posto del pilota in rete.
 Il client usa il risultato dell'host anche nel ritorno alla stanza.
-L'espansione 3.0.8 può restare installata.
+L'espansione 3.1.95 può restare installata.
 
 Stanza LAN
 
@@ -75,8 +113,8 @@ Quando l'host conferma l'auto, una tabella con lo
 stile della lobby indica chi ha già scelto. L'host vede anche il modello.
 La tabella è di sola lettura. Il giallo è quello del titolo originale.
 
-Usa la 25.94 su tutti i PC. Potete giocare tutti senza espansione
-oppure tutti con la stessa espansione. Usa l'installer della 3.0.8
+Usa la 25.97 su tutti i PC. Potete giocare tutti senza espansione
+oppure tutti con la stessa espansione. Usa l'installer della 3.1.95
 per installare o rimuovere questa versione dell'espansione.
 
 Riserva da 2 a 8 posti umani, incluso l'host. Ogni bot occupa uno
@@ -105,7 +143,7 @@ Se i modelli sono pochi, le ripetizioni rimangono possibili.
 In LAN l'host sorteggia la griglia quando conferma una nuova gara e la
 comunica ai client.
 Restano invariate le scelte dei piloti, le livree Stock Car, i veicoli
-Uguali e i cambi della Staffetta. L'espansione 3.0.8 può restare installata.
+Uguali e i cambi della Staffetta. L'espansione 3.1.95 può restare installata.
 
 Novità della 25.7
 
@@ -152,7 +190,7 @@ elimini l'ultimo avversario. Le sfide predefinite restano invariate.
 Il gioco presenta un avversario alla volta. Il totale considera tutte
 le catture. Il registro interno conserva i primi sei dettagli individuali.
 
-Puoi mantenere l'espansione 3.0.8 installata. Per tornare
+Puoi mantenere l'espansione 3.1.95 installata. Per tornare
 alle regole originali di Inseguimento aggiungi DraftOptions=0 nella
 sezione [Patch] di FR2Mod/Config.ini. Il valore predefinito è 1.
 
@@ -166,7 +204,7 @@ ripristinare i soli ovali aggiungi StockRoads=0 in [Patch] nel file
 FR2Mod/Config.ini a gioco chiuso. La voce assente equivale a 1.
 In LAN usa le stesse versioni e impostazioni su tutti i PC.
 
-L'installer pronto all'uso è `Installa-FR2-DLL-25.94-Pubblica.exe`. Per installazione, rimozione e aggiornamento leggi [LEGGIMI.txt](LEGGIMI.txt). Per la compilazione non servono i giochi. La procedura non installa nulla nelle loro cartelle e lascia intatto `fr2.exe`.
+L'installer pronto all'uso è `Installa-FR2-DLL-25.97-Pubblica.exe`. Per installazione, rimozione e aggiornamento leggi [LEGGIMI.txt](LEGGIMI.txt). Per la compilazione non servono i giochi. La procedura non installa nulla nelle loro cartelle e lascia intatto `fr2.exe`.
 
 ## Ricompilare e confrontare
 
@@ -187,7 +225,7 @@ La procedura compila in una cartella temporanea usando `Sorgenti` e `Prepara-man
 Per confrontare gli installer anche manualmente
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\Installa-FR2-DLL-25.94-Pubblica.exe', '.\dist\Installa-FR2-DLL-25.94-Pubblica.exe'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Installa-FR2-DLL-25.97-Pubblica.exe', '.\dist\Installa-FR2-DLL-25.97-Pubblica.exe'
 ```
 
 SHA-256 dell'installer di riferimento
