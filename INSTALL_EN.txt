@@ -1,6 +1,67 @@
 FORD RACING 2 FOR PC
-Community Patch DLL 25.97 (public) and Expansion DLL 3.1.95
+Community Patch DLL 26.02 (public) and Expansion DLL 3.1.98
 Installation and user guide
+
+Bot Balance
+
+In Options > Game, select Bot Balance above Driving Model. Use Left
+or Right to choose Original, Dynamic or Adaptive. Changes are saved right away
+for all drivers on this installation. The host chooses the setting in LAN.
+
+Original switches off dynamic pace and gap adjustments. Other fixes,
+including AI braking on reverse tracks, remain active. Dynamic uses the
+26.0 balancing on Medium and Hard. Existing settings are preserved.
+The default is Dynamic.
+
+Adaptive adjusts AI pace on Medium and Hard on all tracks in Standard Race,
+Elimination, Duel, Drafting, Relay and Turbo. In Turbo only normal power is
+adjusted. Easy and Super Hard stay unchanged.
+
+Every 0.4 seconds of driving, the game measures how fast you close the gap
+to each opponent. If you gain enough ground, the AI gradually returns to
+its original pace. If the gap stalls or grows, assistance can reach the
+full Dynamic setting. Duel and Elimination account for distance to the line,
+Drafting for remaining time. Off-road sections and jumps also factor in.
+
+Behind you, the close-contact safeguard stays active within 5 metres and
+fades out by 30 metres. Adaptive never adds power beyond the original
+output. It starts fresh each race and stores no skill rating.
+
+Dynamic off-road recovery and close passes
+
+On dirt at Medium and Hard, the patch checks your gap to the AI ahead
+every half second. If you keep pushing but gain too little ground, the
+leader progressively eases off on the ground. This starts even at short
+distances and increases with the lead, especially in Elimination. Recent
+pace carries over short jumps. The previous tuning takes over behind you.
+Turbo remains unchanged.
+
+The long-range correction from 150 to 350 metres still applies, starting
+at 100 metres in off-road Elimination. Airborne bots are left alone.
+In field races the game tracks gaps across the half-lap boundary.
+
+At full throttle, the target closing speed drops from 5.5 km/h at 50 m
+to 2.5 km/h at 20 m and 1 km/h at 5 m. The margin is tighter directly
+behind your car. Momentum can cause temporary differences. Braking
+still allows a pass and Turbo boost remains independent.
+
+Bot pace in 26.02
+
+Medium and Hard adjust AI pace in standard races, Elimination, Duel,
+Drafting and Relay. Turbo keeps its own boost. Starting distances and
+opponent counts stay unchanged. Trailing cars ease back to full rated
+power at a gap of 5 metres measured between car reference points along
+the course. Cars closing in the same lane ease off. The farther ahead
+a bot gets, the more room it gives you to catch up. The speed estimate
+uses full-throttle pace, acceleration and previous sections in the same
+car. Short speed differences remain possible. The host controls LAN
+bots. With multiple players each bot uses the closest driver on track.
+
+The setting uses BalancedBots in [Patch] in FR2Mod/Config.ini
+(0 Original, 1 Dynamic, 2 Adaptive). If the folder is protected, the game saves
+a per-installation preference in %LOCALAPPDATA%\FR2Mod\Bots-*.ini.
+If neither file can be written, the help bar says the choice applies
+only for the current session.
 
 In-game languages
 
@@ -9,8 +70,8 @@ supports English (UK and US share translations), German, French, Italian,
 Spanish, Portuguese, Czech, Polish and Russian. Model and imported track
 names retain their catalogue names. Voices, gameplay and saves are unchanged.
 
-With the game closed, update your edition of Patch 25.97 first, followed by
-Expansion 3.1.95 and, if used, Ford Challenge 0.8.32. The base patch also
+With the game closed, update your edition of Patch 26.02 first, followed by
+Expansion 3.1.98 and, if used, Ford Challenge 0.8.40. The base patch also
 works on its own. Czech, Polish and Russian require their original language
 file and matching fontdata and fontbase files (.cz, .po or .ru) in FONTS.
 English is used if one of those pack files is missing. No registry writes.
@@ -23,8 +84,8 @@ Update both packages before starting the game.
 
 Drift in LAN and split screen
 
-Close the game. Install Patch 25.97 for your edition, then Expansion
-3.1.95 in the same folder on every PC. Choose Drift after Relay.
+Close the game. Install Patch 26.02 for your edition, then Expansion
+3.1.98 in the same folder on every PC. Choose Drift after Relay.
 The host selects laps and difficulty. Bots compete for points too.
 The timer resets each lap. A late lap scores zero and play continues.
 Highest total wins. Ties use lower total time, then lower player number.
@@ -41,7 +102,7 @@ LAN LOBBY CHAT IN 25.94
 
 Sent messages appear below the sender, including in a host-only lobby.
 
-Use 25.97 on every PC. Unacknowledged messages are also carried by
+Use 26.02 on every PC. Unacknowledged messages are also carried by
 lobby updates. Repeated copies share one message ID and are displayed
 once. A short guard keeps Enter from advancing the menu after sending.
 
@@ -49,13 +110,13 @@ Press T to type up to 120 characters, Enter to send or Esc to cancel.
 Page Up and Page Down scroll through the last 32 messages. The host
 name is yellow. Messages are shared with everyone in the lobby and
 kept in memory between races until disconnect. Update every PC to
-25.97 to use chat. Chat is unavailable during setup and racing.
+26.02 to use chat. Chat is unavailable during setup and racing.
 
 LAN STOCK CARS
 
 The host picks the class for everyone. The other three cars stay
 visible but dimmed. Each player can select their own paint colour.
-Update every PC to patch 25.97 before joining a race.
+Update every PC to patch 26.02 before joining a race.
 
 LAN LOBBY
 
@@ -76,7 +137,7 @@ The effects follow the active car in Relay. Set StockLights=0 under
 [Patch] in FR2Mod\Config.ini to disable them independently of StockRoads.
 The default is 1.
 
-UPDATING TO PATCH 25.97
+UPDATING TO PATCH 26.02
 
 Close the game. Run the new installer for the same edition, select
 the folder containing fr2.exe and click Install / Update. You can update
@@ -88,7 +149,7 @@ LAN STANDINGS SINCE 25.87
 Update every PC before joining a room. The host now sends the running
 order and confirms finishes. Relay uses driver slots across car changes.
 The client keeps the result for that round even if the host has already
-returned to the lobby. Expansion 3.1.95 can stay installed.
+returned to the lobby. Expansion 3.1.98 can stay installed.
 
 LAN ROOM
 
@@ -98,8 +159,8 @@ The game still checks that both PCs use compatible game content.
 After the host confirms a car, a read-only list uses the lobby layout
 and original light yellow. The host sees confirmed car models too.
 
-Run 25.97 on every PC. Use the same expansion on all PCs or none.
-Use its matching 3.1.95 installer to install or remove the expansion.
+Run 26.02 on every PC. Use the same expansion on all PCs or none.
+Use its matching 3.1.98 installer to install or remove the expansion.
 
 Reserve 2 to 8 human seats including the host. A host alone needs
 at least one bot. Two humans can race without bots. Elimination
@@ -122,7 +183,7 @@ The game remembers recent grids during the session. Small classes still
 need repeats. In LAN the host selects a fresh grid for each new race
 and shares it with the clients.
 Same, Stock Car liveries and Relay handovers are unchanged.
-You can keep Expansion 3.1.95 installed when updating the patch.
+You can keep Expansion 3.1.98 installed when updating the patch.
 
 PATCH 25.7   DUEL
 
@@ -164,9 +225,9 @@ All captures count towards the final total.
 The internal detail list stores the first six captures.
 
 Close FR2 and click Install to update the same edition.
-Expansion 3.1.95 can stay installed. Older version numbers in the core
+Expansion 3.1.98 can stay installed. Older version numbers in the core
 log and expansion installer refer to the unchanged core. Check for
-plugins/FR2Draft254.asi and verify with the 25.97 installer. Set
+plugins/FR2Draft254.asi and verify with the 26.02 installer. Set
 DraftOptions=0 under [Patch] in FR2Mod/Config.ini to disable this
 feature. The default is 1.
 
@@ -213,8 +274,8 @@ marker strokes are twice as thick. The 140 km/h cap and handover
 timer are unchanged.
 
 Close FR2 and save your settings. Remove the previous expansion with
-its own installer. Keep the base patch, install 3.1.95 and restore your
-settings. Use 3.1.95 on every LAN computer.
+its own installer. Keep the base patch, install 3.1.98 and restore your
+settings. Use 3.1.98 on every LAN computer.
 
 Previous version 2.9.93
 
@@ -347,7 +408,7 @@ separate sequence and favours different models on each lap. A driver
 uses the available deck before repeating a model. A two-car class still
 alternates. Single-paint models remain eligible in both settings.
 Each exchange distributes the available colours in shuffled order.
-Your ghost keeps its colour at handover. Use 3.1.95 on every LAN PC.
+Your ghost keeps its colour at handover. Use 3.1.98 on every LAN PC.
 
 Earlier versions
 
@@ -367,7 +428,7 @@ Same and Mixed. The replacement keeps its ghost's colour. In all modes
 the grid assigns random colours to AI cars and keeps human selections.
 Paints can repeat when drivers outnumber available colours. Large mixed
 grids can limit how many imported paint variants fit in the game cache.
-Single-colour models retain their only paint. Use 3.1.95 on all LAN
+Single-colour models retain their only paint. Use 3.1.98 on all LAN
 computers so everyone sees the same colours.
 
 In Relay, select Same to give all drivers the same model for each
@@ -396,7 +457,7 @@ FROM 2.8.9
 The 18 Turbo streaks are twice as long and move twice as fast as in
 2.8.8. The effect keeps its thickness and leaves the road centre clear
 in single player, LAN and split screen. Boost strength, duration and
-vehicle tuning are unchanged. Use 3.1.95 on all LAN computers.
+vehicle tuning are unchanged. Use 3.1.98 on all LAN computers.
 
 FROM 2.8.8
 
@@ -404,14 +465,14 @@ The dry pavement on five imported road courses no longer produces
 water spray in either direction. Streams still produce spray. Trees at
 two locations on Japan C now have wider visibility bounds and their
 leaf surfaces are visible from both sides. Vehicle tuning and grip
-are unchanged. Use 3.1.95 on all LAN computers.
+are unchanged. Use 3.1.98 on all LAN computers.
 
 FROM 2.8.7
 
 Version 2.8.7 tunes 22 imported Classic, Modern, Performance and Offroad
 cars individually using FR3 model data and FR2 class limits. The original
 cars, Model A and Model T are unchanged. Keep your Expansion.ini settings,
-remove the previous expansion with its own installer, then install 3.1.95 on
+remove the previous expansion with its own installer, then install 3.1.98 on
 every LAN PC. Sorgenti/comparison287.csv lists estimates from a flat-road
 simulation. Reference speeds and theoretical redlines are separate values.
 
@@ -498,8 +559,8 @@ CITY HIGHWAY FIX FROM 2.5
 
 On City Highway in both directions, the 240 streetlight flares now use
 the same draw distance as the poles (495 metres, previously 200 for flares).
-Keep Patch 25.2 through 25.97. Back up Expansion.ini, remove the previous
-expansion with its own installer, install 3.1.95 and restore your settings.
+Keep Patch 25.2 through 26.02. Back up Expansion.ini, remove the previous
+expansion with its own installer, install 3.1.98 and restore your settings.
 
 RS200 FIX FROM 2.4
 
@@ -513,8 +574,8 @@ Steering now recenters at the FR2 class rate on all 24 imported cars.
 Steering builds up more gradually on 23 cars. The 1948 F1 keeps its
 lower rate. Maximum steering angle decreases at speed according to
 wheelbase. Engines, gear ratios, tires, brakes and suspension are unchanged.
-If Patch 25.2 through 25.97 is installed, keep it. Back up Expansion.ini, remove the
-previous expansion using its installer, then install 3.1.95 and restore
+If Patch 25.2 through 26.02 is installed, keep it. Back up Expansion.ini, remove the
+previous expansion using its installer, then install 3.1.98 and restore
 your preferences. Use the same version on every computer on the LAN.
 
 FEATURES RETAINED FROM 2.2
@@ -534,7 +595,7 @@ between the two reserves loaded for that race.
 UPGRADING FROM EXPANSION 2.1 THROUGH 2.2
 
 Close FR2. Save Expansion.ini outside the game folder. Remove the previous
-expansion with its own installer. Upgrade the same patch edition to 25.97. Install 2.9.94
+expansion with its own installer. Upgrade the same patch edition to 26.02. Install 2.9.94
 as in Step 2 and restore your settings. Use the same version on all LAN PCs.
 
 The 24 imported cars keep their 2.1.1 geometry, engines, gearing, total mass
@@ -556,7 +617,7 @@ UPGRADING FROM PATCH 25 AND EXPANSION 2.0
 
 STEP 1   INSTALL THE PUBLIC PATCH
 
-1. Run Installa-FR2-DLL-25.97-Pubblica.exe (or another compatible installer).
+1. Run Installa-FR2-DLL-26.02-Pubblica.exe (or another compatible installer).
 2. Click "Browse..." and select fr2.exe in your Ford Racing 2 folder.
    Click "Install". Wait for the operation to finish.
 3. Start fr2.exe normally. Check your profile and run a standard race.

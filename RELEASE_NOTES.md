@@ -1,31 +1,20 @@
-# Ford Racing 2 - Public DLL Patch v25.97
+# Ford Racing 2 - Public DLL Patch v26.02
 
-## Changes since 25.94
+## Changes since 25.97
 
-- Adds multiplayer support for Drift with the expansion, including split screen, LAN, computer opponents and scoring by lap.
-- Localizes the multiplayer menus, lobby, race setup and Drift feedback. The public edition excludes the private voice clips.
-- Updates the connection between the patch and the expansion for the Drift results screen.
+- Choose **Original**, **Dynamic** or **Adaptive** under **Options → Game → Bot Balance**. The setting is shared by the drivers on this installation. The LAN host chooses for the session.
+- **Dynamic** is the default for new installations. It adjusts AI pace on Medium and Hard, with extra help on off-road tracks and near overtakes.
+- **Adaptive** checks how fast you are closing the gap. It gradually restores the original AI pace as you catch up. In Duel and Elimination it also considers the distance to the finish, and in Drafting it considers the remaining time.
+- Both settings apply to Standard Race, Elimination, Duel, Drafting, Relay and Turbo. Easy and Super Hard keep their previous behavior. Choose **Original** to disable pace adjustments while keeping the other fixes.
 
 ## Installation
 
-Close Ford Racing 2 (PC 2004). Run the public patch installer in the folder containing `fr2.exe`. Select **Install / Update**. The base patch can also be used on its own. If you use the expansion, update it next. Use matching versions on all LAN computers.
+Close Ford Racing 2 (PC 2004). Run the public patch installer, choose the folder containing `fr2.exe` and select **Install / Update**. The patch also works on its own. Use matching versions on all LAN computers.
 
-**Installation order**  
-[Public Patch 25.97](https://github.com/danilo199362/mod-ford-racing-2/releases/tag/v25.97) → [Expansion 3.1.95](https://github.com/danilo199362/espansione-ford-racing-2/releases/tag/v3.1.95) → [Ford Challenge 0.8.32](https://github.com/danilo199362/ford-challenge-ford-racing-2/releases/tag/v0.8.32). Ford Challenge is optional.
-
-## Languages
-
-The new in-game text follows the language selected in Ford Racing 2. English (UK and US), German, French, Italian, Spanish, Portuguese, Czech, Polish and Russian are supported. Czech, Polish and Russian require the corresponding original language and font files. Voice recordings are unchanged.
+[Public Patch 26.02](https://github.com/danilo199362/mod-ford-racing-2/releases/tag/v26.02) → [Expansion 3.1.98](https://github.com/danilo199362/espansione-ford-racing-2/releases/tag/v3.1.98) → [Ford Challenge 0.8.40](https://github.com/danilo199362/ford-challenge-ford-racing-2/releases/tag/v0.8.40)
 
 ## Downloads and source
 
-- `Installa-FR2-DLL-25.97-Pubblica.exe` is the standalone installer.
-- `FR2-Patch-DLL-25.97-Public.zip` includes the installer, guides, build scripts and source files.
-- [Browse this version's source](https://github.com/danilo199362/mod-ford-racing-2/tree/v25.97/Sorgenti) or download GitHub's **Source code (zip)**. Run `.\Compila.ps1 -Verifica` from the extracted folder in PowerShell. See the included build instructions for the required tools.
-
-## SHA-256
-
-```text
-dfcf9240b5bf46ea76437e96a72d40935241ff3810d51117b9fc3962de0b10c8  Installa-FR2-DLL-25.97-Pubblica.exe
-da83d862a4d2d8603bb60b1c106810b36dcb43ae14b4b051a356856447f8a092  FR2-Patch-DLL-25.97-Public.zip
-```
+- `Installa-FR2-DLL-26.02-Pubblica.exe` is the installer.
+- `FR2-Patch-DLL-26.02-Public.zip` includes the installer, guides, build scripts and full source.
+- [Browse the source for v26.02](https://github.com/danilo199362/mod-ford-racing-2/tree/v26.02/Sorgenti). Run `.\Compila.ps1 -Verifica` in PowerShell with Python 3.12 x64. See [build instructions](README.md) for prerequisites. The build compares its output with `Riferimento.sha256`.

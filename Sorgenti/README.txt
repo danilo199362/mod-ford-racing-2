@@ -1,4 +1,81 @@
-Ford Racing 2 - DLL 25.8 pubblica
+Ford Racing 2 - DLL 26.02 pubblica
+
+Bilanciamento bot
+
+In Opzioni > Gioco, sopra Tenuta di strada, seleziona Bilanciamento bot.
+Usa le frecce per scegliere Originale, Dinamico o Adattivo.
+La modifica si salva subito e vale per tutti i piloti di questa copia.
+In LAN decide l'host.
+
+Originale disattiva la regolazione dinamica del ritmo e dei distacchi.
+Le altre correzioni, comprese le frenate sui circuiti inversi, restano
+attive. Dinamico mantiene il bilanciamento della 26.0 a Medio e Difficile.
+La patch conserva la scelta precedente e usa Dinamico se manca la voce.
+
+Adattivo regola i bot a Medio e Difficile su tutti i percorsi nelle
+gare standard, a Eliminazione, in Duello, Inseguimento, Staffetta e Turbo.
+In Turbo si regola solo la potenza ordinaria. Facile e Super difficile
+rimangono invariate.
+
+Ogni 0,4 secondi di guida il gioco valuta quanto terreno recuperi su ciascun
+avversario. Se recuperi abbastanza, il bot torna gradualmente al ritmo
+originale. Se il distacco aumenta o resta fermo, l'aiuto può arrivare
+a quello di Dinamico. In Duello ed Eliminazione conta anche la strada
+prima del traguardo. In Inseguimento conta il tempo rimasto. La regolazione
+tiene conto anche del fuoristrada e dei salti.
+
+Dietro di te il bot mantiene la protezione dai contatti entro 5 metri.
+La correzione cala fino ad annullarsi a 30 metri. La patch non aggiunge
+potenza oltre il valore originale. La stima riparte a ogni gara e non
+viene salvata nel profilo.
+
+Dinamico in fuoristrada e nei sorpassi
+
+In fuoristrada a Medio e Difficile, quando insegui un bot, la patch
+confronta il distacco ogni mezzo secondo. Se stai spingendo e recuperi
+troppo poco, il bot riduce la spinta e rallenta gradualmente a terra.
+La correzione inizia anche a pochi metri di distanza, cresce con il
+vantaggio e pesa di più in Eliminazione. Il riferimento tiene conto del
+tuo ritmo recente anche dopo brevi salti. Quando lo superi, torna la
+regolazione precedente per chi ti segue. Il Turbo resta invariato.
+
+Resta attiva la riduzione per i grandi distacchi, da 150 a 350 metri
+(da 100 in Eliminazione fuoristrada). I bot in volo non vengono frenati.
+Nelle gare di gruppo vengono seguiti anche i distacchi oltre mezzo giro.
+
+A pieno gas, se un bot arriva da dietro, la differenza di velocità
+consentita cala progressivamente. A 50 metri il riferimento è di 5,5 km/h
+in più, a 20 metri di 2,5 km/h e a 5 metri di 1 km/h. In scia il margine
+si riduce ulteriormente. Sono obiettivi graduali e l'inerzia può causare
+scostamenti. Se freni, il bot può passare. Il Turbo resta indipendente.
+
+Ritmo dei bot nella 26.02
+
+Il nuovo bilanciamento entra in funzione a Medio e Difficile nelle gare
+standard, a Eliminazione, in Duello e in Inseguimento. Vale anche per
+Staffetta. In Turbo agisce sulla potenza ordinaria e lascia libera la spinta
+del turbo. Le distanze iniziali e il numero di avversari restano invariati.
+
+Dopo il sorpasso il bot può tornare gradualmente al 100% della potenza
+nominale quando è almeno 5 metri dietro. La distanza è misurata lungo
+il tracciato tra i punti di riferimento delle auto. Se il bot si avvicina
+troppo in scia, riduce la spinta. Davanti al giocatore il margine di
+recupero aumenta con il distacco. Il riferimento usa la velocità a pieno
+gas, l'accelerazione e i tratti già percorsi con la stessa auto. Inerzia,
+curve, frenate e cambi di marcia possono produrre differenze temporanee.
+In LAN decide l'host. In presenza di più giocatori il bot si regola
+sul pilota più vicino lungo il tracciato.
+
+La scelta usa BalancedBots nella sezione [Patch] di FR2Mod/Config.ini
+(0 Originale, 1 Dinamico, 2 Adattivo). Se la cartella è protetta, la preferenza
+viene salvata per questa copia in %LOCALAPPDATA%\FR2Mod\Bots-*.ini.
+Se entrambi i percorsi sono protetti, la barra di aiuto indica che
+la scelta vale solo per la sessione corrente.
+Per confrontare le prove usa la stessa pista, auto, difficoltà e verso.
+Con l'espansione 3.1.97 e Telemetry=1, F9 segna un istante nel registro.
+
+race/pace98.h contiene la logica. build.py compila ed esegue testPace98.c.
+
 Patch 25.8
 
 variety258.h e draft254.c gestiscono la scelta dei modelli dei bot.

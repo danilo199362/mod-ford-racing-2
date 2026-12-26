@@ -1,12 +1,101 @@
-# FR2 - Patch DLL 25.97 pubblica
+# Ford Racing 2 - Public DLL Patch v26.02
 
-**[Download v25.97](https://github.com/danilo199362/mod-ford-racing-2/releases/tag/v25.97)** · [Release notes](RELEASE_NOTES.md) · [Source code](Sorgenti) · [Guida italiana](LEGGIMI.txt) · [English guide](INSTALL_EN.txt) · [License](LICENSE.txt)
+[Download v26.02](https://github.com/danilo199362/mod-ford-racing-2/releases/tag/v26.02) · [Release notes](RELEASE_NOTES.md) · [Source code](Sorgenti) · [Guida italiana](LEGGIMI.txt) · [English guide](INSTALL_EN.txt) · [License](LICENSE.txt)
 
-Install the packages in this order, with Ford Racing 2 (PC 2004) closed.
+[Public Patch 26.02](https://github.com/danilo199362/mod-ford-racing-2/releases/tag/v26.02) → [Expansion 3.1.98](https://github.com/danilo199362/espansione-ford-racing-2/releases/tag/v3.1.98) → [Ford Challenge 0.8.40](https://github.com/danilo199362/ford-challenge-ford-racing-2/releases/tag/v0.8.40)
 
-[Public Patch 25.97](https://github.com/danilo199362/mod-ford-racing-2/releases/tag/v25.97) → [Expansion 3.1.95](https://github.com/danilo199362/espansione-ford-racing-2/releases/tag/v3.1.95) → [Ford Challenge 0.8.32](https://github.com/danilo199362/ford-challenge-ford-racing-2/releases/tag/v0.8.32)
+Close Ford Racing 2 (PC 2004). Run the public patch installer, choose the folder containing `fr2.exe` and select **Install / Update**. The patch also works on its own. Use matching versions on all LAN computers.
 
-The public patch works on its own. Ford Challenge requires both the patch and the expansion. Choose the installer under **Assets** to play. The full ZIP includes the sources. Run `.\Compila.ps1 -Verifica` from the extracted folder in PowerShell. See the included build instructions for the required tools.
+## Novità
+
+In **Opzioni → Gioco → Bilanciamento bot** puoi scegliere Originale, Dinamico o Adattivo. La scelta vale per tutti i piloti di questa installazione. In LAN decide l’host. Dinamico è l’impostazione iniziale. Adattivo riduce l’aiuto quando recuperi terreno. Entrambi agiscono a Medio e Difficile.
+
+A gioco chiuso installa i pacchetti nella stessa cartella di Ford Racing 2 PC 2004. La patch pubblica funziona anche da sola. Per Ford Challenge installa prima la patch e l’espansione.
+
+## Build
+
+Run `.\Compila.ps1 -Verifica` in PowerShell with Python 3.12 x64. The build compares its output with `Riferimento.sha256`.
+
+## Changes since 25.97
+
+- Choose **Original**, **Dynamic** or **Adaptive** under **Options → Game → Bot Balance**. The setting is shared by the drivers on this installation. The LAN host chooses for the session.
+- **Dynamic** is the default for new installations. It adjusts AI pace on Medium and Hard, with extra help on off-road tracks and near overtakes.
+- **Adaptive** checks how fast you are closing the gap. It gradually restores the original AI pace as you catch up. In Duel and Elimination it also considers the distance to the finish, and in Drafting it considers the remaining time.
+- Both settings apply to Standard Race, Elimination, Duel, Drafting, Relay and Turbo. Easy and Super Hard keep their previous behavior. Choose **Original** to disable pace adjustments while keeping the other fixes.
+
+## Bilanciamento bot
+
+In Opzioni > Gioco, sopra Tenuta di strada, seleziona Bilanciamento bot.
+Usa le frecce per scegliere Originale, Dinamico o Adattivo.
+La modifica si salva subito e vale per tutti i piloti di questa copia.
+In LAN decide l'host.
+
+Originale disattiva la regolazione dinamica del ritmo e dei distacchi.
+Le altre correzioni, comprese le frenate sui circuiti inversi, restano
+attive. Dinamico mantiene il bilanciamento della 26.0 a Medio e Difficile.
+La patch conserva la scelta precedente e usa Dinamico se manca la voce.
+
+Adattivo regola i bot a Medio e Difficile su tutti i percorsi nelle
+gare standard, a Eliminazione, in Duello, Inseguimento, Staffetta e Turbo.
+In Turbo si regola solo la potenza ordinaria. Facile e Super difficile
+rimangono invariate.
+
+Ogni 0,4 secondi di guida il gioco valuta quanto terreno recuperi su ciascun
+avversario. Se recuperi abbastanza, il bot torna gradualmente al ritmo
+originale. Se il distacco aumenta o resta fermo, l'aiuto può arrivare
+a quello di Dinamico. In Duello ed Eliminazione conta anche la strada
+prima del traguardo. In Inseguimento conta il tempo rimasto. La regolazione
+tiene conto anche del fuoristrada e dei salti.
+
+Dietro di te il bot mantiene la protezione dai contatti entro 5 metri.
+La correzione cala fino ad annullarsi a 30 metri. La patch non aggiunge
+potenza oltre il valore originale. La stima riparte a ogni gara e non
+viene salvata nel profilo.
+
+## Dinamico in fuoristrada e nei sorpassi
+
+In fuoristrada a Medio e Difficile, quando insegui un bot, la patch
+confronta il distacco ogni mezzo secondo. Se stai spingendo e recuperi
+troppo poco, il bot riduce la spinta e rallenta gradualmente a terra.
+La correzione inizia anche a pochi metri di distanza, cresce con il
+vantaggio e pesa di più in Eliminazione. Il riferimento tiene conto del
+tuo ritmo recente anche dopo brevi salti. Quando lo superi, torna la
+regolazione precedente per chi ti segue. Il Turbo resta invariato.
+
+Resta attiva la riduzione per i grandi distacchi, da 150 a 350 metri
+(da 100 in Eliminazione fuoristrada). I bot in volo non vengono frenati.
+Nelle gare di gruppo vengono seguiti anche i distacchi oltre mezzo giro.
+
+A pieno gas, se un bot arriva da dietro, la differenza di velocità
+consentita cala progressivamente. A 50 metri il riferimento è di 5,5 km/h
+in più, a 20 metri di 2,5 km/h e a 5 metri di 1 km/h. In scia il margine
+si riduce ulteriormente. Sono obiettivi graduali e l'inerzia può causare
+scostamenti. Se freni, il bot può passare. Il Turbo resta indipendente.
+
+## Ritmo dei bot nella 26.02
+
+Il nuovo bilanciamento entra in funzione a Medio e Difficile nelle gare
+standard, a Eliminazione, in Duello e in Inseguimento. Vale anche per
+Staffetta. In Turbo agisce sulla potenza ordinaria e lascia libera la spinta
+del turbo. Le distanze iniziali e il numero di avversari restano invariati.
+
+Dopo il sorpasso il bot può tornare gradualmente al 100% della potenza
+nominale quando è almeno 5 metri dietro. La distanza è misurata lungo
+il tracciato tra i punti di riferimento delle auto. Se il bot si avvicina
+troppo in scia, riduce la spinta. Davanti al giocatore il margine di
+recupero aumenta con il distacco. Il riferimento usa la velocità a pieno
+gas, l'accelerazione e i tratti già percorsi con la stessa auto. Inerzia,
+curve, frenate e cambi di marcia possono produrre differenze temporanee.
+In LAN decide l'host. In presenza di più giocatori il bot si regola
+sul pilota più vicino lungo il tracciato.
+
+La scelta usa BalancedBots nella sezione [Patch] di FR2Mod/Config.ini
+(0 Originale, 1 Dinamico, 2 Adattivo). Se la cartella è protetta, la preferenza
+viene salvata per questa copia in %LOCALAPPDATA%\FR2Mod\Bots-*.ini.
+Se entrambi i percorsi sono protetti, la barra di aiuto indica che
+la scelta vale solo per la sessione corrente.
+Per confrontare le prove usa la stessa pista, auto, difficoltà e verso.
+Con l'espansione 3.1.98 e Telemetry=1, F9 segna un istante nel registro.
 
 ## Lingue dei testi in gioco
 
@@ -16,9 +105,9 @@ portoghese, ceco, polacco e russo. Le due varianti inglesi condividono
 i testi aggiunti. I nomi propri dei modelli e dei circuiti importati restano
 quelli del catalogo. Non cambiano voci, regole di gara e salvataggi.
 
-Per il supporto completo installa, a gioco chiuso, la patch 25.97 della tua
-edizione e l'espansione 3.1.95. Se usi Ford Challenge aggiorna poi alla
-0.8.32. La patch base funziona anche da sola. Per ceco, polacco e russo
+Per il supporto completo installa, a gioco chiuso, la patch 26.02 della tua
+edizione e l'espansione 3.1.98. Se usi Ford Challenge aggiorna poi alla
+0.8.40. La patch base funziona anche da sola. Per ceco, polacco e russo
 servono i file originali del gioco in LANGUAGE e la coppia fontdata e
 fontbase in FONTS con estensione cz, po o ru. Se manca un file di questi
 tre pacchetti viene usato l'inglese. Nessuna modifica al registro.
@@ -31,8 +120,8 @@ problema nella selezione LAN. Aggiorna entrambi i pacchetti prima di giocare.
 
 Drift in LAN e a schermo suddiviso
 
-A gioco chiuso installa prima la patch 25.97 della tua edizione e poi
-l'espansione 3.1.95 nella stessa cartella. In LAN aggiorna tutti i PC.
+A gioco chiuso installa prima la patch 26.02 della tua edizione e poi
+l'espansione 3.1.98 nella stessa cartella. In LAN aggiorna tutti i PC.
 L'host sceglie Drift dopo Staffetta, imposta giri e difficoltà. I bot
 partecipano al punteggio. Il cronometro riparte a ogni giro. Se sfori,
 perdi i punti del giro in corso e puoi proseguire. Vince chi totalizza
@@ -48,7 +137,7 @@ I record in singolo restano condivisi tra le due distanze.
 
 Edizione pubblica senza le clip personalizzate. Per installarla serve Ford Racing 2 PC 2004.
 
-Aggiornamento diretto alla 25.97
+Aggiornamento diretto alla 26.02
 
 Chiudi il gioco, apri il nuovo installer della stessa edizione e scegli
 la cartella di fr2.exe. Premi Install / Update per aggiornare la patch, anche
@@ -59,7 +148,7 @@ Chat nella lobby LAN della 25.94
 
 Il testo inviato appare sotto il nome anche con il solo host in stanza.
 
-Installa la 25.97 su tutti i PC. La lobby ritrasmette i messaggi in attesa
+Installa la 26.02 su tutti i PC. La lobby ritrasmette i messaggi in attesa
 di conferma anche con gli aggiornamenti dell'elenco piloti. Le copie con
 lo stesso identificativo vengono mostrate una sola volta. Dopo l'invio,
 un secondo evento dello stesso Invio viene ignorato per 350 ms.
@@ -68,13 +157,13 @@ Premi T per scrivere fino a 120 caratteri, Invio per inviare ed Esc per
 annullare. Pag Su e Pag Giu scorrono gli ultimi 32 messaggi. Il nome
 dell'host appare in giallo. I messaggi sono visibili nella lobby a tutti
 i piloti presenti e restano in memoria tra le gare fino alla disconnessione.
-Aggiorna tutti i PC alla 25.97 per usare la chat.
+Aggiorna tutti i PC alla 26.02 per usare la chat.
 
 Stock Car in LAN
 
 La classe scelta dall'host è l'unica disponibile per gli altri piloti.
 Le altre tre rimangono visibili ma oscurate. Ogni pilota può scegliere
-il proprio colore. Aggiorna tutti i PC alla 25.97 prima della gara.
+il proprio colore. Aggiorna tutti i PC alla 26.02 prima della gara.
 
 Lobby LAN
 
@@ -98,11 +187,11 @@ Per disattivare solo questi effetti imposta StockLights=0 nella sezione
 
 Classifica LAN dalla 25.87
 
-Aggiorna tutti i PC alla patch 25.97 prima della partita. L'host invia
+Aggiorna tutti i PC alla patch 26.02 prima della partita. L'host invia
 la classifica durante la gara e conferma gli arrivi al traguardo.
 In Staffetta il cambio di auto mantiene il posto del pilota in rete.
 Il client usa il risultato dell'host anche nel ritorno alla stanza.
-L'espansione 3.1.95 può restare installata.
+L'espansione 3.1.98 può restare installata.
 
 Stanza LAN
 
@@ -113,8 +202,8 @@ Quando l'host conferma l'auto, una tabella con lo
 stile della lobby indica chi ha già scelto. L'host vede anche il modello.
 La tabella è di sola lettura. Il giallo è quello del titolo originale.
 
-Usa la 25.97 su tutti i PC. Potete giocare tutti senza espansione
-oppure tutti con la stessa espansione. Usa l'installer della 3.1.95
+Usa la 26.02 su tutti i PC. Potete giocare tutti senza espansione
+oppure tutti con la stessa espansione. Usa l'installer della 3.1.98
 per installare o rimuovere questa versione dell'espansione.
 
 Riserva da 2 a 8 posti umani, incluso l'host. Ogni bot occupa uno
@@ -143,7 +232,7 @@ Se i modelli sono pochi, le ripetizioni rimangono possibili.
 In LAN l'host sorteggia la griglia quando conferma una nuova gara e la
 comunica ai client.
 Restano invariate le scelte dei piloti, le livree Stock Car, i veicoli
-Uguali e i cambi della Staffetta. L'espansione 3.1.95 può restare installata.
+Uguali e i cambi della Staffetta. L'espansione 3.1.98 può restare installata.
 
 Novità della 25.7
 
@@ -190,7 +279,7 @@ elimini l'ultimo avversario. Le sfide predefinite restano invariate.
 Il gioco presenta un avversario alla volta. Il totale considera tutte
 le catture. Il registro interno conserva i primi sei dettagli individuali.
 
-Puoi mantenere l'espansione 3.1.95 installata. Per tornare
+Puoi mantenere l'espansione 3.1.98 installata. Per tornare
 alle regole originali di Inseguimento aggiungi DraftOptions=0 nella
 sezione [Patch] di FR2Mod/Config.ini. Il valore predefinito è 1.
 
@@ -204,7 +293,7 @@ ripristinare i soli ovali aggiungi StockRoads=0 in [Patch] nel file
 FR2Mod/Config.ini a gioco chiuso. La voce assente equivale a 1.
 In LAN usa le stesse versioni e impostazioni su tutti i PC.
 
-L'installer pronto all'uso è `Installa-FR2-DLL-25.97-Pubblica.exe`. Per installazione, rimozione e aggiornamento leggi [LEGGIMI.txt](LEGGIMI.txt). Per la compilazione non servono i giochi. La procedura non installa nulla nelle loro cartelle e lascia intatto `fr2.exe`.
+L'installer pronto all'uso è `Installa-FR2-DLL-26.02-Pubblica.exe`. Per installazione, rimozione e aggiornamento leggi [LEGGIMI.txt](LEGGIMI.txt). Per la compilazione non servono i giochi. La procedura non installa nulla nelle loro cartelle e lascia intatto `fr2.exe`.
 
 ## Ricompilare e confrontare
 
@@ -225,7 +314,7 @@ La procedura compila in una cartella temporanea usando `Sorgenti` e `Prepara-man
 Per confrontare gli installer anche manualmente
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\Installa-FR2-DLL-25.97-Pubblica.exe', '.\dist\Installa-FR2-DLL-25.97-Pubblica.exe'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Installa-FR2-DLL-26.02-Pubblica.exe', '.\dist\Installa-FR2-DLL-26.02-Pubblica.exe'
 ```
 
 SHA-256 dell'installer di riferimento

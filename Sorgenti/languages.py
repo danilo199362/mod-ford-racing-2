@@ -6,7 +6,7 @@ rows={}
 for line in Path(__file__).with_name('menus.txt').read_text(encoding='utf8').splitlines():
     if not line or line.startswith('#'):continue
     k,*values=line.split('|')
-    assert k not in rows and len(values)==9 and all(0<len(v)<=(40 if k=='close89' else 22) and '"' not in v and '%' not in v for v in values)
+    assert k not in rows and len(values)==9 and all(0<len(v)<=(40 if k in ('close89','hint261','session261','follow262') else 22) and '"' not in v and '%' not in v for v in values)
     rows[k]=values
 def header(folder):
     h=['#ifdef LAB','static unsigned testLang=3;', '#define menuLang testLang','#else','#define menuLang (*(const unsigned char*)(raceBase+0x1ff4) ? *(const unsigned char*)(raceBase+0x1ff4) : *(const unsigned char*)(raceBase+0x1ff0))','#endif']

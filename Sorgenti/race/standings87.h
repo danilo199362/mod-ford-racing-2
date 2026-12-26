@@ -132,7 +132,7 @@ static void install87(void){
    site[i][0]=0xe8;memcpy(site[i]+1,&rel,4);
    FlushInstructionCache(GetCurrentProcess(),site[i],5);
   }
-  installed=1;logmsg("host standings 25.97");
+  installed=1;logmsg("host standings 26.02");
  }
  while(n){n--;VirtualProtect(site[n],5,old[n],&tmp);}
 }

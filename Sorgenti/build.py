@@ -10,6 +10,13 @@ def cc(src,out,*opts):
 with tempfile.TemporaryDirectory() as t:
  d=P(t)
  header(d);builddata(d)
+ choice=d/'testBotMenu261.exe'
+ subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','-I',str(d),'testBotMenu261.c','-luser32','-o',choice],check=True)
+ with tempfile.TemporaryDirectory() as work:
+  subprocess.run([choice],check=True,cwd=work)
+ pace=d/'testPace98.exe'
+ subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','testPace98.c','-o',pace],check=True)
+ subprocess.run([pace],check=True)
  check212=d/'test212.exe'
  subprocess.run([sys.executable,'-m','ziglang','cc','-target','x86-windows-gnu','-O2','-mstackrealign','test212.c','-o',check212],check=True)
  subprocess.run([check212],check=True)
@@ -66,7 +73,7 @@ with tempfile.TemporaryDirectory() as t:
    dst=root.parent/'DLL'/key
    dst.parent.mkdir(exist_ok=True,parents=True)
    dst.write_bytes(pkg.read(key))
- out=root.parent/'Installa-FR2-DLL-25.97-Pubblica.exe'
+ out=root.parent/'Installa-FR2-DLL-26.02-Pubblica.exe'
  subprocess.run([P(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe','/nologo','/target:winexe','/optimize+','/platform:x64','/r:System.IO.Compression.dll','/resource:'+str(d/'files.zip')+',files','/out:'+str(out),'Installer.cs','MenuBuilder.cs'],check=True)
  from release_meta import finalize
  finalize(out)

@@ -14,6 +14,8 @@
 static DWORD raceBase;
 __declspec(dllexport) void __cdecl Bind21(DWORD base){raceBase=base;}
 static int netlog,allowLAN,voices,limit21,aiBraking;
+static int balancedBots98=1;
+static int readChoice261(void);
 static void settings21(void){
  static int loaded;
  if(loaded)return;
@@ -22,6 +24,7 @@ static void settings21(void){
  allowLAN=SETTING("LAN",1);
  voices=SETTING("MenuVoices",1);
  netlog=SETTING("NetworkLog",0);
+ balancedBots98=readChoice261();
  aiBraking=SETTING("ReverseAIBraking",1);
  limit21=SETTING("MaxLANPlayers",8);
  if(limit21<2||limit21>8)limit21=8;
@@ -42,7 +45,7 @@ typedef struct {DWORD stage,key,mode,cars[8],track,paint[8],showMap,reverse,expe
 typedef struct {DWORD round,seed; BYTE rank[8],count,arrived,done;} Stand87;
 // One-based indices of the four original Stock Car records (group 5).
 static int stockId91(DWORD model){return model>=32&&model<=35;}
-__attribute__((used)) static const char compatible87[]="FR2EXP|251|25.97|Public";
+__attribute__((used)) static const char compatible87[]="FR2EXP|251|26.02|Public";
 typedef struct {Plan plan; DWORD retry,loaded,go,delay,round,stop,humans,seat,count,magic,id,echo,seq,role,ready,mask; BYTE cmd[8][7]; float axis[8][3]; DWORD bots,poses; char name[16]; Pose pose[8];DWORD sample[8]; Options settings;BYTE boost[8];Ghost97 ghosts[8];BYTE capacity,departed,busy,bye;DWORD token;char names[7][16];BYTE picked,excluded;Stand87 board;} Frame;
 static int selectedBoost;
 _Static_assert(sizeof(Frame)<=1400,"LAN frame size");
@@ -128,7 +131,7 @@ static int begin(int role,int local){
  if(!token81)token81=tx.id;tx.token=token81;
  readable=WSACreateEvent();wakeNet=CreateEventW(NULL,FALSE,FALSE,NULL);
  if(!readable||!wakeNet||WSAEventSelect(sock,readable,FD_READ)||!QueryPerformanceFrequency(&clockRate)){reset();return 0;}
- statStart=GetTickCount();logmsg("lan-open patch=25.97");
+ statStart=GetTickCount();logmsg("lan-open patch=26.02");
  InitializeCriticalSection(&lock);halt=0;worker=CreateThread(NULL,0,run,NULL,0,NULL);
  if(!worker){DeleteCriticalSection(&lock);reset();return 0;}
  return 1;
@@ -380,11 +383,14 @@ static DWORD drawn;
 #include "reverse.h"
 #include "book.h"
 #include "tune.h"
+#include "pace98.h"
+#include "botMenu261.h"
 __declspec(dllexport) int __cdecl Event(int action,void *entity){
- static int named;settings21();
+ static int named;settings21();installChoice261();
  if(action==0){restoreSeat81();installPanel81();installStock91();installSeat83();install87();}
  if(action==0&&!named){strcpy(pilot,TXT(driver));named=1;}
  if(action==0||action==30||action==31){
+  resetPace98();
   U(raceBase+0x96e0)=0;
   memset((void*)(raceBase+0x9780),0,8*sizeof(DWORD));
  }
@@ -664,6 +670,7 @@ __declspec(dllexport) int __cdecl Event(int action,void *entity){
  }
  if(action==9){
   tune187(entity);
+  if(balancedBots98&&!expert) pace98(entity);
   if(!active||!racing||ended||GetTickCount()-startedAt<1300)return 0;
   if(!joinedAt){joinedAt=GetTickCount();logmsg("driving");}
   BYTE *props=((BYTE**)entity)[1],*wrapper=*(BYTE**)(props+0xc8);
